@@ -1,0 +1,741 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8909033291016374290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 8f34ae25-e114-4977-91ec-03beca8081fb
+  parentRoomNodeIDList:
+  - 175a193f-e6c3-4ff6-a3a3-0fd482a33c3c
+  childRoomNodeIDList: []
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 71df5e8e3e7691e41a63a09125732999, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1497.3335
+    y: 306.6667
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-8541003161340603192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: f7b4a75f-8f10-41ff-8c5e-44cc9dc6651d
+  parentRoomNodeIDList:
+  - 4ea67796-fdac-4aae-a6ce-e1e190dfab8a
+  childRoomNodeIDList:
+  - 24c033a9-f5ea-4b2f-849c-f53a55ac891f
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 958.66675
+    y: 545.3335
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-6833885770304320592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 6c30d184-4d07-4617-9620-d2685261b926
+  parentRoomNodeIDList:
+  - b6cf8b70-1021-4dcc-a51d-58f19c3d512b
+  childRoomNodeIDList:
+  - 5a4b87af-4af3-4417-ab9e-34978434e5f3
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 50.666687
+    y: 550.66675
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-4609950040965987273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: c042f4f5-8d30-4d97-8807-3ae167b356fe
+  parentRoomNodeIDList: []
+  childRoomNodeIDList:
+  - eeba64f3-8b42-45ce-9777-2c5f0923c59d
+  - 24753454-fa5f-43d2-be4d-d9195e0da85f
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 0f43645d14b79f943b56d29a613b301c, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 62.66617
+    y: 914.667
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-4105063682762635648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 51aef63b-c8e2-44ba-b625-f3a667fe53ac
+  parentRoomNodeIDList:
+  - b6d11b3d-4c65-4e35-ab2a-fb5665a6af90
+  childRoomNodeIDList:
+  - f897abb9-3aa2-443e-ae3b-f33ab5358c1f
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: f1e19a23a7329c1459540ce6fda22af1, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 895.33356
+    y: 928.66675
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-3234492654578155389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 4ea67796-fdac-4aae-a6ce-e1e190dfab8a
+  parentRoomNodeIDList:
+  - 25e49d89-2e3e-4929-9354-80a4e06d89ff
+  childRoomNodeIDList:
+  - f7b4a75f-8f10-41ff-8c5e-44cc9dc6651d
+  - f92a49db-9ec2-4b6f-8508-772cf5405fce
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: f1e19a23a7329c1459540ce6fda22af1, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 756.6667
+    y: 553.3334
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-2230511005225931086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: eb9f0350-1c81-43f6-badc-b2fe4d95dad2
+  parentRoomNodeIDList:
+  - 5c3ef864-22c1-49b2-ab8f-6aea325852a7
+  childRoomNodeIDList:
+  - 2a2bd490-33cd-47d2-84b7-f179e4e41725
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 6e18f8c5d6a683348b66547effbf04b9, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1448.6667
+    y: 1084.6667
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-2168912170708036578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 175a193f-e6c3-4ff6-a3a3-0fd482a33c3c
+  parentRoomNodeIDList:
+  - 05c25b58-66de-44c8-b705-0c0aabf845dd
+  childRoomNodeIDList:
+  - 8f34ae25-e114-4977-91ec-03beca8081fb
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1316.6667
+    y: 303.99997
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-1628723553882222013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: b6cf8b70-1021-4dcc-a51d-58f19c3d512b
+  parentRoomNodeIDList:
+  - eeba64f3-8b42-45ce-9777-2c5f0923c59d
+  childRoomNodeIDList:
+  - 6c30d184-4d07-4617-9620-d2685261b926
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: f1e19a23a7329c1459540ce6fda22af1, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 67.33336
+    y: 699.3334
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-563564261563370870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: ca87fafe-6476-4c7d-9039-4404a7ed51c0
+  parentRoomNodeIDList:
+  - 8298d4d0-47a3-464c-86f5-e907c81776a3
+  childRoomNodeIDList:
+  - 05c25b58-66de-44c8-b705-0c0aabf845dd
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 930.6667
+    y: 296.66666
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &-515127467225449942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: dcf4b681-f454-4333-9abe-f2c1850c111e
+  parentRoomNodeIDList:
+  - f897abb9-3aa2-443e-ae3b-f33ab5358c1f
+  childRoomNodeIDList:
+  - 5c3ef864-22c1-49b2-ab8f-6aea325852a7
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 04093a415c905cd4b81ff9834020d257, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1251.3335
+    y: 927.3334
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa36b3bf812b974ca556e33afa35550, type: 3}
+  m_Name: RoomNodeGraph_Level5_5
+  m_EditorClassIdentifier: 
+  roomNodeTypeList: {fileID: 0}
+  roomNodeList:
+  - {fileID: -4609950040965987273}
+  - {fileID: 5338813677429424369}
+  - {fileID: -1628723553882222013}
+  - {fileID: -6833885770304320592}
+  - {fileID: 16924776848653550}
+  - {fileID: 3037808062908185519}
+  - {fileID: -8541003161340603192}
+  - {fileID: 2240437685293908828}
+  - {fileID: 6469814034603326118}
+  - {fileID: 8876903592544635245}
+  - {fileID: -4105063682762635648}
+  - {fileID: 2771640546508757910}
+  - {fileID: -515127467225449942}
+  - {fileID: 5943599575916930145}
+  - {fileID: -2230511005225931086}
+  - {fileID: 3673905267756849698}
+  - {fileID: 1756450724219455092}
+  - {fileID: 5160141786946179985}
+  - {fileID: -3234492654578155389}
+  - {fileID: 6717236287814682395}
+  - {fileID: 7281130332284405408}
+  - {fileID: -563564261563370870}
+  - {fileID: 7031259953800781486}
+  - {fileID: -8909033291016374290}
+  - {fileID: -2168912170708036578}
+  roomNodeToDrawLineFrom: {fileID: 0}
+  linePosition: {x: 0, y: 0}
+--- !u!114 &16924776848653550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 5a4b87af-4af3-4417-ab9e-34978434e5f3
+  parentRoomNodeIDList:
+  - 6c30d184-4d07-4617-9620-d2685261b926
+  childRoomNodeIDList:
+  - 25e49d89-2e3e-4929-9354-80a4e06d89ff
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 04093a415c905cd4b81ff9834020d257, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 306.6667
+    y: 547.3334
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &1756450724219455092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: bac41418-ff05-4f1b-89d7-ae4f9693bb79
+  parentRoomNodeIDList:
+  - 2a2bd490-33cd-47d2-84b7-f179e4e41725
+  childRoomNodeIDList: []
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: c519fe0e18240824394c120767e4a5f6, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1041.3335
+    y: 1091.3335
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &2240437685293908828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 24753454-fa5f-43d2-be4d-d9195e0da85f
+  parentRoomNodeIDList:
+  - c042f4f5-8d30-4d97-8807-3ae167b356fe
+  childRoomNodeIDList:
+  - ecd84b6d-aae2-4126-bcba-5fd450b90789
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 292.00012
+    y: 923.3334
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &2771640546508757910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: f897abb9-3aa2-443e-ae3b-f33ab5358c1f
+  parentRoomNodeIDList:
+  - 51aef63b-c8e2-44ba-b625-f3a667fe53ac
+  childRoomNodeIDList:
+  - dcf4b681-f454-4333-9abe-f2c1850c111e
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1076
+    y: 932.66675
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &3037808062908185519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 25e49d89-2e3e-4929-9354-80a4e06d89ff
+  parentRoomNodeIDList:
+  - 5a4b87af-4af3-4417-ab9e-34978434e5f3
+  childRoomNodeIDList:
+  - 4ea67796-fdac-4aae-a6ce-e1e190dfab8a
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 526
+    y: 542.66675
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &3673905267756849698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 2a2bd490-33cd-47d2-84b7-f179e4e41725
+  parentRoomNodeIDList:
+  - eb9f0350-1c81-43f6-badc-b2fe4d95dad2
+  childRoomNodeIDList:
+  - bac41418-ff05-4f1b-89d7-ae4f9693bb79
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1256.0002
+    y: 1102.6667
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &5160141786946179985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 24c033a9-f5ea-4b2f-849c-f53a55ac891f
+  parentRoomNodeIDList:
+  - f7b4a75f-8f10-41ff-8c5e-44cc9dc6651d
+  childRoomNodeIDList: []
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 6e18f8c5d6a683348b66547effbf04b9, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1179.3333
+    y: 550.0001
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &5338813677429424369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: eeba64f3-8b42-45ce-9777-2c5f0923c59d
+  parentRoomNodeIDList:
+  - c042f4f5-8d30-4d97-8807-3ae167b356fe
+  childRoomNodeIDList:
+  - b6cf8b70-1021-4dcc-a51d-58f19c3d512b
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 60.000015
+    y: 811.9999
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &5943599575916930145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 5c3ef864-22c1-49b2-ab8f-6aea325852a7
+  parentRoomNodeIDList:
+  - dcf4b681-f454-4333-9abe-f2c1850c111e
+  childRoomNodeIDList:
+  - eb9f0350-1c81-43f6-badc-b2fe4d95dad2
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1461.3335
+    y: 950.66675
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &6469814034603326118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: ecd84b6d-aae2-4126-bcba-5fd450b90789
+  parentRoomNodeIDList:
+  - 24753454-fa5f-43d2-be4d-d9195e0da85f
+  childRoomNodeIDList:
+  - b6d11b3d-4c65-4e35-ab2a-fb5665a6af90
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 04093a415c905cd4b81ff9834020d257, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 488.6668
+    y: 930.66675
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &6717236287814682395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: f92a49db-9ec2-4b6f-8508-772cf5405fce
+  parentRoomNodeIDList:
+  - 4ea67796-fdac-4aae-a6ce-e1e190dfab8a
+  childRoomNodeIDList:
+  - 8298d4d0-47a3-464c-86f5-e907c81776a3
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 739.3333
+    y: 406
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &7031259953800781486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 05c25b58-66de-44c8-b705-0c0aabf845dd
+  parentRoomNodeIDList:
+  - ca87fafe-6476-4c7d-9039-4404a7ed51c0
+  childRoomNodeIDList:
+  - 175a193f-e6c3-4ff6-a3a3-0fd482a33c3c
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: c519fe0e18240824394c120767e4a5f6, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 1142.6666
+    y: 303.33334
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &7281130332284405408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: 8298d4d0-47a3-464c-86f5-e907c81776a3
+  parentRoomNodeIDList:
+  - f92a49db-9ec2-4b6f-8508-772cf5405fce
+  childRoomNodeIDList:
+  - ca87fafe-6476-4c7d-9039-4404a7ed51c0
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 04093a415c905cd4b81ff9834020d257, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 734.00006
+    y: 290.66666
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0
+--- !u!114 &8876903592544635245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f88e078f31144409288418bcbe3008, type: 3}
+  m_Name: RoomNode
+  m_EditorClassIdentifier: 
+  id: b6d11b3d-4c65-4e35-ab2a-fb5665a6af90
+  parentRoomNodeIDList:
+  - ecd84b6d-aae2-4126-bcba-5fd450b90789
+  childRoomNodeIDList:
+  - 51aef63b-c8e2-44ba-b625-f3a667fe53ac
+  roomNodeGraph: {fileID: 11400000}
+  roomNodeType: {fileID: 11400000, guid: 427f557e0c7757b46ac40d2eec86b88a, type: 2}
+  roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
+  rect:
+    serializedVersion: 2
+    x: 704.66675
+    y: 929.3334
+    width: 160
+    height: 75
+  isLeftClickDragging: 0
+  isSelected: 0

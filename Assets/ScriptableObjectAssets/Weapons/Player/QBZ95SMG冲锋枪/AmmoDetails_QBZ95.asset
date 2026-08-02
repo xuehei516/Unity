@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c011b73a6685f9f46a2029cd33d5a6b2, type: 3}
+  m_Name: AmmoDetails_QBZ95
+  m_EditorClassIdentifier: 
+  ammoName: QBZ95 Ammo
+  isPlayerAmmo: 1
+  ammoSprite: {fileID: 21300000, guid: e36e8bbd18074d341b170885ac002038, type: 3}
+  ammoPrefabArray:
+  - {fileID: 4182569927368928223, guid: 3170a5820ee2039478b9f85e76ca8f87, type: 3}
+  ammoMaterial: {fileID: 2100000, guid: c92da765fb7cca448a71d99956fe00bd, type: 2}
+  ammoChargeTime: 0
+  ammoChargeMaterial: {fileID: 0}
+  ammoHitEffectSO: {fileID: 11400000, guid: 58f259746c15b9e44b281b4cc651b838, type: 2}
+  ammoDamage: 5
+  ammoSpeedMin: 14
+  ammoSpeedMax: 14
+  ammoRange: 12
+  ammoRotationSpeed: 1
+  ammoSpreadMin: 2
+  ammoSpreadMax: 5
+  ammoSpawnAmountMin: 1
+  ammoSpawnAmountMax: 1
+  ammoSpawnIntervalMin: 0
+  ammoSpawnIntervalMax: 0
+  isAmmoTrail: 0
+  ammoTrailTime: 3
+  ammoTrailMaterial: {fileID: 0}
+  ammoTrailStartWidth: 0
+  ammoTrailEndWidth: 0

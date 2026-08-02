@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d812da0caafce6445992c604ed89f336, type: 3}
+  m_Name: WeaponDetails_MP7
+  m_EditorClassIdentifier: 
+  weaponName: MP7
+  weaponSprite: {fileID: 21300000, guid: a735f74a317b5f944929af56be472cb7, type: 3}
+  weaponShootPosition: {x: 1.146, y: 0.277, z: 0}
+  weaponCurrentAmmo: {fileID: 11400000, guid: 76fc51f8b90e9f84fb99e26ba195fd98, type: 2}
+  hasInfiniteAmmo: 0
+  hasInfiniteClipCapacity: 0
+  weaponClipAmmoCapacity: 20
+  weaponAmmoCapacity: 60
+  weaponFireRate: 0.15
+  weaponPrechargeTime: 0
+  weaponReloadTime: 2
+  weaponFiringSoundEffect: {fileID: 11400000, guid: f8965281cff833241ba9d5901899043c, type: 2}
+  weaponReloadingSoundEffect: {fileID: 11400000, guid: 70b1d884c268b3149aa0fe2ed4b0066c, type: 2}
+  WeaponShootEffect: {fileID: 11400000, guid: 6bcbf59666a26794cac6512dc5c80dd7, type: 2}

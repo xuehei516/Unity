@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A* 瓦片地图坐标换算图解</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f5f7fa; color: #1a1a2e; padding: 30px; }
+  h1 { text-align: center; font-size: 28px; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 15px; }
+
+  .diagram-row { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+
+  .card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); position: relative; }
+  .card-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; text-align: center; }
+  .card-sub { font-size: 13px; color: #888; text-align: center; margin-bottom: 14px; }
+
+  .grid-wrapper { display: inline-block; }
+  .grid-row { display: flex; }
+  .cell {
+    width: 40px; height: 40px; border: 1px solid #ddd; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; position: relative; background: #fff;
+    transition: all 0.15s; user-select: none;
+  }
+  .cell.empty { background: #f0f0f0; }
+  .cell.label { border: none; background: transparent; font-weight: 600; color: #888; font-size: 11px; width: 28px; }
+  .cell.highlight { background: #fff3cd; border-color: #ffc107; }
+  .cell.start { background: #d4edda; border-color: #28a745; font-weight: bold; }
+  .cell.end { background: #f8d7da; border-color: #dc3545; font-weight: bold; }
+  .cell.path { background: #cce5ff; border-color: #007bff; }
+  .cell.arrow { border: none; background: transparent; font-size: 20px; color: #999; width: 40px; }
+
+  .coord-tag {
+    position: absolute; font-size: 10px; background: rgba(0,0,0,0.06);
+    padding: 1px 4px; border-radius: 4px;
+  }
+  .coord-tag.lb { bottom: -18px; left: 2px; color: #e67e22; }
+  .coord-tag.ub { top: -18px; right: 2px; color: #8e44ad; }
+  .coord-tag.pt { bottom: -18px; right: 2px; color: #dc3545; }
+
+  .axis-x { display: flex; margin-left: 28px; }
+  .axis-x .cell { border: none; background: transparent; font-size: 11px; color: #888; }
+  .axis-y { position: absolute; left: 0; top: 28px; }
+
+  .arrow-box { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 0; }
+  .arrow-box .label { font-size: 14px; padding: 4px 14px; border-radius: 20px; font-weight: 600; }
+  .arrow-box .label.green { background: #d4edda; color: #155724; }
+  .arrow-box .label.orange { background: #fff3cd; color: #856404; }
+  .arrow-box .label.purple { background: #e8daef; color: #6c3483; }
+  .arrow-box .label.red { background: #f8d7da; color: #721c24; }
+  .arrow-box .arrow-symbol { font-size: 28px; color: #888; }
+  .arrow-box .hint { font-size: 13px; color: #666; max-width: 220px; }
+
+  .legend { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 20px 0; font-size: 13px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-sq { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid; }
+
+  .step-box { background: white; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); max-width: 820px; margin: 0 auto; }
+  .step { display: flex; gap: 16px; margin-bottom: 14px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: #1a1a2e; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .step-desc { font-size: 14px; line-height: 1.6; color: #333; }
+  .step-desc code { background: #eef; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+
+  @media (max-width: 700px) {
+    .cell { width: 32px; height: 32px; font-size: 10px; }
+    .cell.label { width: 22px; }
+    .step-box { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>瓦片地图坐标换算图解</h1>
+<p class="subtitle">房间 GridNodes 的"先减后加"原理</p>
+
+<!-- 第一步：全局 vs 局部 -->
+<div class="diagram-row">
+  <div class="card">
+    <div class="card-title">🌍 全局瓦片地图</div>
+    <div class="card-sub">房间左下角 (50,30) ~ 右上角 (70,50)</div>
+    <div style="display:flex; justify-content:center;">
+      <div>
+        <div class="grid-row">
+          <div class="cell label"></div>
+          <div class="cell label">48</div>
+          <div class="cell label">49</div>
+          <div class="cell label" style="background:#e8daef; color:#6c3483; font-weight:bold;">50</div>
+          <div class="cell label">51</div>
+          <div class="cell label" style="font-size:10px;">···</div>
+          <div class="cell label">68</div>
+          <div class="cell label">69</div>
+          <div class="cell label" style="background:#e8daef; color:#6c3483; font-weight:bold;">70</div>
+          <div class="cell label">71</div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label">52</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell highlight" style="background:#e8daef;"></div>
+          <div class="cell highlight"></div><div class="cell highlight"></div>
+          <div class="cell highlight"></div><div class="cell highlight"></div>
+          <div class="cell highlight" style="background:#e8daef;"></div>
+          <div class="cell empty"></div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label" style="font-size:10px;">···</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell highlight"></div>
+          <div class="cell start" style="font-size:11px;">S<br><span style="font-size:9px;font-weight:normal;">(55,42)</span></div>
+          <div class="cell highlight"></div>
+          <div class="cell highlight"></div><div class="cell highlight"></div>
+          <div class="cell highlight"></div>
+          <div class="cell empty"></div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label">31</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell highlight"></div>
+          <div class="cell highlight"></div>
+          <div class="cell highlight"></div>
+          <div class="cell end" style="font-size:11px;">E<br><span style="font-size:9px;font-weight:normal;">(62,38)</span></div>
+          <div class="cell highlight"></div>
+          <div class="cell highlight" style="background:#e8daef;"></div>
+          <div class="cell empty"></div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label">30</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell highlight" style="background:#e8daef;"></div>
+          <div class="cell highlight"></div><div class="cell highlight"></div>
+          <div class="cell highlight"></div><div class="cell highlight"></div>
+          <div class="cell highlight" style="background:#e8daef;"></div>
+          <div class="cell empty"></div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label">29</div>
+          <div class="cell empty"></div><div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div><div class="cell empty"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:20px; justify-content:center; margin-top:10px; font-size:13px; flex-wrap:wrap;">
+      <span style="color:#6c3483; font-weight:600;">■ lowerBounds (50,30)</span>
+      <span style="color:#c0392b; font-weight:600;">■ 起点 S (55,42)</span>
+      <span style="color:#28a745; font-weight:600;">■ 终点 E (62,38)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📐 局部网格 (GridNodes 数组)</div>
+    <div class="card-sub">大小：21 × 21（从 0 开始）</div>
+    <div style="display:flex; justify-content:center;">
+      <div>
+        <div class="grid-row">
+          <div class="cell label"></div>
+          <div class="cell label">0</div>
+          <div class="cell label">1</div>
+          <div class="cell label">2</div>
+          <div class="cell label">3</div>
+          <div class="cell label" style="font-size:10px;">···</div>
+          <div class="cell label">18</div>
+          <div class="cell label">19</div>
+          <div class="cell label">20</div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label">22</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label" style="font-size:10px;">···</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell" style="background:#d4edda; border-color:#28a745; font-weight:bold; font-size:11px;">S<br><span style="font-size:9px;font-weight:normal;">(5,12)</span></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label">8</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell" style="background:#f8d7da; border-color:#dc3545; font-weight:bold; font-size:11px;">E<br><span style="font-size:9px;font-weight:normal;">(12,8)</span></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+        </div>
+        <div class="grid-row">
+          <div class="cell label">0</div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+          <div class="cell empty"></div><div class="cell empty"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:16px; justify-content:center; margin-top:10px; font-size:13px;">
+      <span style="color:#28a745; font-weight:600;">■ 起点 ( 5, 12)</span>
+      <span style="color:#dc3545; font-weight:600;">■ 终点 (12,  8)</span>
+    </div>
+  </div>
+</div>
+
+<!-- 坐标换算箭头 -->
+<div class="arrow-box" style="margin-bottom: 10px;">
+  <div>
+    <div class="label orange">BuildPath 入口</div>
+    <div class="hint">传入全局坐标</div>
+  </div>
+  <div class="arrow-symbol">− lowerBounds →</div>
+  <div>
+    <div class="label green">GridNodes 数组</div>
+    <div class="hint">索引从 0 开始</div>
+  </div>
+  <div class="arrow-symbol">A* 搜索 →</div>
+  <div>
+    <div class="label purple">回溯路径</div>
+    <div class="hint">局部坐标出栈</div>
+  </div>
+  <div class="arrow-symbol">+ lowerBounds →</div>
+  <div>
+    <div class="label red">CellToWorld</div>
+    <div class="hint">全局网格 → 世界坐标</div>
+  </div>
+</div>
+
+<!-- 具体换算过程 -->
+<div class="step-box">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-desc">
+      <strong>BuildPath 收到请求</strong><br>
+      起点全局坐标 <code>(55, 42)</code>，终点全局坐标 <code>(62, 38)</code><br>
+      房间 <code>lowerBounds = (50, 30)</code>，<code>upperBounds = (70, 50)</code>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-desc">
+      <strong>转换为局部坐标 — 为什么要减？</strong><br>
+      因为 <code>GridNodes</code> 内部的 <code>Node[,]</code> 数组索引永远从 <strong>(0,0)</strong> 开始<br>
+      不减去 lowerBounds 就会越界：<code>gridNode[55, 42]</code> → ❌ 数组只有 21×21<br>
+      <br>
+      起点：<code>(55 - 50, 42 - 30) = (5, 12)</code> &nbsp;→&nbsp; <code>gridNode[5, 12]</code> ✅<br>
+      终点：<code>(62 - 50, 38 - 30) = (12, 8)</code> &nbsp;→&nbsp; <code>gridNode[12, 8]</code> ✅
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-desc">
+      <strong>A* 在局部坐标上搜索</strong><br>
+      算法只认局部坐标，所有邻居偏移、边界判断都基于这个局部数组<br>
+      找到路径后，每个节点存储的是局部坐标
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-desc">
+      <strong>回溯路径 — 为什么要加回来？</strong><br>
+      从终点沿 parentNode 回溯到起点，拿到局部坐标 <code>(5, 12)</code> 等<br>
+      <code>CellToWorld</code> 需要全局网格坐标才能转对世界位置：<br>
+      <br>
+      <code>new Vector3Int(5 + 50, 12 + 30, 0)</code> → 全局 <code>(55, 42)</code> → <code>CellToWorld</code> → 世界坐标
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-desc">
+      <strong>加上格子中心偏移</strong><br>
+      <code>worldPosition += cellSize * 0.5f</code><br>
+      让角色走到格子正中间，而不是格子在左下角
+    </div>
+  </div>
+</div>
+
+<!-- 边界检查补充 -->
+<div style="max-width:820px; margin: 20px auto 0;">
+  <div class="card">
+    <div class="card-title">边界判断也是用局部坐标</div>
+    <div class="card-sub" style="margin-bottom:4px;">
+      在 <code>GetValidNodeNeighbour</code> 中检查邻居是否越界
+    </div>
+    <div style="display:flex; justify-content:center; gap:30px; flex-wrap:wrap; padding:8px 0;">
+      <div style="font-size:14px;">
+        <code>neighbourX &lt; 0</code>&nbsp;&nbsp;❌ 左边越界<br>
+        <code>neighbourX ≥ width</code>&nbsp;&nbsp;❌ 右边越界
+      </div>
+      <div style="font-size:14px;">
+        <code>neighbourY &lt; 0</code>&nbsp;&nbsp;❌ 下边越界<br>
+        <code>neighbourY ≥ height</code>&nbsp;&nbsp;❌ 上边越界
+      </div>
+    </div>
+    <div style="text-align:center; font-size:13px; color:#666; padding-top:6px; border-top:1px solid #eee;">
+      这里的 width/height 是局部数组的大小（21×21），不是全局数值
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

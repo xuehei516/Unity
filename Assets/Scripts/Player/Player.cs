@@ -1,0 +1,146 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+#region 需要的组件
+[RequireComponent(typeof(Health))]
+[RequireComponent(typeof(SortingGroup))]
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(PolygonCollider2D))]
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Idle))]
+[RequireComponent(typeof(IdleEvent))]
+[RequireComponent(typeof(AimWeapon))]
+[RequireComponent(typeof(AimWeaponEvent))]
+[RequireComponent(typeof(PlayerControl))]
+[RequireComponent(typeof(AnimatePlayer))]
+[RequireComponent(typeof(MovementByVelocity))]
+[RequireComponent(typeof(MovementByVelocityEvent))]
+[RequireComponent(typeof(MovementToPosition))]
+[RequireComponent(typeof(MovementToPositionEvent))]
+[RequireComponent(typeof(SetActiveWeaponEvent))]
+[RequireComponent(typeof(ActiveWeapon))]
+[RequireComponent(typeof(FireWeaponEvent))]
+[RequireComponent(typeof(WeaponFiredEvent))]
+[RequireComponent(typeof(FireWeapon))]
+[RequireComponent(typeof(ReloadWeaponEvent))]
+[RequireComponent(typeof(WeaponReloadEvent))]
+[RequireComponent(typeof(ReloadWeapon))]
+[DisallowMultipleComponent]
+#endregion
+public class Player : MonoBehaviour
+{
+	//玩家角色的细节数据
+	[HideInInspector] public PlayerDetailsSO playerDetails;
+	//玩家的生命组件
+	[HideInInspector] public Health health;
+	//玩家的SpriteRenderer组件
+	[HideInInspector] public SpriteRenderer spriteRenderer;
+	//玩家的Animator组件
+	[HideInInspector] public Animator animator;
+	/// <summary>
+	/// 玩家当前拥有的武器列表
+	/// </summary>
+	public List<Weapon> weaponList = new List<Weapon>();
+
+	[HideInInspector] public IdleEvent idleEvent;
+	[HideInInspector] public AimWeaponEvent aimWeaponEvent;
+	[HideInInspector] public MovementByVelocityEvent movementByVelocityEvent;
+	[HideInInspector] public MovementToPositionEvent movementToPositionEvent;
+	[HideInInspector] public SetActiveWeaponEvent setActiveWeaponEvent;
+	[HideInInspector] public ActiveWeapon activeWeapon;
+	[HideInInspector] public FireWeaponEvent fireWeaponEvent;
+	[HideInInspector] public WeaponFiredEvent weaponFiredEvent;
+	[HideInInspector] public ReloadWeaponEvent reloadWeaponEvent;
+	[HideInInspector] public WeaponReloadEvent weaponReloadEvent;
+
+
+	//Awake() 只负责做内部组件引用
+	private void Awake()
+	{
+		health = GetComponent<Health>();
+		spriteRenderer = GetComponent<SpriteRenderer>();
+		animator = GetComponent<Animator>();
+		idleEvent = GetComponent<IdleEvent>();
+		aimWeaponEvent = GetComponent<AimWeaponEvent>();
+		movementByVelocityEvent = GetComponent<MovementByVelocityEvent>();
+		movementToPositionEvent = GetComponent<MovementToPositionEvent>();
+		setActiveWeaponEvent = GetComponent<SetActiveWeaponEvent>();
+		activeWeapon = GetComponent<ActiveWeapon>();
+		fireWeaponEvent = GetComponent<FireWeaponEvent>();
+		weaponFiredEvent = GetComponent<WeaponFiredEvent>();
+		reloadWeaponEvent = GetComponent<ReloadWeaponEvent>();
+		weaponReloadEvent = GetComponent<WeaponReloadEvent>();
+	}
+
+	/// <summary>
+	/// 负责接收外部数据并设置玩家的属性，玩家的生命值
+	/// </summary>
+	/// <param name="playerDetailsSO"></param>
+	public void Initialize(PlayerDetailsSO playerDetailsSO)
+	{
+		this.playerDetails = playerDetailsSO;
+
+		CreatePlayerStartingWeapons();
+
+		SetPlayerHealth();
+	}
+
+	/// <summary>
+	/// 创建玩家的初始武器
+	/// </summary>
+	private void CreatePlayerStartingWeapons()
+	{
+		weaponList.Clear();
+
+		foreach (WeaponDetailsSO weaponDetails in playerDetails.startingWeaponList)
+		{
+			AddWeaponToPlayer(weaponDetails);
+		}
+	}
+
+	/// <summary>
+	/// 设置玩家的初始和当前生命值
+	/// </summary>
+	private void SetPlayerHealth()
+	{
+		health.SetStartingHealth(playerDetails.playerHealthAmount);
+	}
+
+	/// <summary>
+	/// 为玩家添加武器，初始化玩家和获得新武器时调用
+	/// </summary>
+	public Weapon AddWeaponToPlayer(WeaponDetailsSO weaponDetails)
+	{
+		Weapon weapon = new Weapon()
+		{
+			weaponDetails = weaponDetails,
+			weaponReloadTimer = 0f,
+			weaponClipRemainingAmmo = weaponDetails.weaponClipAmmoCapacity,
+			weaponRemainingAmmo = weaponDetails.weaponAmmoCapacity,
+			isWeaponReloading = false
+		};
+
+		weaponList.Add(weapon);
+
+		//设置新武器在武器列表中的位置
+		weapon.weaponListPosition = weaponList.Count;
+
+		//把新武器设置为当前激活的武器
+		setActiveWeaponEvent.CallSetActiveWeaponEvent(weapon);
+
+		return weapon;
+	}
+
+	/// <summary>
+	/// 获取玩家的当前位置
+	/// </summary>
+	/// <returns></returns>
+	public Vector3 GetPlayerPosition()
+	{
+		return transform.position;
+	}
+}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2708e4084c4a1534ba646096300f778c, type: 3}
+  m_Name: Room_CorridorNS_MyRooms_1
+  m_EditorClassIdentifier: 
+  guid: 56401470f1963824a9cd4a2164aabe90
+  prefab: {fileID: 4307978332853128837, guid: ce293797f9629bd4f811da8dcb0bbd1a, type: 3}
+  previousPrefab: {fileID: 4307978332853128837, guid: ce293797f9629bd4f811da8dcb0bbd1a, type: 3}
+  roomNodeType: {fileID: 11400000, guid: dba1f9f9a5259a841919d21b1b707680, type: 2}
+  lowerBounds: {x: -6, y: -9}
+  upperBounds: {x: 4, y: 14}
+  doorwayList:
+  - position: {x: -4, y: 14}
+    orientation: 0
+    doorPrefab: {fileID: 0}
+    doorwayStartCopyPosition: {x: 0, y: 0}
+    doorwayCopyTileWidth: 0
+    doorwayCopyTileHeight: 0
+    isConnected: 0
+    isUnavailable: 0
+  - position: {x: 2, y: -9}
+    orientation: 2
+    doorPrefab: {fileID: 0}
+    doorwayStartCopyPosition: {x: 0, y: 0}
+    doorwayCopyTileWidth: 0
+    doorwayCopyTileHeight: 0
+    isConnected: 0
+    isUnavailable: 0
+  spawnPositionArray:
+  - {x: -1, y: 0}

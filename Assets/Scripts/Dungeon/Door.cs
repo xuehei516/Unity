@@ -1,0 +1,89 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[RequireComponent(typeof(Animator))]
+[DisallowMultipleComponent]
+public class Door : MonoBehaviour
+{
+    [Tooltip("门对象上的碰撞体组件")]
+    [SerializeField] private BoxCollider2D doorCollider;
+
+    [HideInInspector] public bool isBossRoomDoor = false;
+    private BoxCollider2D doorTrigger;
+    private bool isOpen = false;
+    private bool previouslyOpened = false;
+    private Animator animator;
+
+	private void Awake()
+	{
+        doorCollider.enabled = false;
+
+        animator = GetComponent<Animator>();
+        doorTrigger = GetComponent<BoxCollider2D>();
+	}
+
+	private void OnEnable()
+	{
+		//父房间被禁用时，动画参数会被重置，所以在启用时重新设置动画参数
+		animator.SetBool(Settings.open, isOpen);
+	}
+
+	private void OnTriggerEnter2D(Collider2D collision)
+	{
+		if (collision.tag == Settings.playerTag || collision.tag == Settings.playerWeapon)
+        {
+            OpenDoor();
+		}
+	}
+
+    public void OpenDoor()
+    {
+		if (!isOpen)
+		{
+            isOpen = true;
+            previouslyOpened = true;
+            //关闭实体碰撞体（允许通行）和触发器（不需要再次触发）
+            doorCollider.enabled = false;
+            doorTrigger.enabled = false;
+
+            animator.SetBool(Settings.open, true);
+
+            if (GameResources.Instance.doorOpenCloseSoundEffect !=null)
+            {
+                SoundEffectManager.Instance.PlaySoundEffect(GameResources.Instance.doorOpenCloseSoundEffect);
+			}
+		}
+	}
+
+    public void LockDoor()
+    {
+        isOpen = false;
+        doorCollider.enabled = true;
+        doorTrigger.enabled = false;
+
+        animator.SetBool(Settings.open, false);
+	}
+
+    public void UnlockDoor()
+    {
+        //doorCollider.enabled = false;
+        doorTrigger.enabled = true;
+
+        //如果之前打开过门，则再次打开门
+        if (previouslyOpened)
+        {
+            isOpen = false;
+            OpenDoor();
+		}
+	}
+
+#if UNITY_EDITOR
+	private void OnValidate()
+	{
+		HelperUtilities.ValidateCheckNullValue(this, nameof(doorCollider), doorCollider);
+	}
+
+#endif
+
+}

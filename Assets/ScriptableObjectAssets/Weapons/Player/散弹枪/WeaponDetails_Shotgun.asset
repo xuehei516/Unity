@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d812da0caafce6445992c604ed89f336, type: 3}
+  m_Name: WeaponDetails_Shotgun
+  m_EditorClassIdentifier: 
+  weaponName: Shotgun
+  weaponSprite: {fileID: 21300000, guid: 957e7c5a4532c7b4fa28cd31bf5aee5d, type: 3}
+  weaponShootPosition: {x: 1.376, y: 0.208, z: 0}
+  weaponCurrentAmmo: {fileID: 11400000, guid: fe337284f9ce9554284bdd09200e450c, type: 2}
+  hasInfiniteAmmo: 0
+  hasInfiniteClipCapacity: 0
+  weaponClipAmmoCapacity: 4
+  weaponAmmoCapacity: 40
+  weaponFireRate: 0.4
+  weaponPrechargeTime: 0
+  weaponReloadTime: 1
+  weaponFiringSoundEffect: {fileID: 11400000, guid: ed76241dc7388e74f9314adc30debd68, type: 2}
+  weaponReloadingSoundEffect: {fileID: 11400000, guid: 2f2f1f9dfbd9e1f4ba2abf48887af8b5, type: 2}
+  WeaponShootEffect: {fileID: 11400000, guid: a54b0194296ab3b4a922de3fe4ea5c79, type: 2}
