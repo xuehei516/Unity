@@ -36,6 +36,7 @@ GameObject:
   - component: {fileID: 6788063396089236814}
   - component: {fileID: 5559643247098877646}
   - component: {fileID: 7758530691441879043}
+  - component: {fileID: -4175253450005436109}
   m_Layer: 10
   m_Name: PLayer
   m_TagString: Player
@@ -289,8 +290,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerDetails: {fileID: 0}
   health: {fileID: 0}
-  spriteRenderer: {fileID: 0}
+  spriteRenderersArray: []
   animator: {fileID: 0}
+  playerControl: {fileID: 0}
   idleEvent: {fileID: 0}
   aimWeaponEvent: {fileID: 0}
   movementByVelocityEvent: {fileID: 0}
@@ -301,6 +303,9 @@ MonoBehaviour:
   weaponFiredEvent: {fileID: 0}
   reloadWeaponEvent: {fileID: 0}
   weaponReloadEvent: {fileID: 0}
+  healthEvent: {fileID: 0}
+  destroyedEvent: {fileID: 0}
+  flashEffect: {fileID: 0}
 --- !u!114 &1105087137910137534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,6 +319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   movementDetails: {fileID: 11400000, guid: 5e97ef2c552367244be0dae2bf1b96ae, type: 2}
+  isPlayerRolling: 0
 --- !u!114 &5644804999125338430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -545,6 +551,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfd1baaf9549b3d418e41e7ec4d5f5cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isDamageable: 1
+--- !u!114 &-4175253450005436109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706687949575424738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffeee95b6a325d74696f051d98111fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1685472834900302121

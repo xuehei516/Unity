@@ -34,10 +34,10 @@ using UnityEngine.Rendering;
 #endregion
 public class Player : MonoBehaviour
 {
-	
+
 	[HideInInspector] public PlayerDetailsSO playerDetails;
 	[HideInInspector] public Health health;
-	[HideInInspector] public SpriteRenderer spriteRenderer;
+	[HideInInspector] public SpriteRenderer[] spriteRenderersArray;
 	[HideInInspector] public Animator animator;
 	[HideInInspector] public PlayerControl playerControl;
 	/// <summary>
@@ -58,10 +58,12 @@ public class Player : MonoBehaviour
 	[HideInInspector] public HealthEvent healthEvent;
 	[HideInInspector] public DestroyedEvent destroyedEvent;
 
+	[HideInInspector] public FlashEffect flashEffect;
+
 	private void Awake()
 	{
 		health = GetComponent<Health>();
-		spriteRenderer = GetComponent<SpriteRenderer>();
+		spriteRenderersArray = GetComponentsInChildren<SpriteRenderer>();
 		animator = GetComponent<Animator>();
 		playerControl = GetComponent<PlayerControl>();
 
@@ -77,6 +79,8 @@ public class Player : MonoBehaviour
 		weaponReloadEvent = GetComponent<WeaponReloadedEvent>();
 		healthEvent = GetComponent<HealthEvent>();
 		destroyedEvent = GetComponent<DestroyedEvent>();
+
+		flashEffect = GetComponent<FlashEffect>();
 	}
 
 	private void OnEnable()
@@ -91,10 +95,22 @@ public class Player : MonoBehaviour
 
 	private void HealthEvent_OnHealthChanged(HealthEvent healthEvent, HealthEventArgs healthEventArgs)
 	{
+		if (healthEventArgs.damageAmount > 0)
+			StartCoroutine(PostFlashAfterHitCoroutine());
+
 		if (healthEventArgs.healthAmount <= 0)
 		{
 			destroyedEvent.CallDestroyedEvent(true);
 		}
+	}
+
+	private IEnumerator PostFlashAfterHitCoroutine()
+	{
+		health.isDamageable = false;
+
+		yield return flashEffect.FlashRoutine(playerDetails.immuneShader, Color.white, playerDetails.immuneAfterHitTime, spriteRenderersArray, spriteRenderersArray[0].material);
+		
+		health.isDamageable = true;
 	}
 
 	/// <summary>

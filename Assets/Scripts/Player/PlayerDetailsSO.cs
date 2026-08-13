@@ -40,6 +40,9 @@ public class PlayerDetailsSO : ScriptableObject
 	[Tooltip("玩家受到伤害后是否无敌")]
 	public bool isImmuneAfterHit = false;
 
+	[Tooltip("无敌效果着色器")]
+	public Shader immuneShader;
+
 	[Tooltip("玩家受到伤害后无敌的时间")]
 	public float immuneAfterHitTime = 1f;
 #if UNITY_EDITOR
