@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d812da0caafce6445992c604ed89f336, type: 3}
+  m_Name: WeaponDetails_Pistol_Boss
+  m_EditorClassIdentifier: 
+  weaponName: Pistol Boss
+  weaponSprite: {fileID: 21300000, guid: 63ad0606bd6d665498cfcf954024039a, type: 3}
+  weaponShootPosition: {x: 1.15, y: 0.3, z: 0}
+  weaponCurrentAmmoSO: {fileID: 11400000, guid: edf14e0a37e1ed342bd556061221798b, type: 2}
+  hasInfiniteAmmo: 1
+  hasInfiniteClipCapacity: 0
+  weaponClipAmmoCapacity: 10
+  weaponAmmoCapacity: 0
+  weaponFireRate: 0.25
+  weaponPrechargeTime: 0
+  weaponReloadTime: 1.2
+  weaponFiringSoundEffect: {fileID: 11400000, guid: ec8f857c9c918c94891ffcfa335749c3, type: 2}
+  weaponReloadingSoundEffect: {fileID: 11400000, guid: 0da3db224ad7dfe4ebe902f8e85c10fb, type: 2}
+  WeaponShootEffect: {fileID: 11400000, guid: b961f578988a74a429190bb713b7679d, type: 2}

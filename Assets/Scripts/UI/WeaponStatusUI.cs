@@ -61,7 +61,7 @@ public class UIWeaponStatusUI : MonoBehaviour
 		player.reloadWeaponEvent.OnReloadWeaponEvent += ReloadWeaponEvent_OnReloadWeapon;
 
 		// 武器装弹完成事件
-		player.weaponReloadEvent.OnWeaponReload += WeaponReloadedEvent_OnWeaponReloaded;
+		player.weaponReloadEvent.OnWeaponReloaded += WeaponReloadedEvent_OnWeaponReloaded;
 	}
 
 	private void OnDisable()
@@ -72,7 +72,7 @@ public class UIWeaponStatusUI : MonoBehaviour
 
         player.reloadWeaponEvent.OnReloadWeaponEvent -= ReloadWeaponEvent_OnReloadWeapon;
 
-        player.weaponReloadEvent.OnWeaponReload -= WeaponReloadedEvent_OnWeaponReloaded;
+        player.weaponReloadEvent.OnWeaponReloaded -= WeaponReloadedEvent_OnWeaponReloaded;
 	}
 
 	private void Start()
@@ -151,7 +151,7 @@ public class UIWeaponStatusUI : MonoBehaviour
 	/// </summary>
 	/// <param name="weaponReloadEvent"></param>
 	/// <param name="weaponReloadEventArgs"></param>
-	private void WeaponReloadedEvent_OnWeaponReloaded(WeaponReloadEvent weaponReloadEvent, WeaponReloadEventArgs weaponReloadEventArgs)
+	private void WeaponReloadedEvent_OnWeaponReloaded(WeaponReloadedEvent weaponReloadEvent, WeaponReloadEventArgs weaponReloadEventArgs)
 	{
 		WeaponReloaded(weaponReloadEventArgs.weapon);
 	}

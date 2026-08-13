@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 #region 需要的组件
-[RequireComponent(typeof(Health))]
 [RequireComponent(typeof(SortingGroup))]
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Animator))]
@@ -27,20 +26,20 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(WeaponFiredEvent))]
 [RequireComponent(typeof(FireWeapon))]
 [RequireComponent(typeof(ReloadWeaponEvent))]
-[RequireComponent(typeof(WeaponReloadEvent))]
+[RequireComponent(typeof(WeaponReloadedEvent))]
 [RequireComponent(typeof(ReloadWeapon))]
+[RequireComponent(typeof(HealthEvent))]
+[RequireComponent(typeof(Health))]
 [DisallowMultipleComponent]
 #endregion
 public class Player : MonoBehaviour
 {
-	//玩家角色的细节数据
+	
 	[HideInInspector] public PlayerDetailsSO playerDetails;
-	//玩家的生命组件
 	[HideInInspector] public Health health;
-	//玩家的SpriteRenderer组件
 	[HideInInspector] public SpriteRenderer spriteRenderer;
-	//玩家的Animator组件
 	[HideInInspector] public Animator animator;
+	[HideInInspector] public PlayerControl playerControl;
 	/// <summary>
 	/// 玩家当前拥有的武器列表
 	/// </summary>
@@ -55,15 +54,17 @@ public class Player : MonoBehaviour
 	[HideInInspector] public FireWeaponEvent fireWeaponEvent;
 	[HideInInspector] public WeaponFiredEvent weaponFiredEvent;
 	[HideInInspector] public ReloadWeaponEvent reloadWeaponEvent;
-	[HideInInspector] public WeaponReloadEvent weaponReloadEvent;
+	[HideInInspector] public WeaponReloadedEvent weaponReloadEvent;
+	[HideInInspector] public HealthEvent healthEvent;
+	[HideInInspector] public DestroyedEvent destroyedEvent;
 
-
-	//Awake() 只负责做内部组件引用
 	private void Awake()
 	{
 		health = GetComponent<Health>();
 		spriteRenderer = GetComponent<SpriteRenderer>();
 		animator = GetComponent<Animator>();
+		playerControl = GetComponent<PlayerControl>();
+
 		idleEvent = GetComponent<IdleEvent>();
 		aimWeaponEvent = GetComponent<AimWeaponEvent>();
 		movementByVelocityEvent = GetComponent<MovementByVelocityEvent>();
@@ -73,7 +74,27 @@ public class Player : MonoBehaviour
 		fireWeaponEvent = GetComponent<FireWeaponEvent>();
 		weaponFiredEvent = GetComponent<WeaponFiredEvent>();
 		reloadWeaponEvent = GetComponent<ReloadWeaponEvent>();
-		weaponReloadEvent = GetComponent<WeaponReloadEvent>();
+		weaponReloadEvent = GetComponent<WeaponReloadedEvent>();
+		healthEvent = GetComponent<HealthEvent>();
+		destroyedEvent = GetComponent<DestroyedEvent>();
+	}
+
+	private void OnEnable()
+	{
+		healthEvent.OnHealthChanged += HealthEvent_OnHealthChanged;
+	}
+
+	private void OnDisable()
+	{
+		healthEvent.OnHealthChanged -= HealthEvent_OnHealthChanged;
+	}
+
+	private void HealthEvent_OnHealthChanged(HealthEvent healthEvent, HealthEventArgs healthEventArgs)
+	{
+		if (healthEventArgs.healthAmount <= 0)
+		{
+			destroyedEvent.CallDestroyedEvent(true);
+		}
 	}
 
 	/// <summary>

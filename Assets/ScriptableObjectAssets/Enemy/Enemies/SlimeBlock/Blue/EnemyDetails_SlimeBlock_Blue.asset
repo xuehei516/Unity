@@ -14,3 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: SlimeBlock Blue
   enemyPrefab: {fileID: 6513513876447011517, guid: d3cba1d83efe5c642a14f2ecac20992d, type: 3}
+  chaseDistance: 50
+  enemyStandardMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  enemyMaterializeTime: 3
+  enemyMaterializeShader: {fileID: -6465566751694194690, guid: 5fec8f8e6ea244648a3c6ede24a56288, type: 3}
+  enemyMaterializeColor: {r: 0.84298223, g: 8.47419, b: 0, a: 0.21568628}
+  enemyWeaponDetailsSO: {fileID: 11400000, guid: 0cfd41b8e9b67de44953bf2db1dd82ec, type: 2}
+  firingIntervalMin: 2
+  firingIntervalMax: 3
+  firingDurationMin: 3
+  firingDurationMax: 4
+  firingLineOfSightRequired: 1
+  enemyHealthDetailsArray:
+  - DungeonLevelSO: {fileID: 11400000, guid: 7cfdf7fc7a79a354d8b34d1063b2c148, type: 2}
+    enemyHealthAmount: 20
+  - DungeonLevelSO: {fileID: 11400000, guid: bc1943076a765da4ebc4177b1b9d2a97, type: 2}
+    enemyHealthAmount: 25
+  - DungeonLevelSO: {fileID: 11400000, guid: 0ab2e43afdad06344a898e01235ac964, type: 2}
+    enemyHealthAmount: 35
+  - DungeonLevelSO: {fileID: 11400000, guid: e451640ba0e0d3046aa3724e49891821, type: 2}
+    enemyHealthAmount: 35
+  - DungeonLevelSO: {fileID: 11400000, guid: c19417fa53b5fb446a17ee6542b9158b, type: 2}
+    enemyHealthAmount: 35
+  - DungeonLevelSO: {fileID: 11400000, guid: 6a993a870d9574d4ebc045944313edb4, type: 2}
+    enemyHealthAmount: 40
+  isImmuneAfterHit: 0
+  hitImmunityTime: 0

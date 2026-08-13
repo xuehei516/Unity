@@ -55,3 +55,44 @@ MonoBehaviour:
   - {x: -6, y: 28}
   - {x: 5, y: 27}
   - {x: 19, y: 27}
+  enemiesByLevelList:
+  - dungeonLevel: {fileID: 11400000, guid: 7cfdf7fc7a79a354d8b34d1063b2c148, type: 2}
+    spawnableObjectRatioList:
+    - dungeonObject: {fileID: 11400000, guid: 3d85414c04531ea4396f71bf85657e95, type: 2}
+      ratio: 1
+  - dungeonLevel: {fileID: 11400000, guid: bc1943076a765da4ebc4177b1b9d2a97, type: 2}
+    spawnableObjectRatioList:
+    - dungeonObject: {fileID: 11400000, guid: 3d85414c04531ea4396f71bf85657e95, type: 2}
+      ratio: 1
+    - dungeonObject: {fileID: 11400000, guid: f6886211ca37885489419ec3eed53608, type: 2}
+      ratio: 1
+  - dungeonLevel: {fileID: 11400000, guid: 0ab2e43afdad06344a898e01235ac964, type: 2}
+    spawnableObjectRatioList:
+    - dungeonObject: {fileID: 11400000, guid: 3d85414c04531ea4396f71bf85657e95, type: 2}
+      ratio: 1
+    - dungeonObject: {fileID: 11400000, guid: f6886211ca37885489419ec3eed53608, type: 2}
+      ratio: 1
+    - dungeonObject: {fileID: 11400000, guid: e55f3b43f19201b4fa7578a5bcf57d51, type: 2}
+      ratio: 1
+  roomEnemySpawnParametersList:
+  - dungeonLevelSO: {fileID: 11400000, guid: 7cfdf7fc7a79a354d8b34d1063b2c148, type: 2}
+    minTotalEnemiesToSpawn: 1
+    maxTotalEnemiesToSpawn: 1
+    minConcurrentEnemies: 1
+    maxConcurrentEnemies: 1
+    minSpawnInterval: 2
+    maxSpawnInterval: 4
+  - dungeonLevelSO: {fileID: 11400000, guid: bc1943076a765da4ebc4177b1b9d2a97, type: 2}
+    minTotalEnemiesToSpawn: 2
+    maxTotalEnemiesToSpawn: 2
+    minConcurrentEnemies: 2
+    maxConcurrentEnemies: 2
+    minSpawnInterval: 1
+    maxSpawnInterval: 2
+  - dungeonLevelSO: {fileID: 11400000, guid: 0ab2e43afdad06344a898e01235ac964, type: 2}
+    minTotalEnemiesToSpawn: 3
+    maxTotalEnemiesToSpawn: 3
+    minConcurrentEnemies: 3
+    maxConcurrentEnemies: 3
+    minSpawnInterval: 1
+    maxSpawnInterval: 2

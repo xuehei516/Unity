@@ -2,105 +2,144 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//ÓÃÓÚ´æ´¢·¿¼äÉú³ÉÊı¾İµÄÀà£¬°üº¬·¿¼äµÄ»ù±¾ÊôĞÔ¡¢Á¬½Ó¹ØÏµÒÔ¼°Éú³É×´Ì¬µÈĞÅÏ¢
+//ç”¨äºå­˜å‚¨æˆ¿é—´ç”Ÿæˆæ•°æ®çš„ç±»ï¼ŒåŒ…å«æˆ¿é—´çš„åŸºæœ¬å±æ€§ã€è¿æ¥å…³ç³»ä»¥åŠç”ŸæˆçŠ¶æ€ç­‰ä¿¡æ¯
 public class Room
 {
-	#region ±äÁ¿
-
+	#region å˜é‡
 	/// <summary>
-	/// ·¿¼äµÄÎ¨Ò»±êÊ¶·û
+	/// æˆ¿é—´çš„å”¯ä¸€æ ‡è¯†ç¬¦
 	/// </summary>
 	public string id;
 
 	/// <summary>
-	/// ¶ÔÓ¦µÄ·¿¼äÄ£°åID
+	/// å¯¹åº”çš„æˆ¿é—´æ¨¡æ¿ID
 	/// </summary>
 	public string templateId;
 
 	/// <summary>
-	/// ·¿¼äÊ¹ÓÃµÄÔ¤ÖÆÌå
+	/// æˆ¿é—´ä½¿ç”¨çš„é¢„åˆ¶ä½“
 	/// </summary>
 	public GameObject prefab;
 
 	/// <summary>
-	/// ·¿¼äµÄ½ÚµãÀàĞÍ£¨ÀıÈç£ºÈë¿Ú£¬Boss£¬±¦²Ø·¿¼äµÈ£©
+	/// æˆ¿é—´çš„èŠ‚ç‚¹ç±»å‹ï¼ˆä¾‹å¦‚ï¼šå…¥å£ï¼ŒBossï¼Œå®è—æˆ¿é—´ç­‰ï¼‰
 	/// </summary>
 	public RoomNodeTypeSO roomNodeType;
 
 	/// <summary>
-	/// ·¿¼äµÄ×óÏÂ½Ç±ß½ç£¬Òª·ÅÖÃµÄÎ»ÖÃ
+	/// æˆ¿é—´çš„å·¦ä¸‹è§’è¾¹ç•Œï¼Œè¦æ”¾ç½®çš„ä½ç½®
 	/// </summary>
 	public Vector2Int lowerBounds;
 
 	/// <summary>
-	/// ·¿¼äµÄÓÒÉÏ½Ç±ß½ç£¬Òª·ÅÖÃµÄÎ»ÖÃ
+	/// æˆ¿é—´çš„å³ä¸Šè§’è¾¹ç•Œï¼Œè¦æ”¾ç½®çš„ä½ç½®
 	/// </summary>
 	public Vector2Int upperBounds;
 
 	/// <summary>
-	/// ·¿¼äÄ£°åµÄ×óÏÂ½Ç±ß½ç£¬prefrabÖĞ¶¨ÒåµÄÎ»ÖÃ
+	/// æˆ¿é—´æ¨¡æ¿çš„å·¦ä¸‹è§’è¾¹ç•Œï¼Œprefrabä¸­å®šä¹‰çš„ä½ç½®
 	/// </summary>
 	public Vector2Int templateLowerBounds;
 
 	/// <summary>
-	/// ·¿¼äÄ£°åµÄÓÒÉÏ½Ç±ß½ç£¬prefrabÖĞ¶¨ÒåµÄÎ»ÖÃ
+	/// æˆ¿é—´æ¨¡æ¿çš„å³ä¸Šè§’è¾¹ç•Œï¼Œprefrabä¸­å®šä¹‰çš„ä½ç½®
 	/// </summary>
 	public Vector2Int templateUpperBounds;
 
 	/// <summary>
-	/// ·¿¼äÄÚµÄÉú³ÉÎ»ÖÃÊı×é£¨ÓÃÓÚÉú³ÉµĞÈË¡¢µÀ¾ßµÈ£©
+	/// æˆ¿é—´å†…çš„ç”Ÿæˆä½ç½®æ•°ç»„ï¼ˆç”¨äºç”Ÿæˆæ•Œäººã€é“å…·ç­‰ï¼‰
 	/// </summary>
 	public Vector2Int[] spawnPositionArray;
 
 	/// <summary>
-	/// ÏàÁ¬µÄ×Ó·¿¼äµÄIDÁĞ±í
+	/// ç›¸è¿çš„å­æˆ¿é—´çš„IDåˆ—è¡¨
 	/// </summary>
 	public List<string> childRoomIDList;
 
 	/// <summary>
-	/// ¸¸·¿¼ä£¨À´Ô´·¿¼ä£©µÄID
+	/// çˆ¶æˆ¿é—´ï¼ˆæ¥æºæˆ¿é—´ï¼‰çš„ID
 	/// </summary>
 	public string parentRoomID;
 
 	/// <summary>
-	/// ·¿¼äÄÚµÄÃÅµÀÁĞ±í
+	/// æˆ¿é—´å†…çš„é—¨é“åˆ—è¡¨
 	/// </summary>
 	public List<Doorway> doorwayList;
 
 	/// <summary>
-	/// ±ê¼Ç·¿¼äÊÇ·ñÒÑ¾­±»·ÅÖÃÔÚ³¡¾°ÖĞ
+	/// æ ‡è®°æˆ¿é—´æ˜¯å¦å·²ç»è¢«æ”¾ç½®åœ¨åœºæ™¯ä¸­
 	/// </summary>
 	public bool isPositioned = false;
 
 	/// <summary>
-	/// ³¡¾°ÖĞÊµ¼ÊÉú³ÉµÄ·¿¼äÊµÀıÒıÓÃ
+	/// åœºæ™¯ä¸­å®é™…ç”Ÿæˆçš„æˆ¿é—´å®ä¾‹å¼•ç”¨
 	/// </summary>
 	public InstantiatedRoom instantiatedRoom;
 
 	/// <summary>
-	/// ·¿¼äÊÇ·ñÒÑ¾­±»µãÁÁ£¨ÀıÈçÔÚĞ¡µØÍ¼»òÊÓÒ°ÖĞ¿É¼û£©
+	/// æˆ¿é—´æ˜¯å¦å·²ç»è¢«ç‚¹äº®ï¼ˆä¾‹å¦‚åœ¨å°åœ°å›¾æˆ–è§†é‡ä¸­å¯è§ï¼‰
 	/// </summary>
 	public bool isLit = false;
 
 	/// <summary>
-	/// ·¿¼äÄÚµÄµĞÈËÊÇ·ñÒÑ±»Çå¿Õ
+	/// æˆ¿é—´å†…çš„æ•Œäººæ˜¯å¦å·²è¢«æ¸…ç©º
 	/// </summary>
 	public bool isClearedOfEnemies = false;
 
 	/// <summary>
-	/// Íæ¼ÒÖ®Ç°ÊÇ·ñ·ÃÎÊ¹ı´Ë·¿¼ä
+	/// ç©å®¶ä¹‹å‰æ˜¯å¦è®¿é—®è¿‡æ­¤æˆ¿é—´
 	/// </summary>
 	public bool isPreviouslyVisited = false;
 
-	#endregion
+	[Tooltip("ä¿å­˜æˆ¿é—´åœ¨ä¸åŒå…³å¡ä¸­ç”Ÿæˆæ•Œäººå¯¹è±¡çš„åˆ—è¡¨")] 
+	public List<SpawnableObjectsByLevel<EnemyDetailsSO>> enemiesByLevelList;
 
-	#region ¹¹Ôìº¯Êı
+	[Tooltip("ä¿å­˜ä¸åŒå…³å¡ç”Ÿæˆæ•Œäººå‚æ•°çš„åˆ—è¡¨")]
+	public List<RoomEnemySpawnParameters> roomLevelEnemySpawnParametersList;
+
+	#endregion
 
 	public Room()
 	{
 		childRoomIDList = new List<string>();
 		doorwayList = new List<Doorway>();
 	}
+	
 
-	#endregion
+	/// <summary>
+	/// æ ¹æ®ä¼ å…¥çš„åœ°ç‰¢å…³å¡è·å–æˆ¿é—´çš„éšæœºç”Ÿæˆæ•Œäººæ€»æ•°
+	/// </summary>
+	/// <param name="dungeonLevelSO"></param>
+	/// <returns></returns>
+	public int GetNumberOfEnemiesToSpawn(DungeonLevelSO dungeonLevelSO)
+	{
+		foreach (RoomEnemySpawnParameters roomEnemySpawnParameters in roomLevelEnemySpawnParametersList)
+		{
+			if (roomEnemySpawnParameters.dungeonLevelSO == dungeonLevelSO)
+			{
+				return Random.Range(roomEnemySpawnParameters.minTotalEnemiesToSpawn, roomEnemySpawnParameters.maxTotalEnemiesToSpawn + 1);
+			}
+		}
+
+		return 0;
+	}
+
+
+	/// <summary>
+	/// æ ¹æ®ä¼ å…¥çš„åœ°ç‰¢å…³å¡è·å–æˆ¿é—´çš„æ•Œäººç”Ÿæˆå‚æ•°
+	/// </summary>
+	/// <param name="dungeonLevelSO"></param>
+	/// <returns></returns>
+	public RoomEnemySpawnParameters GetRoomEnemySpawnParameters(DungeonLevelSO dungeonLevelSO)
+	{
+		foreach(RoomEnemySpawnParameters roomEnemySpawnParameters in roomLevelEnemySpawnParametersList)
+		{
+			if (roomEnemySpawnParameters.dungeonLevelSO == dungeonLevelSO)
+			{
+				return roomEnemySpawnParameters;
+			}
+		}
+
+		return null;
+	}
 }

@@ -40,6 +40,10 @@ PrefabInstance:
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2630320470418730598, guid: 2f32c8fffea085645b5c1ba927d1f562, type: 3}
+      propertyPath: movementDetails
+      value: 
+      objectReference: {fileID: 11400000, guid: cdf66b3d890a4b64785cd9d8aade3706, type: 2}
     - target: {fileID: 4264005543915433461, guid: 2f32c8fffea085645b5c1ba927d1f562, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
       value: 1.875

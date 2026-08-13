@@ -7,15 +7,25 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
 {
-	// 存储已生成的房间的数据字典
+	/// <summary>
+    /// 存储已生成的房间的数据字典
+    /// </summary>
 	public Dictionary<string,Room> dungeonBuilderRoomDictionary = new Dictionary<string, Room>();
-	// 房间模板的数据字典
+	/// <summary>
+    /// 房间模板的数据字典
+    /// </summary>
 	private Dictionary<string, RoomTemplateSO> roomTemplateDictionary = new Dictionary<string, RoomTemplateSO>();
-	// 当前地牢关卡可用的所有房间模板的列表
+	/// <summary>
+    /// 当前地牢关卡可用的所有房间模板的列表
+    /// </summary>
 	private List<RoomTemplateSO> roomTemplateList = null;
-	// 包含所有房间节点类型的列表
+	/// <summary>
+    /// 包含所有房间节点类型的列表
+    /// </summary>
 	private RoomNodeTypeListSO roomNodeTypeList;
-	// 标记当前地牢生成过程是否最终成功的标志位
+	/// <summary>
+    /// 标记当前地牢生成过程是否最终成功的标志位
+    /// </summary>
 	private bool dungeonBuildSussessful;
 
     //该单例实例化时，加载房间类型列表
@@ -49,7 +59,7 @@ public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
     /// </summary>
     /// <param name="currentDungeonLevel"></param>
     /// <returns></returns>
-    public bool GenerateDungeon(DungeonLevel currentDungeonLevel)
+    public bool GenerateDungeon(DungeonLevelSO currentDungeonLevel)
     {
         roomTemplateList = currentDungeonLevel.roomTemplateList;
 
@@ -235,7 +245,7 @@ public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
 	}
 
 	/// <summary>
-    /// 根据房间模板和房间节点创建一个房间，并且将房间节点的子节点列表复制到房间的子房间ID列表中
+    /// 根据房间模板和房间节点创建并初始化一个房间
     /// </summary>
     /// <param name="roomTemplate"></param>
     /// <param name="roomNode"></param>
@@ -269,6 +279,18 @@ public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
         {
             room.parentRoomID = roomNode.parentRoomNodeIDList[0];
 		}
+
+        room.enemiesByLevelList = roomTemplate.enemiesByLevelList;
+        room.roomLevelEnemySpawnParametersList = roomTemplate.roomEnemySpawnParametersList;
+
+        if (room.GetNumberOfEnemiesToSpawn(GameManager.Instance.GetCurrentDungeonLevel()) > 0)
+        {
+            room.isClearedOfEnemies = false;
+        }
+        else
+        {
+            room.isClearedOfEnemies = true;
+        }
 
 		return room;
 	}
@@ -543,21 +565,18 @@ public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
             Vector3 roomPosition = new Vector3(room.lowerBounds.x - room.templateLowerBounds.x,
                 room.lowerBounds.y - room.templateLowerBounds.y, 0);
 
-            // 实例化房间预制体，保持默认旋转(Quaternion.identity)，并将其作为当前对象(DungeonBuilder)的子对象，使层级面板保持整洁
             GameObject roomGameObject = Instantiate(room.prefab, roomPosition, Quaternion.identity, transform);
 
-            // 获取刚实例化的游戏对象上的 InstantiatedRoom (实体房间) 脚本组件
             InstantiatedRoom instantiatedRoom = roomGameObject.GetComponent<InstantiatedRoom>();
 
 			// 将房间的逻辑/数据模型传递给实体房间脚本
 			instantiatedRoom.room = room;
 
-			// 调用实体房间的初始化方法（例如收集并分类所有的Tilemap对象、关闭碰撞体渲染等）
-			instantiatedRoom.Initialise(roomGameObject);
+			// 调用实体房间的初始化方法
+			instantiatedRoom.Initialise();
 
-            // 将实体房间的引用反向保存到逻辑/数据模型中，方便后续通过数据管理实体对象（比如在清空地牢时销毁它们）
-            room.instantiatedRoom = instantiatedRoom;
-
+			// 将实体房间的引用反向保存到逻辑/数据模型中，方便后续通过数据管理实体对象（比如在清空地牢时销毁它们）
+			room.instantiatedRoom = instantiatedRoom;
 		}
     }
 

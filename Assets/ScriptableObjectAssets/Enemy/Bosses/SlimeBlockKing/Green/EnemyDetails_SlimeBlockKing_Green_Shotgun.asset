@@ -14,3 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: SlimeBlockKing Green
   enemyPrefab: {fileID: 343469121316273243, guid: 22b8d833bd3804244bebb40c8a1e174b, type: 3}
+  chaseDistance: 50
+  enemyStandardMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  enemyMaterializeTime: 2
+  enemyMaterializeShader: {fileID: -6465566751694194690, guid: 5fec8f8e6ea244648a3c6ede24a56288, type: 3}
+  enemyMaterializeColor: {r: 0.7490196, g: 0, b: 0.5411765, a: 1}
+  enemyWeaponDetailsSO: {fileID: 11400000, guid: 9d24238507f5ff94abf5a7908679ae3a, type: 2}
+  firingIntervalMin: 1
+  firingIntervalMax: 3
+  firingDurationMin: 8
+  firingDurationMax: 10
+  firingLineOfSightRequired: 0
+  enemyHealthDetailsArray:
+  - DungeonLevelSO: {fileID: 11400000, guid: 7cfdf7fc7a79a354d8b34d1063b2c148, type: 2}
+    enemyHealthAmount: 300
+  - DungeonLevelSO: {fileID: 11400000, guid: bc1943076a765da4ebc4177b1b9d2a97, type: 2}
+    enemyHealthAmount: 400
+  - DungeonLevelSO: {fileID: 11400000, guid: 0ab2e43afdad06344a898e01235ac964, type: 2}
+    enemyHealthAmount: 400
+  - DungeonLevelSO: {fileID: 11400000, guid: e451640ba0e0d3046aa3724e49891821, type: 2}
+    enemyHealthAmount: 400
+  - DungeonLevelSO: {fileID: 11400000, guid: c19417fa53b5fb446a17ee6542b9158b, type: 2}
+    enemyHealthAmount: 400
+  - DungeonLevelSO: {fileID: 11400000, guid: 6a993a870d9574d4ebc045944313edb4, type: 2}
+    enemyHealthAmount: 400
+  isImmuneAfterHit: 0
+  hitImmunityTime: 0

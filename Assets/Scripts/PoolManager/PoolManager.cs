@@ -10,11 +10,6 @@ public class PoolManager : SingletonMonbehaviour<PoolManager>
     [SerializeField] private Pool[] poolArrays = null;
 
 	/// <summary>
-	/// 用于存储所有对象池的父级
-	/// </summary>
-	private Transform objectPoolTransform;
-
-	/// <summary>
 	/// 键（int）是预制体的唯一 ID，值（Queue<Component>）是保存实例化对象的队列
 	/// </summary>
 	private Dictionary<int, Queue<Component>> poolDictionary = new Dictionary<int, Queue<Component>>();
@@ -32,9 +27,6 @@ public class PoolManager : SingletonMonbehaviour<PoolManager>
 
 	private void Start()
 	{
-		//将当前挂载的 Transform 作为对象池总父节点
-		objectPoolTransform = this.gameObject.transform;
-
         for (int i = 0; i < poolArrays.Length; i++)
         {
             CreatePool(poolArrays[i].prefab, poolArrays[i].poolSize, poolArrays[i].componentType);
@@ -56,7 +48,7 @@ public class PoolManager : SingletonMonbehaviour<PoolManager>
 
 		// 创建每个池子的专属父节点分类存放
 		GameObject parentGameObject = new GameObject(prefabName + "Anchor");
-        parentGameObject.transform.SetParent(objectPoolTransform);
+        parentGameObject.transform.SetParent(transform);
 
 		// 确保字典中没有重复创建该池子
 		if (!poolDictionary.ContainsKey(poolKey))

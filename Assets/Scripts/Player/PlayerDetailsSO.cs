@@ -35,6 +35,13 @@ public class PlayerDetailsSO : ScriptableObject
 	[Tooltip("玩家手部精灵图")]
 	public Sprite playerHandSprite;
 
+	[Header("玩家无敌设置")]
+
+	[Tooltip("玩家受到伤害后是否无敌")]
+	public bool isImmuneAfterHit = false;
+
+	[Tooltip("玩家受到伤害后无敌的时间")]
+	public float immuneAfterHitTime = 1f;
 #if UNITY_EDITOR
 	private void OnValidate()
 	{

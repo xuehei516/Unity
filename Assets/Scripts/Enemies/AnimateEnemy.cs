@@ -17,34 +17,46 @@ public class AnimateEnemy : MonoBehaviour
 	{
 		enemy.movementToPositionEvent.OnMovementToPosition += MovementToPositionEvent_OnMovementToPosition;
 
+		enemy.aimWeaponEvent.OnWeaponAim += AimWeaponEvent_OnWeaponAim;
+
 		enemy.idleEvent.OnIdle += idleEvent_OnIdle;
 	}
 
 	private void OnDisable()
 	{
 		enemy.movementToPositionEvent.OnMovementToPosition -= MovementToPositionEvent_OnMovementToPosition;
-	
+
+		enemy.aimWeaponEvent.OnWeaponAim -= AimWeaponEvent_OnWeaponAim;
+
 		enemy.idleEvent.OnIdle -= idleEvent_OnIdle;
 	}
 
+	/// <summary>
+	/// 订阅移动事件
+	/// </summary>
+	/// <param name="movementToPositionEvent"></param>
+	/// <param name="movementToPositionArgs"></param>
 	private void MovementToPositionEvent_OnMovementToPosition(MovementToPositionEvent movementToPositionEvent, MovementToPositionArgs movementToPositionArgs)
 	{
-		if (enemy.transform.position.x < GameManager.Instance.GetPlayer().GetPlayerPosition().x)
-		{
-			InitialiseAimAnimationParameters();
-
-			SetAimWeaponAnimationParameters(AimDirection.Right);
-		}
-		else
-		{
-			InitialiseAimAnimationParameters();
-
-			SetAimWeaponAnimationParameters(AimDirection.Left);
-		}
-
 		SetMovementAnimationParameters();
 	}
 
+	/// <summary>
+	/// 订阅瞄准事件
+	/// </summary>
+	/// <param name="aimWeaponEvent"></param>
+	/// <param name="aimWeaponEventArgs"></param>
+	private void AimWeaponEvent_OnWeaponAim(AimWeaponEvent aimWeaponEvent, AimWeaponEventArgs aimWeaponEventArgs)
+	{
+		InitialiseAimAnimationParameters();
+
+		SetAimWeaponAnimationParameters(aimWeaponEventArgs.aimDirection);
+	}
+
+	/// <summary>
+	/// 订阅默认事件
+	/// </summary>
+	/// <param name="idleEvent"></param>
 	private void idleEvent_OnIdle(IdleEvent idleEvent)
 	{
 		SetIdleAnimationParameters();

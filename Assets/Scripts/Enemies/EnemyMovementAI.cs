@@ -29,18 +29,19 @@ public class EnemyMovementAI : MonoBehaviour
 	private WaitForFixedUpdate waitForFixedUpdate;
 	[HideInInspector] public float moveSpeed;
 	private bool chasePlayer = false;
+	[HideInInspector] public int updateFrameNumber = 1;
 
 	private void Awake()
 	{
 		enemy = GetComponent<Enemy>();
 
 		waitForFixedUpdate = new WaitForFixedUpdate();
+
+		moveSpeed = movementDetails.GetMoveSpeed();
 	}
 
 	private void Start()
 	{
-		moveSpeed = movementDetails.GetMoveSpeed();
-
 		playerReferencePosition = GameManager.Instance.GetPlayer().GetPlayerPosition();
 	}
 
@@ -67,6 +68,12 @@ public class EnemyMovementAI : MonoBehaviour
 		if (!chasePlayer)
 			return;
 		*/
+
+		// 如果游戏总帧数对设置的目标帧率取模不等于更新帧数，则返回，避免敌人同一帧同时进行路径重建，导致性能问题
+		if (Time.frameCount % Settings.targetFrameRateToSpreadPathfindingOver != updateFrameNumber)
+		{
+			return;
+		}
 
 		// 如果敌人允许追击玩家，并且当前敌人路径重建的冷却时间小于等于0，或者玩家的位置与上次记录玩家位置的距离大于设置的玩家移动距离，则重新创建路径
 		if (chasePlayer && (currentEnemyPathRebuildCooldown <= 0f || (Vector3.Distance(playerReferencePosition, GameManager.Instance.GetPlayer().GetPlayerPosition()) >
@@ -107,7 +114,7 @@ public class EnemyMovementAI : MonoBehaviour
 
 		movementSteps = AStar.BuildPath(currentRoom, enemyGridPosition, playerGridPosition);
 
-		// 避免敌人先试图倒退走到脚下网格中心点
+		// 避免敌人先试图倒退走到脚下网格中心点（起点）
 		if (movementSteps != null)
 		{
 			movementSteps.Pop();
@@ -197,4 +204,10 @@ public class EnemyMovementAI : MonoBehaviour
 		// 当走完栈里所有的点，意味着到达玩家身边或者路径走到尽头，让敌人待机
 		enemy.idleEvent.CallIdleEvent();
 	}
+
+	public void SetUpdateFrameNumber(int frameNumber) 
+	{
+		updateFrameNumber = frameNumber;
+	}
+
 }

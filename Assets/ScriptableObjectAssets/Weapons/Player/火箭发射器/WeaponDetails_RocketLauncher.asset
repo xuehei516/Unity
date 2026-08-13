@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: RocketLauncher
   weaponSprite: {fileID: 21300000, guid: f4a1e113145591f45bfacfc7d7bf80c5, type: 3}
   weaponShootPosition: {x: 1.547, y: 0.306, z: 0}
-  weaponCurrentAmmo: {fileID: 11400000, guid: d3ee5bc085f902241aa5d4b7c75defb9, type: 2}
+  weaponCurrentAmmoSO: {fileID: 11400000, guid: d3ee5bc085f902241aa5d4b7c75defb9, type: 2}
   hasInfiniteAmmo: 0
   hasInfiniteClipCapacity: 0
   weaponClipAmmoCapacity: 4

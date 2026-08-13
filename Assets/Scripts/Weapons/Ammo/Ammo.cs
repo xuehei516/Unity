@@ -16,8 +16,12 @@ public class Ammo : MonoBehaviour, IFireable
 	private AmmoDetailsSO ammoDetails;
 	private float ammoChargeTimer;
 	private bool isAmmoMaterialSet = false;//是否设置了弹药材质
-	private bool overrideAmmoMovement;//是否覆盖弹药移动，用于弹幕模式
+	/// <summary>
+	/// 是否覆盖弹药移动，用于弹幕模式
+	/// </summary>
+	private bool overrideAmmoMovement;
 
+	private bool hasHit = false;
 	private void Awake()
 	{
 		spriteRenderer = GetComponent<SpriteRenderer>();
@@ -55,9 +59,30 @@ public class Ammo : MonoBehaviour, IFireable
 
 	private void OnTriggerEnter2D(Collider2D collision)
 	{
+		if (hasHit)
+			return;
+
+		hasHit = true;
+
+		DealDamage(collision);
+
 		AmmoHitEffect();
 
 		DisableAmmo();
+	}
+
+	/// <summary>
+	/// 处理弹药碰撞时的伤害逻辑
+	/// </summary>
+	/// <param name="collision"></param>
+	private void DealDamage(Collider2D collision)
+	{
+		Health health = collision.GetComponent<Health>();
+
+		if (health != null)
+		{
+			health.TakeDamage(ammoDetails.ammoDamage);
+		}
 	}
 
 	/// <summary>
@@ -141,6 +166,8 @@ public class Ammo : MonoBehaviour, IFireable
 		ammoSpeed = Random.Range(ammoDetails.ammoSpeedMin, ammoDetails.ammoSpeedMax);
 
 		this.overrideAmmoMovement = overrideAmmoMovement;
+
+		hasHit = false;
 
 		gameObject.SetActive(true);
 		#endregion

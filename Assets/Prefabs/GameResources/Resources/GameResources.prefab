@@ -50,6 +50,7 @@ MonoBehaviour:
   litMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   variableLitShader: {fileID: -6465566751694194690, guid: 643a5e68a2620494f9e5c2fd0bb678e3, type: 3}
   ammoIconPrefab: {fileID: 2360334055546400000, guid: c950d6f8f24410242917da0fe14b17dd, type: 3}
+  heartIconPrefab: {fileID: 5312185490881171166, guid: 673a7946fc33fd741bd7dd1d35b5b33d, type: 3}
   soundMasterMixerGroup: {fileID: -4734643798044506327, guid: 2ac509b551addfb48950fbdc0d9cefb4, type: 2}
   doorOpenCloseSoundEffect: {fileID: 11400000, guid: 49d7d24faf0e31d4e8fc69a2627ac092, type: 2}
   enemyUnwalkableCollisionTilesArray:

@@ -2,8 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//¶öººĞ´·¨
-//¶¨Òåµ¥Àı³éÏóÀà£¬²¢ÇÒÒªÇó·ºĞÍ²ÎÊıT±ØĞëÊÇMonoBehaviourµÄ×ÓÀà
+///é¥¿æ±‰å†™æ³•
+/// <summary>
+/// é¥¿æ±‰å†™æ³•
+/// æŠ½è±¡ç±»ï¼Œå¹¶ä¸”è¦æ±‚æ³›å‹å‚æ•°Tå¿…é¡»æ˜¯MonoBehaviourçš„å­ç±»
+/// </summary>
+/// <typeparam name="T"></typeparam>
 public abstract class SingletonMonbehaviour<T> : MonoBehaviour where T : MonoBehaviour
 {
 	private static T instance;
@@ -16,7 +20,7 @@ public abstract class SingletonMonbehaviour<T> : MonoBehaviour where T : MonoBeh
 		} 
 	}
 
-	//Õâ¸öÀàµÄ×ÓÀàµÚÒ»´ÎÊµÀı»¯Ê±£¬Awake·½·¨»á±»µ÷ÓÃ
+	//è¿™ä¸ªç±»çš„å­ç±»ç¬¬ä¸€æ¬¡å®ä¾‹åŒ–æ—¶ï¼ŒAwakeæ–¹æ³•ä¼šè¢«è°ƒç”¨
 	protected virtual void Awake()
 	{
 		if (instance == null)

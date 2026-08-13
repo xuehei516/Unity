@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: Shotgun
   weaponSprite: {fileID: 21300000, guid: 957e7c5a4532c7b4fa28cd31bf5aee5d, type: 3}
   weaponShootPosition: {x: 1.376, y: 0.208, z: 0}
-  weaponCurrentAmmo: {fileID: 11400000, guid: fe337284f9ce9554284bdd09200e450c, type: 2}
+  weaponCurrentAmmoSO: {fileID: 11400000, guid: fe337284f9ce9554284bdd09200e450c, type: 2}
   hasInfiniteAmmo: 0
   hasInfiniteClipCapacity: 0
   weaponClipAmmoCapacity: 4

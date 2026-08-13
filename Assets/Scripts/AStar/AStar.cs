@@ -135,7 +135,7 @@ public static class AStar
 
 					bool isValidNeighbourNodeInOpenList = openNodeList.Contains(validNeighbourNode);
 
-					// 不在Open List中，或者新的GCost小于邻居节点的GCost
+					// 不在Open List中，或者新的GCost小于邻居节点的GCost，则更新成本和父节点
 					if (newCostToNeighbour < validNeighbourNode.gCost || !isValidNeighbourNodeInOpenList)
                     {
                         validNeighbourNode.gCost = newCostToNeighbour;

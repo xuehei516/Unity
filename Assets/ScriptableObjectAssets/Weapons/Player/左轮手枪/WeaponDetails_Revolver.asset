@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: Revolver
   weaponSprite: {fileID: 21300000, guid: 29bc0107bc11191468ed7d175994fb5b, type: 3}
   weaponShootPosition: {x: 1.15, y: 0.239, z: 0}
-  weaponCurrentAmmo: {fileID: 11400000, guid: 17cabab93265e5c4586cb97e2ceaa0d3, type: 2}
+  weaponCurrentAmmoSO: {fileID: 11400000, guid: 17cabab93265e5c4586cb97e2ceaa0d3, type: 2}
   hasInfiniteAmmo: 0
   hasInfiniteClipCapacity: 0
   weaponClipAmmoCapacity: 6

@@ -4,26 +4,32 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(ReloadWeaponEvent))]
-[RequireComponent(typeof(WeaponReloadEvent))]
+[RequireComponent(typeof(WeaponReloadedEvent))]
 [RequireComponent(typeof(SetActiveWeaponEvent))]
 [DisallowMultipleComponent]
 
 public class ReloadWeapon : MonoBehaviour
 {
     private ReloadWeaponEvent reloadWeaponEvent;
-    private WeaponReloadEvent weaponReloadEvent;
+    private WeaponReloadedEvent weaponReloadEvent;
     private SetActiveWeaponEvent setActiveWeaponEvent;
-	// 当前换弹协程
+	/// <summary>
+	/// 当前换弹协程
+	/// </summary>
 	private Coroutine reloadWeaponCoroutine;
-	// 记录当前正在执行换弹协程的武器
+	/// <summary>
+	/// 记录当前正在执行换弹协程的武器
+	/// </summary>
 	private Weapon currentReloadingWeapon;
-	// 用于存储被打断换弹等待恢复的武器队列
+	/// <summary>
+	/// 用于存储被打断换弹等待恢复的武器队列
+	/// </summary>
 	private Queue<Weapon> interruptedWeaponQueue = new Queue<Weapon>();
 
 	private void Awake()
 	{
 		reloadWeaponEvent = GetComponent<ReloadWeaponEvent>();
-		weaponReloadEvent = GetComponent<WeaponReloadEvent>();
+		weaponReloadEvent = GetComponent<WeaponReloadedEvent>();
 		setActiveWeaponEvent = GetComponent<SetActiveWeaponEvent>();
 	}
 

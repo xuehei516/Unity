@@ -7,35 +7,56 @@ using UnityEngine.Tilemaps;
 [RequireComponent(typeof(BoxCollider2D))] // 强制依赖BoxCollider2D组件，确保房间有边界碰撞体
 public class InstantiatedRoom : MonoBehaviour
 {
-	// 与该实例化房间对应的房间生成数据节点
+	/// <summary>
+	/// 与该实例化房间对应的房间生成数据节点
+	/// </summary>
 	[HideInInspector] public Room room;
-	// 房间的网格组件
+	/// <summary>
+	/// 房间的网格组件
+	/// </summary>
 	[HideInInspector] public Grid grid;
-	// 地面瓦片地图
+	/// <summary>
+	/// 地面瓦片地图
+	/// </summary>
 	[HideInInspector] public Tilemap groundTilemap;
-	// 装饰物1瓦片地图
+	/// <summary>
+	/// 装饰物1瓦片地图
+	/// </summary>
 	[HideInInspector] public Tilemap decoration1Tilemap;
-	// 装饰物2瓦片地图
+	/// <summary>
+	/// 装饰物2瓦片地图
+	/// </summary>
 	[HideInInspector] public Tilemap decoration2Tilemap;
-	// 前景瓦片地图（挡在角色前面的层）
+	/// <summary>
+	/// 前景瓦片地图（挡在角色前面的层）
+	/// </summary>
 	[HideInInspector] public Tilemap frontTilemap;
-	// 碰撞瓦片地图（用于环境碰撞检测，不可通行区域）
+	/// <summary>
+	/// 碰撞瓦片地图（用于环境碰撞检测，不可通行区域）
+	/// </summary>
 	[HideInInspector] public Tilemap collisionTilemap;
-	// 小地图瓦片地图
+	/// <summary>
+	/// 小地图瓦片地图
+	/// </summary>
 	[HideInInspector] public Tilemap minimapTilemap;
-	// 房间二维碰撞体的边界框大小，用于相机的边界限制或其他逻辑
+	/// <summary>
+	/// 房间二维碰撞体的边界框大小，用于相机的边界限制或其他逻辑
+	/// </summary>
 	[HideInInspector] public Bounds roomColliderBounds;
-	// A*寻路算法中用于计算移动代价的二维数组，存储每个网格位置的移动惩罚值
+	/// <summary>
+	/// A*寻路算法中用于计算移动代价的二维数组，存储每个网格位置的移动惩罚值
+	/// </summary>
 	[HideInInspector] public int[,] aStarMovementPenalty;
 
+	/// <summary>
+	/// 房间的边界碰撞体组件，用于检测玩家进入房间的触发区域
+	/// </summary>
 	private BoxCollider2D boxCollider2D;
 
 	private void Awake()
 	{
-		// 游戏对象唤醒时，获取自身的碰撞体组件
 		boxCollider2D = GetComponent<BoxCollider2D>();
 
-		// 保存碰撞体的边界信息
 		roomColliderBounds = boxCollider2D.bounds;
 	}
 
@@ -54,9 +75,9 @@ public class InstantiatedRoom : MonoBehaviour
 	///	初始化方法，由地牢生成器（DungeonBuilder）在实例化该预制体后调用
 	/// </summary>
 	/// <param name="roomGameObject"></param>
-	public void Initialise(GameObject roomGameObject)
+	public void Initialise()
 	{
-		PopulateTilemapMemberVariables(roomGameObject);
+		PopulateTilemapMemberVariables();
 
 		DisableCollisionTilemapRenderer();
 
@@ -71,13 +92,13 @@ public class InstantiatedRoom : MonoBehaviour
 	/// 获取并填充房间对象下的所有Tilemap变量，初始化
 	/// </summary>
 	/// <param name="roomGameObject"></param>
-	private void PopulateTilemapMemberVariables(GameObject roomGameObject)
+	private void PopulateTilemapMemberVariables()
 	{
 		// 获取Grid组件
-		grid = roomGameObject.GetComponentInChildren<Grid>();
+		grid = GetComponentInChildren<Grid>();
 
 		// 获取房间子对象下所有的Tilemap组件
-		Tilemap[] tilemaps = roomGameObject.GetComponentsInChildren<Tilemap>();
+		Tilemap[] tilemaps = GetComponentsInChildren<Tilemap>();
 
 		// 遍历所有获取到的Tilemap，根据它们的Tag进行分类赋值
 		foreach (Tilemap tilemap in tilemaps)
@@ -276,12 +297,12 @@ public class InstantiatedRoom : MonoBehaviour
 	/// </summary>
 	private void AddDoorsToRooms()
 	{
-		//是走廊房间则不添加门对象
+		// 是走廊房间则不添加门对象
 		if (room.roomNodeType.isCorridorEW || room.roomNodeType.isCorridorNS)
 		{
 			return;
 		}
-		//遍历所有房间的门道列表，如果门道已连接且有对应的门预制体，则根据门道的朝向在房间内实例化并放置门对象
+		// 遍历所有房间的门道列表，如果门道已连接且有对应的门预制体，则根据门道的朝向在房间内实例化并放置门对象
 		foreach (Doorway doorway in room.doorwayList)
 		{
 			if (doorway.doorPrefab != null && doorway.isConnected)
@@ -326,5 +347,54 @@ public class InstantiatedRoom : MonoBehaviour
 				}
 			}
 		}
+	}
+
+	/// <summary>
+	/// 锁定房间内的所有门，并禁用房间的碰撞体，以防止玩家在锁定状态下离开房间
+	/// </summary>
+	public void LockDoors()
+	{
+		Door[] doorArray = GetComponentsInChildren<Door>();
+
+		foreach (Door door in doorArray)
+		{
+			door.LockDoor();
+		}
+
+		DisableRoomCollider();
+	}
+
+	/// <summary>
+	/// 解锁房间内的所有门，并在指定延迟后启用房间的碰撞体，以允许玩家离开房间
+	/// </summary>
+	/// <param name="doorUnlockDelay"></param>
+	public void UnlockDoors(float doorUnlockDelay)
+	{
+		StartCoroutine(UnlockDoorsRoutine(doorUnlockDelay));
+	}
+
+	private IEnumerator UnlockDoorsRoutine(float doorUnlockDelay)
+	{
+		yield return new WaitForSeconds(doorUnlockDelay);
+
+		Door[] doorArray = GetComponentsInChildren<Door>();
+
+		foreach (Door door in doorArray)
+		{
+			door.UnlockDoor();
+		}
+
+		EnableRoomCollider();
+	}
+
+
+	private void DisableRoomCollider()
+	{
+		boxCollider2D.enabled = false;
+	}
+
+	private void EnableRoomCollider()
+	{
+		boxCollider2D.enabled = true;
 	}
 }

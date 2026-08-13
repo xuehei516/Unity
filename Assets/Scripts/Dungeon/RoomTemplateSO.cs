@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
 
-//这是一个 Scriptable Object 类，用于存储房间模板数据。
-//每个房间模板包含一个预制体、房间节点类型、房间边界、门道列表和生成位置数组。这些数据将用于在地牢生成过程中创建房间实例。
+
+/// <summary>
+/// 房间模板信息SO
+/// </summary>
 [CreateAssetMenu(fileName = "Room_", menuName = "Scriptable Objects/Dungeon/Room")]
 public class RoomTemplateSO : ScriptableObject
 {
@@ -22,7 +24,6 @@ public class RoomTemplateSO : ScriptableObject
     [Tooltip("房间预制体（应包含该房间的所有瓦片地图(Tilemaps)和环境游戏对象）")]
 
     #endregion Tooltip
-
     public GameObject prefab;
 
     [HideInInspector] public GameObject previousPrefab; // 用于在复制该对象且更改预制体时重新生成 GUID
@@ -44,20 +45,12 @@ public class RoomTemplateSO : ScriptableObject
     public RoomNodeTypeSO roomNodeType;
 
     #region Tooltip
-
-    [Tooltip("想象一个完全包围房间瓦片地图的矩形，房间的下边界表示该矩形的左下角。" +
-        "该值应从房间的瓦片地图中获取（使用坐标画笔指针工具来获取该左下角的瓦片地图网格位置。" +
-        "注意：这是本地瓦片地图坐标，而不是世界坐标）")]
-
+    [Tooltip("房间模板的左下角边界")]
     #endregion Tooltip
     public Vector2Int lowerBounds;
 
     #region Tooltip
-
-    [Tooltip("想象一个完全包围房间瓦片地图的矩形，房间的上边界表示该矩形的右上角。" +
-        "该值应从房间的瓦片地图中获取（使用坐标画笔指针工具来获取该右上角的瓦片地图网格位置。" +
-        "注意：这是本地瓦片地图坐标，而不是世界坐标）")]
-
+    [Tooltip("房间模板的右上角边界")]
     #endregion Tooltip
     public Vector2Int upperBounds;
 
@@ -77,10 +70,18 @@ public class RoomTemplateSO : ScriptableObject
     #endregion Tooltip
     public Vector2Int[] spawnPositionArray;
 
-    /// <summary>
-    /// 返回该房间模板的门道（出入口）列表
-    /// </summary>
-    public List<Doorway> GetDoorwayList()
+    [Header("敌人详情")]
+
+    [Tooltip("保存不同关卡生成敌人列表的列表")]
+    public List<SpawnableObjectsByLevel<EnemyDetailsSO>> enemiesByLevelList;
+
+    [Tooltip("保存不同关卡生成敌人参数的列表")]
+    public List<RoomEnemySpawnParameters> roomEnemySpawnParametersList;
+
+	/// <summary>
+	/// 返回该房间模板的门道（出入口）列表
+	/// </summary>
+	public List<Doorway> GetDoorwayList()
     {
         return doorwayList;
     }

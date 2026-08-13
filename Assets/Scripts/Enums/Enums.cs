@@ -1,4 +1,4 @@
-﻿
+
 //房间的朝向
 public enum Orientation
 {
@@ -25,7 +25,7 @@ public enum GameState
 {
     gameStarted,
     playingLevel,
-    engaingEnemies,
+    engagingEnemies,
     bossStage,
     engagingBoss,
     levelCompleted,

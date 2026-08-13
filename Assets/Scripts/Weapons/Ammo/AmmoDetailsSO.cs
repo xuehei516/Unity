@@ -16,11 +16,11 @@ public class AmmoDetailsSO : ScriptableObject
     [Space(10)]
     [Header("弹药精灵，预制体和材质")]
 
-    [Tooltip("弹药精灵")]
-    public Sprite ammoSprite;
     [Tooltip("弹药预制体数组，一把枪可以使用多种弹药")]
 	public GameObject[] ammoPrefabArray;
-    [Tooltip("弹药材质")]
+	[Tooltip("弹药精灵")]
+	public Sprite ammoSprite;
+	[Tooltip("弹药材质")]
 	public Material ammoMaterial;
     [Tooltip("弹药充能时间")]
 	public float ammoChargeTime = 0.1f;

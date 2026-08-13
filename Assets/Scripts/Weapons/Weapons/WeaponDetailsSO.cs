@@ -19,7 +19,7 @@ public class WeaponDetailsSO : ScriptableObject
     [Tooltip("武器发射位置")]
     public Vector3 weaponShootPosition;
     [Tooltip("当前武器使用的弹药")]
-    public AmmoDetailsSO weaponCurrentAmmo;
+    public AmmoDetailsSO weaponCurrentAmmoSO;
     
     [Space(10)]
     [Header("武器操作数值")]
@@ -58,7 +58,7 @@ public class WeaponDetailsSO : ScriptableObject
 	private void OnValidate()
 	{
 		HelperUtilities.ValidateCheckEmptyString(this, nameof(weaponName), weaponName);
-        HelperUtilities.ValidateCheckNullValue(this, nameof(weaponCurrentAmmo), weaponCurrentAmmo);
+        HelperUtilities.ValidateCheckNullValue(this, nameof(weaponCurrentAmmoSO), weaponCurrentAmmoSO);
         HelperUtilities.ValidateCheckPositiveValue(this, nameof(weaponFireRate), weaponFireRate, false);
         HelperUtilities.ValidateCheckPositiveValue(this, nameof(weaponPrechargeTime), weaponPrechargeTime, true);
 	    

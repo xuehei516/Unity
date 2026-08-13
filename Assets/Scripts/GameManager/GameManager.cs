@@ -7,8 +7,8 @@ using UnityEngine;
 public class GameManager : SingletonMonbehaviour<GameManager>
 {
 	[Header("地牢关卡")]
-	[Tooltip("在此放入地牢关卡(DungeonLevel)的ScriptableObject数据")]
-	[SerializeField] private List<DungeonLevel> dungeonLevelList;
+	[Tooltip("在此放入地牢关卡(DungeonLevelSO)的ScriptableObject数据")]
+	[SerializeField] private List<DungeonLevelSO> dungeonLevelList;
 
 	[Tooltip("当前地牢关卡列表的索引")]
 	[SerializeField] private int currentDungeonLevelListIndex = 0;
@@ -18,9 +18,15 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	private PlayerDetailsSO playerDetails;
 	private Player player;
 
+	/// <summary>
+	/// 当前游戏状态
+	/// </summary>
 	[HideInInspector] public GameState gameState;
+	/// <summary>
+	/// 上一个游戏状态
+	/// </summary>
+	[HideInInspector] public GameState previousGameState;
 
-	
 	protected override void Awake()
 	{
 		base.Awake();
@@ -62,6 +68,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	private void Start()
 	{
 		gameState = GameState.gameStarted;
+		previousGameState = gameState;
 	}
 
 	private void Update()
@@ -143,10 +150,10 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	}
 
 	/// <summary>
-	/// 获取当前地牢关卡列表索引
+	/// 根据当前地牢关卡列表索引获取地牢关卡
 	/// </summary>
 	/// <returns></returns>
-	public DungeonLevel GetCurrentDungeonLevel()
+	public DungeonLevelSO GetCurrentDungeonLevel()
 	{
 		return dungeonLevelList[currentDungeonLevelListIndex];
 	}

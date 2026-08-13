@@ -12,6 +12,10 @@ public class AmmoHitEffect : MonoBehaviour
 		ammoHitEffectParticleSystem = GetComponent<ParticleSystem>();
 	}
 
+	/// <summary>
+	/// 初始化子弹击中特效
+	/// </summary>
+	/// <param name="ammoHitEffectSO"></param>
 	public void SetAmmoHitEffect(AmmoHitEffectSO ammoHitEffectSO)
 	{
 		SetHitColorGradient(ammoHitEffectSO.colorGradient);
@@ -43,6 +47,7 @@ public class AmmoHitEffect : MonoBehaviour
 	private void SetHitEffectParticleStartingValues(AmmoHitEffectSO ammoHitEffectSO)
 	{
 		ParticleSystem.MainModule mainModule = ammoHitEffectParticleSystem.main;
+
 		mainModule.duration = ammoHitEffectSO.duration;
 		mainModule.startSize = ammoHitEffectSO.startParticleSize;
 		mainModule.startSpeed = ammoHitEffectSO.startParticleSpeed;

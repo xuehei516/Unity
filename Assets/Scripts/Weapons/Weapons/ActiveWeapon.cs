@@ -66,7 +66,7 @@ public class ActiveWeapon : MonoBehaviour
 	/// <returns></returns>
 	public AmmoDetailsSO GetCurrentAmmo()
 	{
-		return currentWeapon.weaponDetails.weaponCurrentAmmo;
+		return currentWeapon.weaponDetails.weaponCurrentAmmoSO;
 	}
 
 	/// <summary>

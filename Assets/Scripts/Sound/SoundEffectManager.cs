@@ -55,6 +55,4 @@ public class SoundEffectManager : SingletonMonbehaviour<SoundEffectManager>
 			GameResources.Instance.soundMasterMixerGroup.audioMixer.SetFloat("soundsVolume", HelperUtilities.LinearToDecibels(soundsVolume));
 		}
 	}
-
-
 }

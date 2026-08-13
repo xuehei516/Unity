@@ -13,14 +13,18 @@ public class DoorLightingControl : MonoBehaviour
 		door = GetComponentInParent<Door>();
 	}
 
+	/// <summary>
+	/// é—¨æ·¡å…¥
+	/// </summary>
+	/// <param name="door"></param>
 	public void FadeInDoor(Door door)
 	{
 		Material material = new Material(GameResources.Instance.variableLitShader);
 
 		if (!isLit)
 		{
-			// Îª¸¸½ÚµãµÄµÆ¹â¿ØÖÆ×Ó½Úµã
-			// »ñÈ¡¸¸½ÚµãµÄSpriteRenderer×é¼şÊı×é
+			// ä¸ºçˆ¶èŠ‚ç‚¹çš„ç¯å…‰æ§åˆ¶å­èŠ‚ç‚¹
+			// è·å–çˆ¶èŠ‚ç‚¹çš„SpriteRendererç»„ä»¶æ•°ç»„
 			SpriteRenderer[] spriteRendererArray = GetComponentsInParent<SpriteRenderer>();
 
 			foreach (SpriteRenderer spriteRenderer in spriteRendererArray)
@@ -32,12 +36,17 @@ public class DoorLightingControl : MonoBehaviour
 		}
 	}
 
-	//Ê¹ÓÃĞ­³Ì£¬±ÜÃâ½¥±äĞ§¹ûÔÚÒ»Ö¡ÄÚÍê³É£¬µ¼ÖÂÎŞ·¨¿´µ½½¥±äĞ§¹û
+	/// <summary>
+	/// ä½¿ç”¨åç¨‹ï¼Œé¿å…æ¸å˜æ•ˆæœåœ¨ä¸€å¸§å†…å®Œæˆï¼Œå¯¼è‡´æ— æ³•çœ‹åˆ°æ¸å˜æ•ˆæœ
+	/// </summary>
+	/// <param name="spriteRenderer"></param>
+	/// <param name="material"></param>
+	/// <returns></returns>
 	private IEnumerator FadeInDoorRoutine(SpriteRenderer spriteRenderer, Material material)
 	{
 		spriteRenderer.material = material;
 
-		// ÔÚÖ¸¶¨Ê±¼äÄÚ±ä»¯£¬ÄÇÃ´¾ÍÒª½«ËÙÂÊ³ËÖ¡¼ä¸ô
+		// åœ¨æŒ‡å®šæ—¶é—´å†…å˜åŒ–ï¼Œé‚£ä¹ˆå°±è¦å°†é€Ÿç‡ä¹˜å¸§é—´éš”
 		for (float i = 0.05f; i <= 1f; i += Time.deltaTime / Settings.fadeInTime) 
 		{
 			material.SetFloat("Alpha_Slider", i);

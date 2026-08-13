@@ -5,18 +5,40 @@ using UnityEngine;
 public static class Settings
 {
 	#region
-	public const float pixelsPerUnit = 16f; //每个单位多少像素
-	public const float tileSizePixels = 16f; //每个瓦片多少像素
+	/// <summary>
+	/// 每个单位多少像素
+	/// </summary>
+	public const float pixelsPerUnit = 16f; 
+	/// <summary>
+	/// 每个瓦片多少像素
+	/// </summary>
+	public const float tileSizePixels = 16f; 
 	#endregion
 
 	#region 地牢生成设置
-	public const int maxDungeonRebuildAttemptsForRoomGraph = 1000;//控制在使用同一张房间节点图时的局部最大重试次数
-	public const int maxDungeonBuildAttempts = 10;//控制生成整个地牢的全局最大尝试次数
+	/// <summary>
+	/// 控制在使用同一张房间节点图时的局部最大重试次数
+	/// </summary>
+	public const int maxDungeonRebuildAttemptsForRoomGraph = 1000;
+	/// <summary>
+	/// 控制生成整个地牢的全局最大尝试次数
+	/// </summary>
+	public const int maxDungeonBuildAttempts = 10;
 	#endregion
 
 	#region 房间设置
-	public const float fadeInTime = 0.5f; //房间淡入时间
-	public const int maxChildCorridors = 3; //每个房间最多连接的走廊数量
+	/// <summary>
+	/// 房间淡入时间
+	/// </summary>
+	public const float fadeInTime = 0.5f;
+	/// <summary>
+	/// 每个房间最多连接的走廊数量
+	/// </summary>
+	public const int maxChildCorridors = 3;
+	/// <summary>
+	/// 门解锁延迟时间
+	/// </summary>
+	public const float doorUnlockDelay = 1f;
 	#endregion
 
 	//提升运行性能 和 避免硬编码字符串
@@ -37,6 +59,10 @@ public static class Settings
 	/// 玩家动画的基础速度
 	/// </summary>
 	public static float baseSpeedForPlayerAnimations = 8f;
+	/// <summary>
+	/// 敌人动画的基础速度
+	/// </summary>
+	public static float baseSpeedForEnemyAnimations = 3f;
 
 	public static int open = Animator.StringToHash("open");
 	#endregion
@@ -53,29 +79,38 @@ public static class Settings
 	public const float useAimAngleDistance = 3.5f;
 	#endregion
 
+	#region 敌人参数
+	/// <summary>
+	/// 敌人默认血量
+	/// </summary>
+	public const int defaultEnemyHealth = 20;
+	#endregion
+
 	#region UI 参数
 	/// <summary>
 	/// 弹药图标间距
 	/// </summary>
 	public const float uiAmmoIconSpacing = 4f;
+	/// <summary>
+	/// 生命图标间距
+	/// </summary>
+	public const float uiHeartSpacing = 16f;
 	#endregion
 
-	#region A*寻路参数
+	#region A* 寻路参数
 	/// <summary>
 	/// 默认的A*移动代价
 	/// </summary>
 	public const int defaultAStarMovementPenalty = 40;
-
 	/// <summary>
 	/// A*寻路中，优先选择的移动代价
 	/// </summary>
 	public const int preferredAStarMovementPenalty = 1;
-
+	public const int targetFrameRateToSpreadPathfindingOver = 60;
 	/// <summary>
 	/// 距离玩家移动超过该值时，敌人会重新计算路径
 	/// </summary>
 	public const float playerMoveDistanceToRebuildPath = 3f;
-
 	/// <summary>
 	/// 敌人重新计算路径的冷却时间，避免频繁计算路径
 	/// </summary>

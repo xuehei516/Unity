@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Tilemaps;
@@ -54,6 +55,9 @@ public class GameResources : MonoBehaviour
 
     [Tooltip("弹药图标预制体")]
 	public GameObject ammoIconPrefab;
+
+    [Tooltip("生命图标预制体")]
+    public GameObject heartIconPrefab;
 
     [Space(10)]
 	[Header("音效")]

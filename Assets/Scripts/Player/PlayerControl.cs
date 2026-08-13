@@ -28,7 +28,7 @@ public class PlayerControl : MonoBehaviour
 	/// </summary>
 	private WaitForFixedUpdate waitForFixedUpdate;
 
-	private bool isPlayerRolling = false;
+	[HideInInspector] public bool isPlayerRolling = false;
 	private float playerRollCooldownTimer = 0f;
 
 
@@ -198,7 +198,6 @@ public class PlayerControl : MonoBehaviour
 	/// </summary>
 	private void WeaponInput()
 	{
-		//之后可能还要用到武器输入的其他信息，所以用out参数返回
 		// 武器方向向量
 		Vector3 weaponDirection;
 		// 武器角度，玩家角度

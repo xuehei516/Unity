@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: MP7
   weaponSprite: {fileID: 21300000, guid: a735f74a317b5f944929af56be472cb7, type: 3}
   weaponShootPosition: {x: 1.146, y: 0.277, z: 0}
-  weaponCurrentAmmo: {fileID: 11400000, guid: 76fc51f8b90e9f84fb99e26ba195fd98, type: 2}
+  weaponCurrentAmmoSO: {fileID: 11400000, guid: 76fc51f8b90e9f84fb99e26ba195fd98, type: 2}
   hasInfiniteAmmo: 0
   hasInfiniteClipCapacity: 0
   weaponClipAmmoCapacity: 20
