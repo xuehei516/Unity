@@ -18526,8 +18526,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: -422370907379903102}
-  - component: {fileID: 4050500191564942624}
+  - component: {fileID: -1042026666333055524}
+  - component: {fileID: 1233210425897484916}
   m_Layer: 12
   m_Name: BossRoom_Catacombs_2
   m_TagString: Untagged
@@ -18597,7 +18597,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 47, y: 41}
   m_EdgeRadius: 0
---- !u!114 &-422370907379903102
+--- !u!114 &-1042026666333055524
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -18619,7 +18619,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &4050500191564942624
+  environmentGameObject: {fileID: 0}
+--- !u!114 &1233210425897484916
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

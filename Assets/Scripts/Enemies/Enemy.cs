@@ -26,6 +26,7 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(Health))]
 [RequireComponent(typeof(DestroyedEvent))]
 [RequireComponent(typeof(Destroyed))]
+[RequireComponent(typeof(DealContactDamage))]
 #endregion
 [DisallowMultipleComponent]
 public class Enemy : MonoBehaviour
@@ -49,6 +50,7 @@ public class Enemy : MonoBehaviour
 	[HideInInspector] public DestroyedEvent destroyedEvent;
 
 	[HideInInspector] public Health health;
+	public HealthBar healthBar;
 	[HideInInspector] public FireWeapon fireWeapon;
 	
 	private void Awake()
@@ -89,7 +91,7 @@ public class Enemy : MonoBehaviour
 		if (healthEventArgs.healthAmount <= 0)
 		{
 			// 敌人死亡
-			destroyedEvent.CallDestroyedEvent(false);
+			destroyedEvent.CallDestroyedEvent(false, health.GetStartingHealth());
 		}
 	}
 
@@ -107,11 +109,14 @@ public class Enemy : MonoBehaviour
 
 		SetEnemyStartingHealth(dungeonLevelSO);
 
+		SetEnemyHealthBar();
+
 		SetEnemyStartingWeapon();
 
 		SetEnemyAnimationSpeed();
 
 		StartCoroutine(MaterializeEnemy());
+
 	}
 
 	/// <summary>
@@ -151,6 +156,14 @@ public class Enemy : MonoBehaviour
 		}
 
 		health.SetStartingHealth(Settings.defaultEnemyHealth);
+	}
+
+	private void SetEnemyHealthBar()
+	{
+		if (enemyDetailsSO.isHealthBarDisplay)
+			healthBar.EnableHealthBar();
+		else
+			healthBar.DisableHealthBar();
 	}
 
 	/// <summary>

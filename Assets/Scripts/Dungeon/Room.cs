@@ -27,12 +27,12 @@ public class Room
 	public RoomNodeTypeSO roomNodeType;
 
 	/// <summary>
-	/// 房间的左下角边界，要放置的位置
+	/// 房间的左下角边界，世界坐标
 	/// </summary>
 	public Vector2Int lowerBounds;
 
 	/// <summary>
-	/// 房间的右上角边界，要放置的位置
+	/// 房间的右上角边界，世界坐标
 	/// </summary>
 	public Vector2Int upperBounds;
 

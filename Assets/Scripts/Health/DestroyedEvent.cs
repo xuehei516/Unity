@@ -12,13 +12,14 @@ public class DestroyedEvent : MonoBehaviour
 	public event Action<DestroyedEvent, DestroyedEventArgs> OnDestroyed;
 
 	/// <summary>
-	/// 调用销毁事件，传入玩家是否死亡的参数
+	/// 调用销毁事件，传入是否是玩家死亡，以及得分
 	/// </summary>
-	public void CallDestroyedEvent(bool playerDied)
+	public void CallDestroyedEvent(bool playerDied, int points)
     {
         OnDestroyed?.Invoke(this, new DestroyedEventArgs()
         {
-            playerDied = playerDied
+            playerDied = playerDied,
+            points = points
 		});
     }
 }
@@ -29,4 +30,8 @@ public class DestroyedEventArgs : EventArgs
     /// 玩家死亡
     /// </summary>
     public bool playerDied;
+    /// <summary>
+    /// 死亡得分
+    /// </summary>
+    public int points;
 }

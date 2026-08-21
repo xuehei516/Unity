@@ -311,4 +311,20 @@ public class HelperUtilities
 		// 声学中将振幅比转换为分贝的标准物理公式
 		return Mathf.Log10(linear / linearScaleRange) * 20f;
 	}
+
+	/// <summary>
+	/// 获取摄像机视口在世界坐标中的边界
+	/// </summary>
+	/// <param name="cameraWorldPositionLowerBounds">摄像机视口在世界坐标中的下边界</param>
+	/// <param name="cameraWoeldPositionUpperBounds">摄像机视口在世界坐标中的上边界</param>
+	/// <param name="camera">摄像机对象</param>
+	public static void CameraWorldPositionBounds(out Vector2Int cameraWorldPositionLowerBounds, out Vector2Int cameraWoeldPositionUpperBounds, Camera camera)
+	{
+		Vector3 worldPositionViewportBottomLeft = camera.ViewportToWorldPoint(new Vector3(0f, 0f, 0));
+		Vector3 worldPositionViewportToRight = camera.ViewportToWorldPoint(new Vector3(1f, 1f, 0));
+
+		cameraWorldPositionLowerBounds = new Vector2Int(Mathf.FloorToInt(worldPositionViewportBottomLeft.x), Mathf.FloorToInt(worldPositionViewportBottomLeft.y));
+		cameraWoeldPositionUpperBounds = new Vector2Int(Mathf.FloorToInt(worldPositionViewportToRight.x), Mathf.FloorToInt(worldPositionViewportToRight.y));
+	
+	}
 }

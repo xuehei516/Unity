@@ -23,17 +23,50 @@ public enum AimDirection
 //游戏状态
 public enum GameState
 {
+    /// <summary>
+    /// 游戏开始
+    /// </summary>
     gameStarted,
+    /// <summary>
+    /// 正在闯关
+    /// </summary>
     playingLevel,
+    /// <summary>
+    /// 与敌人交战
+    /// </summary>
     engagingEnemies,
-    bossStage,
-    engagingBoss,
-    levelCompleted,
-    gameWon,
-    gameLost,
+	/// <summary>
+    /// 准备对战Boss阶段
+    /// </summary>
+	bossStage,
+	/// <summary>
+    /// 与Boss交战
+    /// </summary>
+	engagingBoss,
+	/// <summary>
+    /// 关卡完成
+    /// </summary>
+	levelCompleted,
+	/// <summary>
+    /// 游戏胜利
+    /// </summary>
+	gameWon,
+	/// <summary>
+    /// 游戏失败
+    /// </summary>
+	gameLost,
+	/// <summary>
+    /// 游戏暂停
+    /// </summary>
 	gamePaused,
-    dungeonOverviewMap,
-    restartGame
+	/// <summary>
+	/// 地牢概览地图
+	/// </summary>
+	dungeonOverviewMap,
+	/// <summary>
+    /// 游戏重启
+    /// </summary>
+	restartGame
 }
 
 

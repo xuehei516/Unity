@@ -65,4 +65,7 @@ public class EnemyDetailsSO : ScriptableObject
 
     [Tooltip("敌人受到攻击后免疫伤害的时间")]
     public float hitImmunityTime;
+
+    [Tooltip("敌人是否显示血条")]
+    public bool isHealthBarDisplay = false;
 }

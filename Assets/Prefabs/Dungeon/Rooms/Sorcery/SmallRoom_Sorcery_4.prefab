@@ -12160,8 +12160,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: -1056683131222812541}
-  - component: {fileID: -2050090193000239838}
+  - component: {fileID: -8285898008100913144}
+  - component: {fileID: -5300176011827147965}
   m_Layer: 12
   m_Name: SmallRoom_Sorcery_4
   m_TagString: Untagged
@@ -12231,7 +12231,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 31, y: 34}
   m_EdgeRadius: 0
---- !u!114 &-1056683131222812541
+--- !u!114 &-8285898008100913144
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12253,7 +12253,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &-2050090193000239838
+  environmentGameObject: {fileID: 0}
+--- !u!114 &-5300176011827147965
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

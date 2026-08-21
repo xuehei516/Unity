@@ -40,3 +40,4 @@ MonoBehaviour:
     enemyHealthAmount: 35
   isImmuneAfterHit: 0
   hitImmunityTime: 0
+  isHealthBarDisplay: 0

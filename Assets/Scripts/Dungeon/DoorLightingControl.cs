@@ -23,8 +23,6 @@ public class DoorLightingControl : MonoBehaviour
 
 		if (!isLit)
 		{
-			// 为父节点的灯光控制子节点
-			// 获取父节点的SpriteRenderer组件数组
 			SpriteRenderer[] spriteRendererArray = GetComponentsInParent<SpriteRenderer>();
 
 			foreach (SpriteRenderer spriteRenderer in spriteRendererArray)
@@ -46,7 +44,6 @@ public class DoorLightingControl : MonoBehaviour
 	{
 		spriteRenderer.material = material;
 
-		// 在指定时间内变化，那么就要将速率乘帧间隔
 		for (float i = 0.05f; i <= 1f; i += Time.deltaTime / Settings.fadeInTime) 
 		{
 			material.SetFloat("Alpha_Slider", i);

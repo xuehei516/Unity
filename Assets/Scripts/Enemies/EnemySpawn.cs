@@ -75,7 +75,13 @@ public class EnemySpawn : SingletonMonbehaviour<EnemySpawn>
 	/// </summary>
 	private void SpawnEnemies()
 	{
-		if (GameManager.Instance.gameState == GameState.playingLevel)
+		if (GameManager.Instance.gameState == GameState.bossStage)
+		{
+			GameManager.Instance.previousGameState = GameManager.Instance.gameState;
+			GameManager.Instance.gameState = GameState.engagingBoss;
+		}
+
+		else if (GameManager.Instance.gameState == GameState.playingLevel)
 		{
 			GameManager.Instance.previousGameState = GameManager.Instance.gameState;
 			GameManager.Instance.gameState = GameState.engagingEnemies;
@@ -152,6 +158,8 @@ public class EnemySpawn : SingletonMonbehaviour<EnemySpawn>
 		destroyedEvent.OnDestroyed -= Enemy_OnDestroyed;
 
 		currentEnemyCount--;
+
+		StaticEventHandler.CallPointsScoredEvent(destroyedEventArgs.points);
 
 		// 如果当前敌人数量小于等于0，并且已经生成的敌人数量等于要生成的敌人数量，则说明当前房间的敌人已经被清空
 		if (currentEnemyCount <= 0 && enemiesSpawnedSoFar == enemiesToSpawn)

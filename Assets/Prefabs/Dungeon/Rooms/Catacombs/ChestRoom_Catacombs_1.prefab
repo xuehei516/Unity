@@ -2878,8 +2878,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: 8786736121009971759}
-  - component: {fileID: -4417034117572623520}
+  - component: {fileID: -8955697429804745643}
+  - component: {fileID: -1407946575653424284}
   m_Layer: 12
   m_Name: ChestRoom_Catacombs_1
   m_TagString: Untagged
@@ -2949,7 +2949,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 15, y: 21}
   m_EdgeRadius: 0
---- !u!114 &8786736121009971759
+--- !u!114 &-8955697429804745643
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2971,7 +2971,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &-4417034117572623520
+  environmentGameObject: {fileID: 0}
+--- !u!114 &-1407946575653424284
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

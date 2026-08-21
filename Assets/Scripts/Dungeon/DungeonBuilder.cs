@@ -28,6 +28,10 @@ public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
     /// </summary>
 	private bool dungeonBuildSussessful;
 
+	[Header("调试")]
+	[Tooltip("测试用：开启后所有普通房间的敌人直接标记为已清除（不生成敌人、不锁门），Boss房不受影响，方便快速跑到Boss房测试。测试完记得关掉。")]
+	[SerializeField] private bool debugSkipRegularRoomEnemies = true;
+
     //该单例实例化时，加载房间类型列表
     protected override void Awake()
     {
@@ -283,7 +287,12 @@ public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
         room.enemiesByLevelList = roomTemplate.enemiesByLevelList;
         room.roomLevelEnemySpawnParametersList = roomTemplate.roomEnemySpawnParametersList;
 
-        if (room.GetNumberOfEnemiesToSpawn(GameManager.Instance.GetCurrentDungeonLevel()) > 0)
+        // 调试：开启后普通房间（非Boss房）直接标记为已清除，不生成敌人、不锁门，方便快速测试Boss房
+        if (debugSkipRegularRoomEnemies && !room.roomNodeType.isBossRoom)
+        {
+            room.isClearedOfEnemies = true;
+        }
+        else if (room.GetNumberOfEnemiesToSpawn(GameManager.Instance.GetCurrentDungeonLevel()) > 0)
         {
             room.isClearedOfEnemies = false;
         }

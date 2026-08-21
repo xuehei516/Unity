@@ -4536,8 +4536,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: 7392469221072415171}
-  - component: {fileID: -7956583648572976804}
+  - component: {fileID: -7952741664510529584}
+  - component: {fileID: 1252453263531487386}
   m_Layer: 12
   m_Name: CorridorEW_Sorcery_3
   m_TagString: Untagged
@@ -4607,7 +4607,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 36, y: 14}
   m_EdgeRadius: 0
---- !u!114 &7392469221072415171
+--- !u!114 &-7952741664510529584
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4629,7 +4629,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &-7956583648572976804
+  environmentGameObject: {fileID: 0}
+--- !u!114 &1252453263531487386
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

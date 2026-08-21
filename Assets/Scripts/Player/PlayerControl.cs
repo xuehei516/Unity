@@ -30,7 +30,7 @@ public class PlayerControl : MonoBehaviour
 
 	[HideInInspector] public bool isPlayerRolling = false;
 	private float playerRollCooldownTimer = 0f;
-
+	private bool isPlayerMovementDisabled = false;
 
 	private void Awake()
 	{
@@ -92,6 +92,9 @@ public class PlayerControl : MonoBehaviour
 
 	private void Update()
 	{
+		if (isPlayerMovementDisabled)
+			return;
+
 		if (isPlayerRolling)
 			return;
 
@@ -401,6 +404,17 @@ public class PlayerControl : MonoBehaviour
 
 			isPlayerRolling = false;
 		}
+	}
+
+	public void EnablePlayer()
+	{
+		isPlayerMovementDisabled = false;
+	}
+
+	public void DisablePlayer()
+	{
+		isPlayerMovementDisabled = true;
+		player.idleEvent.CallIdleEvent();
 	}
 
 #if UNITY_EDITOR

@@ -4916,8 +4916,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: -4162434520672172438}
-  - component: {fileID: -940654814734126816}
+  - component: {fileID: -4934855935651691442}
+  - component: {fileID: 4255857029523383120}
   m_Layer: 12
   m_Name: ChestRoom_Sorcery_3
   m_TagString: Untagged
@@ -4987,7 +4987,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 17, y: 22}
   m_EdgeRadius: 0
---- !u!114 &-4162434520672172438
+--- !u!114 &-4934855935651691442
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5009,7 +5009,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &-940654814734126816
+  environmentGameObject: {fileID: 0}
+--- !u!114 &4255857029523383120
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -160,6 +160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SlimeBlockKing_Green
       objectReference: {fileID: 0}
+    - target: {fileID: 6836152962367749134, guid: 2f32c8fffea085645b5c1ba927d1f562, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.7
+      objectReference: {fileID: 0}
     - target: {fileID: 7024307753598210822, guid: 2f32c8fffea085645b5c1ba927d1f562, type: 3}
       propertyPath: m_Enabled
       value: 1

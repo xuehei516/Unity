@@ -52,6 +52,10 @@ public class Ammo : MonoBehaviour, IFireable
 		// 子弹到达最大射程后禁用子弹
 		if (ammoRange <= 0f)
 		{
+			if (ammoDetails.isPlayerAmmo)
+			{
+				StaticEventHandler.CallMultiplierEvent(false);
+			}
 
 			DisableAmmo();
 		}
@@ -83,6 +87,19 @@ public class Ammo : MonoBehaviour, IFireable
 		{
 			health.TakeDamage(ammoDetails.ammoDamage);
 		}
+
+		if (ammoDetails.isPlayerAmmo)
+		{
+			if ((1 << collision.gameObject.layer & Settings.enemyLayerMask) != 0)
+			{ 
+				StaticEventHandler.CallMultiplierEvent(true);
+			}
+			else
+			{ 
+				StaticEventHandler.CallMultiplierEvent(false); 
+			}
+		}
+		
 	}
 
 	/// <summary>

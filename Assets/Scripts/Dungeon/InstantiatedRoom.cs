@@ -51,13 +51,15 @@ public class InstantiatedRoom : MonoBehaviour
 	/// <summary>
 	/// 房间的边界碰撞体组件，用于检测玩家进入房间的触发区域
 	/// </summary>
-	private BoxCollider2D boxCollider2D;
+	private BoxCollider2D boxCollider2DTrigger;
+
+	[SerializeField] private GameObject environmentGameObject;
 
 	private void Awake()
 	{
-		boxCollider2D = GetComponent<BoxCollider2D>();
+		boxCollider2DTrigger = GetComponent<BoxCollider2D>();
 
-		roomColliderBounds = boxCollider2D.bounds;
+		roomColliderBounds = boxCollider2DTrigger.bounds;
 	}
 
 	private void OnTriggerEnter2D(Collider2D collision)
@@ -388,13 +390,35 @@ public class InstantiatedRoom : MonoBehaviour
 	}
 
 
+	/// <summary>
+	/// 禁用房间的碰撞体
+	/// </summary>
 	private void DisableRoomCollider()
 	{
-		boxCollider2D.enabled = false;
+		boxCollider2DTrigger.enabled = false;
 	}
 
+	/// <summary>
+	/// 启用房间的碰撞体
+	/// </summary>
 	private void EnableRoomCollider()
 	{
-		boxCollider2D.enabled = true;
+		boxCollider2DTrigger.enabled = true;
+	}
+
+	public void ActiveEnvironmentGameObjects()
+	{
+		if (environmentGameObject != null)
+		{
+			environmentGameObject.SetActive(true);
+		}
+	}
+
+	public void DeactiveEnvironmentGameObjects()
+	{
+		if (environmentGameObject != null)
+		{
+			environmentGameObject.SetActive(false);
+		}
 	}
 }

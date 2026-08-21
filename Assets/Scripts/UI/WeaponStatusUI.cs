@@ -268,7 +268,7 @@ public class UIWeaponStatusUI : MonoBehaviour
 		{
 			float barfill = weapon.weaponReloadTimer / weapon.weaponDetails.weaponReloadTime;
 
-			reloadBar.transform.localScale = new Vector3(barfill, 1f, 1f);
+			reloadBar.localScale = new Vector3(barfill, 1f, 1f);
 
 			yield return null;
 		}

@@ -13538,8 +13538,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: 5571944511052043038}
-  - component: {fileID: -6273784004323494086}
+  - component: {fileID: -2798159018057946276}
+  - component: {fileID: 7859264802633032613}
   m_Layer: 12
   m_Name: MediumRoom_Catacombs_3
   m_TagString: Untagged
@@ -13609,7 +13609,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 43, y: 34}
   m_EdgeRadius: 0
---- !u!114 &5571944511052043038
+--- !u!114 &-2798159018057946276
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -13631,7 +13631,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &-6273784004323494086
+  environmentGameObject: {fileID: 0}
+--- !u!114 &7859264802633032613
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

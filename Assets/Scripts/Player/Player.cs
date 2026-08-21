@@ -30,6 +30,10 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(ReloadWeapon))]
 [RequireComponent(typeof(HealthEvent))]
 [RequireComponent(typeof(Health))]
+[RequireComponent(typeof(DestroyedEvent))]
+[RequireComponent(typeof(Destroyed))]
+[RequireComponent(typeof(DealContactDamage))]
+[RequireComponent(typeof(ReceiveContactDamage))]
 [DisallowMultipleComponent]
 #endregion
 public class Player : MonoBehaviour
@@ -100,7 +104,7 @@ public class Player : MonoBehaviour
 
 		if (healthEventArgs.healthAmount <= 0)
 		{
-			destroyedEvent.CallDestroyedEvent(true);
+			destroyedEvent.CallDestroyedEvent(true, 0);
 		}
 	}
 

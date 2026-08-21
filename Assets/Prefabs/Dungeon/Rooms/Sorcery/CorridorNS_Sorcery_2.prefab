@@ -1030,8 +1030,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: 5877166520773184493}
-  - component: {fileID: 7540821465878521635}
+  - component: {fileID: -7769456615108800393}
+  - component: {fileID: 957056517111754453}
   m_Layer: 12
   m_Name: CorridorNS_Sorcery_2
   m_TagString: Untagged
@@ -1101,7 +1101,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 5, y: 23}
   m_EdgeRadius: 0
---- !u!114 &5877166520773184493
+--- !u!114 &-7769456615108800393
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1123,7 +1123,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &7540821465878521635
+  environmentGameObject: {fileID: 0}
+--- !u!114 &957056517111754453
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

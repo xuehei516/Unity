@@ -65,6 +65,9 @@ public static class Settings
 	public static float baseSpeedForEnemyAnimations = 3f;
 
 	public static int open = Animator.StringToHash("open");
+
+	public static int destroy = Animator.StringToHash("destroy");
+	public static string stateDestroyed = "Destroyed";
 	#endregion
 
 	#region 游戏对象标签
@@ -117,4 +120,15 @@ public static class Settings
 	public const float enemyPathRebuildCooldown = 2f;
 	#endregion
 
+	#region 接触碰撞参数
+	/// <summary>
+	/// 敌人层掩码，使用位运算表示第15层
+	/// </summary>
+	public const int enemyLayerMask = 1 << 15;
+
+	/// <summary>
+	/// 接触伤害碰撞延迟
+	/// </summary>
+	public const float contactDamageCollisionResetDelay = 0.5f;
+	#endregion
 }

@@ -5322,8 +5322,8 @@ GameObject:
   m_Component:
   - component: {fileID: 316384385408736750}
   - component: {fileID: 7061706898141806551}
-  - component: {fileID: 8051876136995378311}
-  - component: {fileID: 7409982094978091794}
+  - component: {fileID: -7019869671575041483}
+  - component: {fileID: -2637146572544931509}
   m_Layer: 12
   m_Name: CorridorEW_Catacombs_3
   m_TagString: Untagged
@@ -5393,7 +5393,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 20, y: 10}
   m_EdgeRadius: 0
---- !u!114 &8051876136995378311
+--- !u!114 &-7019869671575041483
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5415,7 +5415,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &7409982094978091794
+  environmentGameObject: {fileID: 0}
+--- !u!114 &-2637146572544931509
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

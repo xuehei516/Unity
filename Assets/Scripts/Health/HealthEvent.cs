@@ -31,7 +31,7 @@ public class HealthEvent : MonoBehaviour
 public class HealthEventArgs : EventArgs
 {
 	/// <summary>
-    /// 血量百分比和伤害值
+    /// 血量百分比
     /// </summary>
 	public float healthPercent;
 	/// <summary>

@@ -5,7 +5,7 @@ using UnityEngine.Tilemaps;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(InstantiatedRoom))]
-//¶©ÔÄÕß£¬µ±Íæ¼Ò½øÈë·¿¼äÊ±£¬¼ì²é·¿¼äÊÇ·ñÒÑ¾­µãÁÁ£¬Èç¹ûÃ»ÓĞµãÁÁ£¬Ôòµ­Èë·¿¼äµÄµÆ¹âºÍÃÅµÄµÆ¹â
+//è®¢é˜…è€…ï¼Œå½“ç©å®¶è¿›å…¥æˆ¿é—´æ—¶ï¼Œæ£€æŸ¥æˆ¿é—´æ˜¯å¦å·²ç»ç‚¹äº®ï¼Œå¦‚æœæ²¡æœ‰ç‚¹äº®ï¼Œåˆ™æ·¡å…¥æˆ¿é—´çš„ç¯å…‰å’Œé—¨çš„ç¯å…‰
 public class RoomLightingControl : MonoBehaviour
 {
 	private InstantiatedRoom instantiatedRoom;
@@ -27,13 +27,17 @@ public class RoomLightingControl : MonoBehaviour
 
 	private void StaticEventHandler_OnRoomChanged(RoomChangedEventArgs roomChangedEventArgs)
 	{
-		//Èç¹ûÍæ¼Ò½øÈëµÄ·¿¼äÊÇµ±Ç°·¿¼ä£¬²¢ÇÒµ±Ç°·¿¼äÃ»ÓĞµãÁÁ
+		//å¦‚æœç©å®¶è¿›å…¥çš„æˆ¿é—´æ˜¯å½“å‰æˆ¿é—´ï¼Œå¹¶ä¸”å½“å‰æˆ¿é—´æ²¡æœ‰ç‚¹äº®
 		if (roomChangedEventArgs.room == instantiatedRoom.room && !instantiatedRoom.room.isLit)
 		{
-			//µ­Èë·¿¼ä
+			//æ·¡å…¥æˆ¿é—´
 			FadeInRoomLighting();
 
-			//µ­ÈëÃÅ
+			instantiatedRoom.ActiveEnvironmentGameObjects();
+
+			FadeInEnvironmentLighting();
+
+			//æ·¡å…¥é—¨
 			FadeInDoors();
 
 			instantiatedRoom.room.isLit = true;
@@ -45,10 +49,14 @@ public class RoomLightingControl : MonoBehaviour
 		StartCoroutine(FadeInRoomLightingRoutine(instantiatedRoom));
 	}
 
-	//µ­Èë·¿¼äµÄĞ­³Ì
+	/// <summary>
+	/// æ·¡å…¥æˆ¿é—´çš„åç¨‹
+	/// </summary>
+	/// <param name="instantiatedRoom"></param>
+	/// <returns></returns>
 	private IEnumerator FadeInRoomLightingRoutine(InstantiatedRoom instantiatedRoom)
 	{
-		//newÒ»¸öĞÂ¶ÔÏó£¬ĞŞ¸ÄµÄÊÇĞÂ¶ÔÏó£¬²»ÄÜÖ±½ÓĞŞ¸ÄÔ­À´¶ÔÏóµÄÊôĞÔ£¬ÒòÎªËü¿ÉÄÜ»á±»ÆäËû·¿¼ä¹²Ïí
+		//newä¸€ä¸ªæ–°å¯¹è±¡ï¼Œä¿®æ”¹çš„æ˜¯æ–°å¯¹è±¡ï¼Œä¸èƒ½ç›´æ¥ä¿®æ”¹åŸæ¥å¯¹è±¡çš„å±æ€§ï¼Œå› ä¸ºå®ƒå¯èƒ½ä¼šè¢«å…¶ä»–æˆ¿é—´å…±äº«
 		Material material = new Material(GameResources.Instance.variableLitShader);
 
 		instantiatedRoom.groundTilemap.GetComponent<TilemapRenderer>().material = material;
@@ -71,7 +79,9 @@ public class RoomLightingControl : MonoBehaviour
 		
 	}
 
-	//µ­Èë·¿¼äµÄÃÅ
+	/// <summary>
+	/// æ·¡å…¥æˆ¿é—´çš„é—¨
+	/// </summary>
 	private void FadeInDoors()
 	{
 		Door[] doorArray = GetComponentsInChildren<Door>();
@@ -81,6 +91,38 @@ public class RoomLightingControl : MonoBehaviour
 			DoorLightingControl doorLightingControl = door.GetComponentInChildren<DoorLightingControl>();
 
 			doorLightingControl.FadeInDoor(door);
+		}
+	}
+
+	private void FadeInEnvironmentLighting()
+	{
+		StartCoroutine(FadeInRoomLightingRoutine());
+	}
+
+	private IEnumerator FadeInRoomLightingRoutine()
+	{
+		Material material = new Material(GameResources.Instance.variableLitShader);
+
+		Environment[] environmentsArray = GetComponentsInChildren<Environment>();
+
+		foreach (Environment environment in environmentsArray)
+		{
+			environment.spriteRenderer.material = material;
+		}
+
+		// ä¸ä¸Šè¿°å†™æ³•ç±»ä¼¼
+		float alpha = 0.05f;
+		while (alpha < 1f)
+		{
+			material.SetFloat("Alpha_Slider", alpha);
+			alpha += Time.deltaTime / Settings.fadeInTime;
+			yield return null;
+		}
+
+
+		foreach (Environment environment in environmentsArray)
+		{
+			environment.spriteRenderer.material = GameResources.Instance.litMaterial;
 		}
 	}
 }

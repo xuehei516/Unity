@@ -9574,8 +9574,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8227588318318580144}
   - component: {fileID: 1462120759972737929}
-  - component: {fileID: -7570993534480166984}
-  - component: {fileID: -993835287291995547}
+  - component: {fileID: -6689699993796218834}
+  - component: {fileID: -5193027675263486244}
   m_Layer: 12
   m_Name: Entrance_Sorcery_2
   m_TagString: Untagged
@@ -9645,7 +9645,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 29, y: 27}
   m_EdgeRadius: 0
---- !u!114 &-7570993534480166984
+--- !u!114 &-6689699993796218834
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9667,7 +9667,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &-993835287291995547
+  environmentGameObject: {fileID: 0}
+--- !u!114 &-5193027675263486244
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

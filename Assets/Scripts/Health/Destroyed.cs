@@ -28,6 +28,7 @@ public class Destroyed : MonoBehaviour
 		if(destroyedEventArgs.playerDied)
 		{
 			gameObject.SetActive(false);
+
 		}
 		else
 		{
