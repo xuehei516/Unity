@@ -6,7 +6,7 @@ public static class AStar
 {
     public static Stack<Vector3> BuildPath(Room room, Vector3Int startGridPosition, Vector3Int endGridPosition)
     {
-        // 计算目标网格位置
+        // 计算目标网格位置：
         startGridPosition -= (Vector3Int)room.templateLowerBounds;
         endGridPosition -= (Vector3Int)room.templateLowerBounds;
 
@@ -76,7 +76,8 @@ public static class AStar
     {
         openNodeList.Add(startNode);
 
-        while (openNodeList.Count > 0)
+		// 当Open List不为空时，继续寻找路径
+		while (openNodeList.Count > 0)
         {
             openNodeList.Sort();
 
@@ -88,10 +89,11 @@ public static class AStar
                 return currentNode;
             }
 
-            closeNodeHashSet.Add(currentNode);
+			closeNodeHashSet.Add(currentNode);
 
-            EvaluateCurrentNodeNeighbours(currentNode, targetNode, gridNodes, openNodeList, closeNodeHashSet, instantiatedRoom);
-        }
+			EvaluateCurrentNodeNeighbours(currentNode, targetNode, gridNodes, openNodeList, closeNodeHashSet, instantiatedRoom);
+
+		}
 
         return null;
     }
@@ -127,11 +129,11 @@ public static class AStar
                 if (validNeighbourNode != null)
                 {
                     // 获取该邻居节点的移动代价
-					int movementPenaltyForGridSpace = instantiatedRoom.aStarMovementPenalty[validNeighbourNode.gridPosition.x,
+					int movementPenaltyForGridSpace = instantiatedRoom.aStarMovementPenaltyArray[validNeighbourNode.gridPosition.x,
 						validNeighbourNode.gridPosition.y];
 
-                    // 计算新的GCost：当前节点的GCost + 当前节点到邻居的GCost
-                    int newCostToNeighbour = currentNode.gCost + GetDistance(currentNode, validNeighbourNode) + movementPenaltyForGridSpace;
+					// 计算新的GCost：当前节点的GCost + 当前节点到邻居的GCost + 邻居节点的移动代价
+					int newCostToNeighbour = currentNode.gCost + GetDistance(currentNode, validNeighbourNode) + movementPenaltyForGridSpace;
 
 					bool isValidNeighbourNodeInOpenList = openNodeList.Contains(validNeighbourNode);
 
@@ -184,9 +186,9 @@ public static class AStar
         GridNodes gridNodes, HashSet<Node> closeNodeHashSet, InstantiatedRoom instantiatedRoom)
     {
         // 越界返回null
-        if (neighbourNodeXposition >= instantiatedRoom.room.templateUpperBounds.x - instantiatedRoom.room.templateLowerBounds.x
+        if (neighbourNodeXposition > instantiatedRoom.room.templateUpperBounds.x - instantiatedRoom.room.templateLowerBounds.x + 1
             || neighbourNodeXposition < 0
-            || neighbourNodeYposition >= instantiatedRoom.room.templateUpperBounds.y - instantiatedRoom.room.templateLowerBounds.y
+            || neighbourNodeYposition > instantiatedRoom.room.templateUpperBounds.y - instantiatedRoom.room.templateLowerBounds.y + 1
             || neighbourNodeYposition < 0)
         {
             return null;
@@ -195,9 +197,12 @@ public static class AStar
         Node neighbourNode = gridNodes.GetGridNode(neighbourNodeXposition, neighbourNodeYposition);
 
 		// 获取该邻居节点的移动代价
-		int movementPenaltyForGridSpace = instantiatedRoom.aStarMovementPenalty[neighbourNodeXposition, neighbourNodeYposition];
+		int movementPenaltyForGridSpace = instantiatedRoom.aStarMovementPenaltyArray[neighbourNodeXposition, neighbourNodeYposition];
         
-        if (closeNodeHashSet.Contains(neighbourNode) || movementPenaltyForGridSpace == 0)
+        int itemObstaclePenaltyForGridSpace = instantiatedRoom.aStarItemObstaclesArray[neighbourNodeXposition, neighbourNodeYposition];
+
+		// 如果邻居节点在已评估列表中，或为静态障碍物和动态障碍物，则返回null
+		if (closeNodeHashSet.Contains(neighbourNode) || movementPenaltyForGridSpace == 0 || itemObstaclePenaltyForGridSpace == 0)
         {
             return null;
         }

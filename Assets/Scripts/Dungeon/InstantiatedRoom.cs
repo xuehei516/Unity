@@ -40,13 +40,21 @@ public class InstantiatedRoom : MonoBehaviour
 	/// </summary>
 	[HideInInspector] public Tilemap minimapTilemap;
 	/// <summary>
-	/// 房间二维碰撞体的边界框大小，用于相机的边界限制或其他逻辑
+	/// 房间二维碰撞体的边界框大小
 	/// </summary>
 	[HideInInspector] public Bounds roomColliderBounds;
 	/// <summary>
-	/// A*寻路算法中用于计算移动代价的二维数组，存储每个网格位置的移动惩罚值
+	/// 静态碰撞瓦片的障碍数组
 	/// </summary>
-	[HideInInspector] public int[,] aStarMovementPenalty;
+	[HideInInspector] public int[,] aStarMovementPenaltyArray;
+	/// <summary>
+	/// 可移动物品的障碍数组
+	/// </summary>
+	[HideInInspector] public int[,] aStarItemObstaclesArray;
+	/// <summary>
+	/// 可移动物体列表
+	/// </summary>
+	[HideInInspector] public List<MoveItem> moveableItemsList = new List<MoveItem>();
 
 	/// <summary>
 	/// 房间的边界碰撞体组件，用于检测玩家进入房间的触发区域
@@ -60,6 +68,11 @@ public class InstantiatedRoom : MonoBehaviour
 		boxCollider2DTrigger = GetComponent<BoxCollider2D>();
 
 		roomColliderBounds = boxCollider2DTrigger.bounds;
+	}
+
+	private void Start()
+	{
+		UpdateObstacles();
 	}
 
 	private void OnTriggerEnter2D(Collider2D collision)
@@ -79,15 +92,22 @@ public class InstantiatedRoom : MonoBehaviour
 	/// <param name="roomGameObject"></param>
 	public void Initialise()
 	{
+		// 获取并填充房间对象下的所有Tilemap变量，初始化
 		PopulateTilemapMemberVariables();
 
+		// 由于碰撞瓦片图层只用于碰撞检测，不需要渲染，因此禁用其TilemapRenderer组件
 		DisableCollisionTilemapRenderer();
 
+		// 添加网格移动代价和首选路径信息，用于A*寻路算法
 		AddObstaclesAndPreferredPaths();
 
+		// 封堵未连接的门道，防止玩家通过这些门道进入不应该进入的区域
 		BlockOffUnusedDoorWays();
 
+		// 在房间内添加门对象，根据门道的连接状态和朝向来放置门的预制体
 		AddDoorsToRooms();
+
+		CreateItemObstaclesArray();
 	}
 
 	/// <summary>
@@ -263,18 +283,18 @@ public class InstantiatedRoom : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 添加障碍物
+	/// 添加默认移动代价，静态障碍物和首选路径信息，用于A*寻路算法
 	/// </summary>
 	private void AddObstaclesAndPreferredPaths()
 	{
-		aStarMovementPenalty = new int[room.templateUpperBounds.x - room.templateLowerBounds.x + 1, room.templateUpperBounds.y - room.templateLowerBounds.y + 1];
+		aStarMovementPenaltyArray = new int[room.templateUpperBounds.x - room.templateLowerBounds.x + 1, room.templateUpperBounds.y - room.templateLowerBounds.y + 1];
 
 		// 遍历碰撞层每个瓦片，移动代价设为默认值，碰撞瓦片（障碍物）设为0
 		for (int x = 0; x < (room.templateUpperBounds.x - room.templateLowerBounds.x + 1); x++)
 		{
 			for (int y = 0; y < (room.templateUpperBounds.y - room.templateLowerBounds.y + 1); y++)
 			{
-				aStarMovementPenalty[x, y] = Settings.defaultAStarMovementPenalty;
+				aStarMovementPenaltyArray[x, y] = Settings.defaultAStarMovementPenalty;
 
 				TileBase tile = collisionTilemap.GetTile(new Vector3Int(x + room.templateLowerBounds.x, y + room.templateLowerBounds.y, 0));
 			
@@ -282,18 +302,19 @@ public class InstantiatedRoom : MonoBehaviour
 				{
 					if (tile == collisionTile)
 					{
-						aStarMovementPenalty[x, y] = 0;
+						aStarMovementPenaltyArray[x, y] = 0;
 						break;
 					}
 				}
 
 				if (tile == GameResources.Instance.preferredEnemyPathTile)
 				{
-					aStarMovementPenalty[x, y] = Settings.preferredAStarMovementPenalty;
+					aStarMovementPenaltyArray[x, y] = Settings.preferredAStarMovementPenalty;
 				}
 			}
 		}
 	}
+
 	/// <summary>
 	/// 在房间内添加门对象，根据门道的连接状态和朝向来放置门的预制体
 	/// </summary>
@@ -404,6 +425,44 @@ public class InstantiatedRoom : MonoBehaviour
 	private void EnableRoomCollider()
 	{
 		boxCollider2DTrigger.enabled = true;
+	}
+
+	/// <summary>
+	/// 创建A*寻路算法中用于标记障碍物的二维数组大小
+	/// </summary>
+	private void CreateItemObstaclesArray()
+	{
+		aStarItemObstaclesArray = new int[room.templateUpperBounds.x - room.templateLowerBounds.x + 1, room.templateUpperBounds.y - room.templateLowerBounds.y + 1];
+		
+	}
+
+	/// <summary>
+	/// 更新障碍物信息
+	/// </summary>
+	public void UpdateObstacles()
+	{
+		for (int x = 0; x < (room.templateUpperBounds.x - room.templateLowerBounds.x + 1); x++)
+		{
+			for (int y = 0; y < (room.templateUpperBounds.y - room.templateLowerBounds.y + 1); y++)
+			{
+				aStarItemObstaclesArray[x, y] = Settings.defaultAStarMovementPenalty;
+			}
+		}
+
+		// 根据障碍物位置，更新aStarItemObstaclesArray数组，将障碍物所在的网格位置标记为0，表示不可通行
+		foreach (MoveItem moveItem in moveableItemsList)
+		{
+			Vector3Int colliderBoundsMin = grid.WorldToCell(moveItem.boxCollider2D.bounds.min);
+			Vector3Int colliderBoundsMax = grid.WorldToCell(moveItem.boxCollider2D.bounds.max);
+
+			for (int x = colliderBoundsMin.x; x <= colliderBoundsMax.x; x++)
+			{
+				for (int y = colliderBoundsMin.y; y <= colliderBoundsMax.y; y++)
+				{
+					aStarItemObstaclesArray[x - room.templateLowerBounds.x, y - room.templateLowerBounds.y] = 0;
+				}
+			}
+		}
 	}
 
 	public void ActiveEnvironmentGameObjects()

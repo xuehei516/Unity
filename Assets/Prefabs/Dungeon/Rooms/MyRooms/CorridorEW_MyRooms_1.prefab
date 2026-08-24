@@ -60,8 +60,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6428714878436359044}
   - component: {fileID: 1880014715995144589}
-  - component: {fileID: 3386283547496544060}
-  - component: {fileID: 3350775241081823151}
+  - component: {fileID: 8004491222134188943}
+  - component: {fileID: 4148414953218025417}
   m_Layer: 12
   m_Name: CorridorEW_MyRooms_1
   m_TagString: Untagged
@@ -131,7 +131,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 14, y: 8}
   m_EdgeRadius: 0
---- !u!114 &3386283547496544060
+--- !u!114 &8004491222134188943
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -153,8 +153,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  environmentGameObject: {fileID: 0}
---- !u!114 &3350775241081823151
+  environmentGameObject: {fileID: 2319302202762730069}
+--- !u!114 &4148414953218025417
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

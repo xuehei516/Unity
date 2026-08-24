@@ -30,20 +30,24 @@ public class RoomLightingControl : MonoBehaviour
 		//如果玩家进入的房间是当前房间，并且当前房间没有点亮
 		if (roomChangedEventArgs.room == instantiatedRoom.room && !instantiatedRoom.room.isLit)
 		{
-			//淡入房间
+			// 淡入房间
 			FadeInRoomLighting();
 
 			instantiatedRoom.ActiveEnvironmentGameObjects();
 
+			// 淡入房间物品
 			FadeInEnvironmentLighting();
 
-			//淡入门
+			// 淡入门
 			FadeInDoors();
 
 			instantiatedRoom.room.isLit = true;
 		}
 	}
 
+	/// <summary>
+	/// 淡入房间
+	/// </summary>
 	private void FadeInRoomLighting()
 	{
 		StartCoroutine(FadeInRoomLightingRoutine(instantiatedRoom));
@@ -94,6 +98,9 @@ public class RoomLightingControl : MonoBehaviour
 		}
 	}
 
+	/// <summary>
+	/// 淡入房间的环境物品
+	/// </summary>
 	private void FadeInEnvironmentLighting()
 	{
 		StartCoroutine(FadeInRoomLightingRoutine());

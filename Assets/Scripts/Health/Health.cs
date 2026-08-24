@@ -30,6 +30,8 @@ public class Health : MonoBehaviour
 	private void Start()
 	{
 		CallHealthEvent(0);
+
+		player = GetComponent<Player>();
 	}
 
 	/// <summary>

@@ -30,6 +30,7 @@ public class EnemyMovementAI : MonoBehaviour
 	[HideInInspector] public float moveSpeed;
 	private bool chasePlayer = false;
 	[HideInInspector] public int updateFrameNumber = 1;
+	private List<Vector2Int> surroundingPositionList = new List<Vector2Int>();
 
 	private void Awake()
 	{
@@ -69,7 +70,7 @@ public class EnemyMovementAI : MonoBehaviour
 			return;
 		*/
 
-		// 如果游戏总帧数对设置的目标帧率取模不等于更新帧数，则返回，避免敌人同一帧同时进行路径重建，导致性能问题
+		// 如果游戏总帧数对设置的目标帧数取模不等于更新帧数，则返回，避免敌人同一帧同时进行路径重建，导致性能问题
 		if (Time.frameCount % Settings.targetFrameRateToSpreadPathfindingOver != updateFrameNumber)
 		{
 			return;
@@ -126,7 +127,7 @@ public class EnemyMovementAI : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 玩家可能站在障碍物上，敌人无法到达玩家所在的网格位置，因此需要获取玩家最近的非障碍物网格位置
+	/// 玩家可能站在障碍物上，敌人无法到达玩家所在的网格位置
 	/// </summary>
 	/// <param name="currentRoom"></param>
 	/// <returns></returns>
@@ -140,8 +141,9 @@ public class EnemyMovementAI : MonoBehaviour
 		Vector2Int adjustedPlayerCellPosition = new Vector2Int(playerCellPosition.x - currentRoom.templateLowerBounds.x,
 			playerCellPosition.y - currentRoom.templateLowerBounds.y);
 
-		int obstacle = currentRoom.instantiatedRoom.aStarMovementPenalty[adjustedPlayerCellPosition.x, adjustedPlayerCellPosition.y];
-
+		int obstacle = Mathf.Min(currentRoom.instantiatedRoom.aStarMovementPenaltyArray[adjustedPlayerCellPosition.x, adjustedPlayerCellPosition.y],
+			currentRoom.instantiatedRoom.aStarItemObstaclesArray[adjustedPlayerCellPosition.x, adjustedPlayerCellPosition.y]);
+		
 		if (obstacle != 0)
 		{
 			return playerCellPosition;
@@ -157,24 +159,71 @@ public class EnemyMovementAI : MonoBehaviour
 						continue;
 					}
 
-					// 检查相邻网格位置是否为障碍物，如果不是，则返回该网格的全局位置
+					surroundingPositionList.Add(new Vector2Int(i, j));
+				}
+			}
+
+			for (int i = -1; i <= 1; i++)
+			{
+				for (int j = -1; j <= 1; j++)
+				{
+					int index = Random.Range(0, surroundingPositionList.Count);
+
 					try
 					{
-						obstacle = currentRoom.instantiatedRoom.aStarMovementPenalty[adjustedPlayerCellPosition.x + i, adjustedPlayerCellPosition.y + j];
+						obstacle = Mathf.Min(currentRoom.instantiatedRoom.aStarMovementPenaltyArray[adjustedPlayerCellPosition.x + surroundingPositionList[index].x, adjustedPlayerCellPosition.y + surroundingPositionList[index].y],
+							currentRoom.instantiatedRoom.aStarItemObstaclesArray[adjustedPlayerCellPosition.x + surroundingPositionList[index].x, adjustedPlayerCellPosition.y + surroundingPositionList[index].y]);
+
 						if (obstacle != 0)
 						{
-							return new Vector3Int(playerCellPosition.x + i, playerCellPosition.y + j, 0);
+							return new Vector3Int(playerCellPosition.x + surroundingPositionList[index].x, playerCellPosition.y + surroundingPositionList[index].y, 0);
 						}
-					}// 数组越界异常则判断下一个邻居
+					}
 					catch
 					{
 						continue;
 					}
+
+					surroundingPositionList.RemoveAt(index);
 				}
 			}
 
-			// 如果全部都不行，则默认返回玩家所在位置，死马当活马医
-			return playerCellPosition;
+			return (Vector3Int)currentRoom.spawnPositionArray[Random.Range(0, currentRoom.spawnPositionArray.Length)];
+			#region 旧的检查相邻网格位置的代码
+			//		for (int i = -1; i <= 1; i++)
+			//		{
+			//			for (int j = -1; j <= 1; j++)
+			//			{
+			//				if (i == 0 && j == 0)
+			//				{
+			//					continue;
+			//				}
+
+			//				// 检查相邻网格位置是否为障碍物或可移动物体，如果不是，则返回该网格的全局位置
+			//				try
+			//				{
+			//					obstacle = Mathf.Min(currentRoom.instantiatedRoom.aStarMovementPenaltyArray[adjustedPlayerCellPosition.x + i, adjustedPlayerCellPosition.y + j],
+			//						currentRoom.instantiatedRoom.aStarItemObstaclesArray[adjustedPlayerCellPosition.x + i, adjustedPlayerCellPosition.y + j]);
+			//					if (obstacle != 0)
+			//					{
+			//						return new Vector3Int(playerCellPosition.x + i, playerCellPosition.y + j, 0);
+			//					}
+			//				}// 数组越界异常则判断下一个邻居
+			//				catch
+			//				{
+			//					continue;
+			//				}
+			//			}
+			//		}
+			//		
+			//
+			//		// 如果全部都不行，则默认返回玩家所在位置，死马当活马医
+			//		return playerCellPosition;
+			//
+			#endregion
+
+
+
 		}
 	}
 
@@ -205,6 +254,10 @@ public class EnemyMovementAI : MonoBehaviour
 		enemy.idleEvent.CallIdleEvent();
 	}
 
+	/// <summary>
+	/// 设置敌人移动AI的更新帧数，用于在不同帧率下分散敌人的路径重建，避免性能问题
+	/// </summary>
+	/// <param name="frameNumber"></param>
 	public void SetUpdateFrameNumber(int frameNumber) 
 	{
 		updateFrameNumber = frameNumber;

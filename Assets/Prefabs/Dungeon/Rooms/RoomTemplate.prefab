@@ -60,8 +60,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6428714878436359044}
   - component: {fileID: 1880014715995144589}
-  - component: {fileID: 7542832070947703237}
-  - component: {fileID: 5836660627845953736}
+  - component: {fileID: 5300017137877464462}
+  - component: {fileID: 5907473906980154618}
   m_Layer: 12
   m_Name: RoomTemplate
   m_TagString: Untagged
@@ -131,7 +131,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &7542832070947703237
+--- !u!114 &5300017137877464462
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -153,8 +153,8 @@ MonoBehaviour:
   roomColliderBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  environmentGameObject: {fileID: 0}
---- !u!114 &5836660627845953736
+  environmentGameObject: {fileID: 2319302202762730069}
+--- !u!114 &5907473906980154618
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
