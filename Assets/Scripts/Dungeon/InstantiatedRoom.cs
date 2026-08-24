@@ -78,7 +78,7 @@ public class InstantiatedRoom : MonoBehaviour
 	private void OnTriggerEnter2D(Collider2D collision)
 	{
 		// 当玩家进入房间的触发区域时，调用静态事件处理器来通知房间已改变
-		if (collision.gameObject.CompareTag(Settings.playerTag) && GameManager.Instance.GetCurrentRoom() != room )
+		if (collision.gameObject.CompareTag(Settings.playerTag) && GameManager.Instance.GetCurrentRoom() != room)
 		{
 			room.isPreviouslyVisited = true;
 
@@ -297,7 +297,7 @@ public class InstantiatedRoom : MonoBehaviour
 				aStarMovementPenaltyArray[x, y] = Settings.defaultAStarMovementPenalty;
 
 				TileBase tile = collisionTilemap.GetTile(new Vector3Int(x + room.templateLowerBounds.x, y + room.templateLowerBounds.y, 0));
-			
+
 				foreach (TileBase collisionTile in GameResources.Instance.enemyUnwalkableCollisionTilesArray)
 				{
 					if (tile == collisionTile)
@@ -433,7 +433,7 @@ public class InstantiatedRoom : MonoBehaviour
 	private void CreateItemObstaclesArray()
 	{
 		aStarItemObstaclesArray = new int[room.templateUpperBounds.x - room.templateLowerBounds.x + 1, room.templateUpperBounds.y - room.templateLowerBounds.y + 1];
-		
+
 	}
 
 	/// <summary>

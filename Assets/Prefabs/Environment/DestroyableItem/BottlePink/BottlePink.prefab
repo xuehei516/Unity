@@ -100,14 +100,14 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 3ce56ebc1a68d2c45a45ee7f0f579336, type: 2}
-    - target: {fileID: 4983703084549104638, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
-      propertyPath: destroySoundEffectSO
-      value: 
-      objectReference: {fileID: 11400000, guid: c7c6604847127704082663b9316e91d2, type: 2}
     - target: {fileID: 6870398847492801288, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
       propertyPath: destroySoundEffect
       value: 
       objectReference: {fileID: 11400000, guid: 5986d61f5e5986942a10763a59364fc4, type: 2}
+    - target: {fileID: 6870398847492801288, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
+      propertyPath: destroySoundEffectSO
+      value: 
+      objectReference: {fileID: 11400000, guid: c7c6604847127704082663b9316e91d2, type: 2}
     - target: {fileID: 7470762224977111315, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
       propertyPath: m_Size.x
       value: 1.5

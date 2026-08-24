@@ -7,12 +7,12 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
 	/// <summary>
-    /// 初始生命值
-    /// </summary>
+	/// 初始生命值
+	/// </summary>
 	private int startingHealth;
 	/// <summary>
-    /// 当前生命值
-    /// </summary>
+	/// 当前生命值
+	/// </summary>
 	private int currentHealth;
 	/// <summary>
 	/// 是否能受伤
@@ -50,7 +50,7 @@ public class Health : MonoBehaviour
 			currentHealth -= damageAmount;
 			CallHealthEvent(damageAmount);
 		}
-	}	
+	}
 
 	/// <summary>
 	/// 调用生命值变化事件，传入伤害值
@@ -66,17 +66,17 @@ public class Health : MonoBehaviour
 	/// </summary>
 	/// <param name="startingHealth"></param>
 	public void SetStartingHealth(int startingHealth)
-    {
-        this.startingHealth = startingHealth;
-        currentHealth = startingHealth;
+	{
+		this.startingHealth = startingHealth;
+		currentHealth = startingHealth;
 	}
 
 	/// <summary>
-    /// 获取初始生命值
-    /// </summary>
-    /// <returns></returns>
+	/// 获取初始生命值
+	/// </summary>
+	/// <returns></returns>
 	public int GetStartingHealth()
-    {
-        return startingHealth;
+	{
+		return startingHealth;
 	}
 }

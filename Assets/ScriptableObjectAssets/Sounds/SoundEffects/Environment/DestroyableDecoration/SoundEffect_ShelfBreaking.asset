@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SoundEffect_ShelfBreaking
   m_EditorClassIdentifier: 
   soundEffectName: ShelfBreaking
-  soundPrefab: {fileID: 4327377769028371582, guid: e5577c1f02fbcd742885c6a9bd24f65f, type: 3}
+  soundPrefab: {fileID: 5492745614361693508, guid: 2e23059ee267e5d42bbb7a0487404eb3, type: 3}
   soundEffectClip: {fileID: 8300000, guid: c9541f773a3e60045ac644f29ebb25a6, type: 3}
   soundEffectPitchRandomVariationMin: 1.19
   soundEffectPitchRandomVariationMax: 1.367

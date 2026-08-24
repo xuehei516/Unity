@@ -9,7 +9,7 @@ public class ReceiveContactDamage : MonoBehaviour
 	[Tooltip("自身是否有固定的被接触伤害量，如果有则使用自身的伤害量，否则使用传入的伤害量")]
 	[SerializeField] private int contactDamageAmount = 0;
 
-    private Health health;
+	private Health health;
 	private void Awake()
 	{
 		health = GetComponent<Health>();
