@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SoundEffect_Pistol_Reload
   m_EditorClassIdentifier: 
   soundEffectName: Pistol Reload
-  soundPrefab: {fileID: 4327377769028371582, guid: e5577c1f02fbcd742885c6a9bd24f65f, type: 3}
+  soundPrefab: {fileID: 5492745614361693508, guid: 2e23059ee267e5d42bbb7a0487404eb3, type: 3}
   soundEffectClip: {fileID: 8300000, guid: 28a2b6d663b81204a8dfb1dd072eefe1, type: 3}
   soundEffectPitchRandomVariationMin: 0.8
   soundEffectPitchRandomVariationMax: 1.2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SoundEffect_RocketLauncher_Fire
   m_EditorClassIdentifier: 
   soundEffectName: RocketLauncher Fire
-  soundPrefab: {fileID: 4327377769028371582, guid: e5577c1f02fbcd742885c6a9bd24f65f, type: 3}
+  soundPrefab: {fileID: 5492745614361693508, guid: 2e23059ee267e5d42bbb7a0487404eb3, type: 3}
   soundEffectClip: {fileID: 8300000, guid: 274e5c4738cc8fa4989c5ccc3a8206fe, type: 3}
   soundEffectPitchRandomVariationMin: 0.7
   soundEffectPitchRandomVariationMax: 1.2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SoundEffect_MP7_Reload_Boss
   m_EditorClassIdentifier: 
   soundEffectName: MP7 Reload Boss
-  soundPrefab: {fileID: 4327377769028371582, guid: e5577c1f02fbcd742885c6a9bd24f65f, type: 3}
+  soundPrefab: {fileID: 5492745614361693508, guid: 2e23059ee267e5d42bbb7a0487404eb3, type: 3}
   soundEffectClip: {fileID: 8300000, guid: 68017df84c8afc04390c474cf1ffbaca, type: 3}
   soundEffectPitchRandomVariationMin: 0.7
   soundEffectPitchRandomVariationMax: 1

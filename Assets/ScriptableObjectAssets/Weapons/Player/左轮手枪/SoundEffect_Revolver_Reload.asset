@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SoundEffect_Revolver_Reload
   m_EditorClassIdentifier: 
   soundEffectName: Revolver Reload
-  soundPrefab: {fileID: 4327377769028371582, guid: e5577c1f02fbcd742885c6a9bd24f65f, type: 3}
+  soundPrefab: {fileID: 5492745614361693508, guid: 2e23059ee267e5d42bbb7a0487404eb3, type: 3}
   soundEffectClip: {fileID: 8300000, guid: 6cb1ad8f1dd3ce247926d9bb32803303, type: 3}
   soundEffectPitchRandomVariationMin: 0.8
   soundEffectPitchRandomVariationMax: 1.2

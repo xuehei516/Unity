@@ -58,9 +58,9 @@ public class Door : MonoBehaviour
 
             animator.SetBool(Settings.open, true);
 
-            if (GameResources.Instance.doorOpenCloseSoundEffect !=null)
+            if (GameResources.Instance.doorOpenCloseSoundEffectSO != null)
             {
-                SoundEffectManager.Instance.PlaySoundEffect(GameResources.Instance.doorOpenCloseSoundEffect);
+                SoundEffectManager.Instance.PlaySoundEffect(GameResources.Instance.doorOpenCloseSoundEffectSO);
 			}
 		}
 	}

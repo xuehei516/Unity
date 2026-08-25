@@ -52,7 +52,8 @@ MonoBehaviour:
   ammoIconPrefab: {fileID: 2360334055546400000, guid: c950d6f8f24410242917da0fe14b17dd, type: 3}
   heartIconPrefab: {fileID: 5312185490881171166, guid: 673a7946fc33fd741bd7dd1d35b5b33d, type: 3}
   soundMasterMixerGroup: {fileID: -4734643798044506327, guid: 2ac509b551addfb48950fbdc0d9cefb4, type: 2}
-  doorOpenCloseSoundEffect: {fileID: 11400000, guid: 49d7d24faf0e31d4e8fc69a2627ac092, type: 2}
+  doorOpenCloseSoundEffectSO: {fileID: 11400000, guid: 49d7d24faf0e31d4e8fc69a2627ac092, type: 2}
+  tableFlipSoundEffectSO: {fileID: 11400000, guid: 76419497fb1d8b1408d98d4f24f90856, type: 2}
   enemyUnwalkableCollisionTilesArray:
   - {fileID: 11400000, guid: 37e2c9e0227bfbc409cd632b9bd0c81f, type: 2}
   - {fileID: 11400000, guid: 98f177f8276c38b429705e6720c48672, type: 2}

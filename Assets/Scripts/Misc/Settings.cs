@@ -55,6 +55,10 @@ public static class Settings
 	public static int rollDown = Animator.StringToHash("rollDown");
 	public static int rollRight = Animator.StringToHash("rollRight");
 	public static int rollLeft = Animator.StringToHash("rollLeft");
+	public static int flipUp = Animator.StringToHash("flipUp");
+	public static int flipDown = Animator.StringToHash("flipDown");
+	public static int flipRight = Animator.StringToHash("flipRight");
+	public static int flipLeft = Animator.StringToHash("flipLeft");
 	/// <summary>
 	/// 玩家动画的基础速度
 	/// </summary>
@@ -124,7 +128,7 @@ public static class Settings
 	/// <summary>
 	/// 敌人层掩码，使用位运算表示第15层
 	/// </summary>
-	public const int enemyLayerMask = 1 << 15;
+	public static int enemyLayerMask = LayerMask.GetMask("Enemy");
 
 	/// <summary>
 	/// 接触伤害碰撞延迟

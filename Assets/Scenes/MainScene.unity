@@ -1935,7 +1935,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f0a91ac171eab74ca74687f3dd2f803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  debugSkipRegularRoomEnemies: 1
+  debugSkipRegularRoomEnemies: 0
 --- !u!4 &1009277040
 Transform:
   m_ObjectHideFlags: 0
@@ -3006,7 +3006,7 @@ MonoBehaviour:
     prefab: {fileID: 4182569927368928223, guid: 7fa59a164760808448074aafee0b2702, type: 3}
     componentType: IFireable
   - poolSize: 40
-    prefab: {fileID: 4327377769028371582, guid: e5577c1f02fbcd742885c6a9bd24f65f, type: 3}
+    prefab: {fileID: 5492745614361693508, guid: 2e23059ee267e5d42bbb7a0487404eb3, type: 3}
     componentType: SoundEffect
   - poolSize: 20
     prefab: {fileID: 6624043449322477494, guid: eef7292776606bf4f94d84121dfbb6d2, type: 3}

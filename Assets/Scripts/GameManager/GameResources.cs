@@ -66,7 +66,10 @@ public class GameResources : MonoBehaviour
     public AudioMixerGroup soundMasterMixerGroup;
 
     [Tooltip("开关门音效")]
-    public SoundEffectSO doorOpenCloseSoundEffect;
+    public SoundEffectSO doorOpenCloseSoundEffectSO;
+
+    [Tooltip("翻桌音效")]
+    public SoundEffectSO tableFlipSoundEffectSO;
 
     [Header("特殊瓦片")]
     [Tooltip("敌人不可通行的碰撞瓦片数组")]

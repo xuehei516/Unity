@@ -93,7 +93,7 @@ public class InstantiatedRoom : MonoBehaviour
 	public void Initialise()
 	{
 		// 获取并填充房间对象下的所有Tilemap变量，初始化
-		PopulateTilemapMemberVariables();
+		GetTilemapMemberVariables();
 
 		// 由于碰撞瓦片图层只用于碰撞检测，不需要渲染，因此禁用其TilemapRenderer组件
 		DisableCollisionTilemapRenderer();
@@ -114,7 +114,7 @@ public class InstantiatedRoom : MonoBehaviour
 	/// 获取并填充房间对象下的所有Tilemap变量，初始化
 	/// </summary>
 	/// <param name="roomGameObject"></param>
-	private void PopulateTilemapMemberVariables()
+	private void GetTilemapMemberVariables()
 	{
 		// 获取Grid组件
 		grid = GetComponentInChildren<Grid>();

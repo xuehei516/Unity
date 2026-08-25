@@ -126,10 +126,10 @@ public class RoomLightingControl : MonoBehaviour
 			yield return null;
 		}
 
-
 		foreach (Environment environment in environmentsArray)
 		{
 			environment.spriteRenderer.material = GameResources.Instance.litMaterial;
 		}
 	}
+
 }

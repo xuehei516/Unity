@@ -102,6 +102,8 @@ public class PlayerControl : MonoBehaviour
 
 		WeaponInput();
 
+		UseItemInput();
+
 		PlayerRollCooldownTimer();
 	}
 
@@ -372,6 +374,28 @@ public class PlayerControl : MonoBehaviour
 
 
 			player.reloadWeaponEvent.CallReloadWeaponEvent(player.activeWeapon.GetCurrentWeapon(), 0);
+		}
+	}
+
+	private void UseItemInput()
+	{
+		if (Input.GetKeyDown(KeyCode.E))//按下E键使用物品
+		{
+			float useItemRaius = 2f;
+
+			// 获取玩家周围指定半径内的所有碰撞体，传入一个点和半径
+			Collider2D[] collider2dArray = Physics2D.OverlapCircleAll(player.GetPlayerPosition(), useItemRaius);
+		
+			foreach(Collider2D collider2D in collider2dArray)
+			{
+				IUseable iUseable = collider2D.GetComponent<IUseable>();
+
+				if (iUseable != null)
+				{
+					iUseable.UseItem();
+					break;
+				}
+			}
 		}
 	}
 

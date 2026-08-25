@@ -76,7 +76,7 @@ public static class AStar
     {
         openNodeList.Add(startNode);
 
-		// 当Open List不为空时，继续寻找路径
+		// 当Open List不为空时，继续寻找路径，每次拿到的节点为FCost（相同时判断GCost）最小的节点
 		while (openNodeList.Count > 0)
         {
             openNodeList.Sort();
@@ -132,12 +132,12 @@ public static class AStar
 					int movementPenaltyForGridSpace = instantiatedRoom.aStarMovementPenaltyArray[validNeighbourNode.gridPosition.x,
 						validNeighbourNode.gridPosition.y];
 
-					// 计算新的GCost：当前节点的GCost + 当前节点到邻居的GCost + 邻居节点的移动代价
+					// 计算新的GCost：当前节点的GCost（当前路径） + 当前节点到邻居的GCost + 邻居节点的移动代价
 					int newCostToNeighbour = currentNode.gCost + GetDistance(currentNode, validNeighbourNode) + movementPenaltyForGridSpace;
 
 					bool isValidNeighbourNodeInOpenList = openNodeList.Contains(validNeighbourNode);
 
-					// 不在Open List中，或者新的GCost小于邻居节点的GCost，则更新成本和父节点
+					// 不在Open List中，或者新的GCost小于邻居节点的GCost（找到更短路径），则更新成本和父节点
 					if (newCostToNeighbour < validNeighbourNode.gCost || !isValidNeighbourNodeInOpenList)
                     {
                         validNeighbourNode.gCost = newCostToNeighbour;

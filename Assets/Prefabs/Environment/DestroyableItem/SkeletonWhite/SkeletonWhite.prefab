@@ -5,7 +5,6 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8343591475912854618, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
@@ -105,10 +104,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 03911b4eb3b448d46a8912f90a682e86, type: 2}
     - target: {fileID: 6870398847492801288, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
-      propertyPath: destroySoundEffectSO
-      value: 
-      objectReference: {fileID: 11400000, guid: 49df97e9b157ac5489221a04b0d0f4ff, type: 2}
-    - target: {fileID: 6870398847492801288, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
       propertyPath: startingHealthAmount
       value: 10
       objectReference: {fileID: 0}
@@ -129,7 +124,4 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 725f434bc3329a341b1a0c9061f1d7cc, type: 3}
