@@ -16,10 +16,9 @@ MonoBehaviour:
   playerPrefab: {fileID: 6913326935497174964, guid: b7e7647fe263be746a1261a1ed924d23, type: 3}
   runtimeAnimatorController: {fileID: 9100000, guid: e87ce176a15556c459b355908992b930, type: 2}
   playerHealthAmount: 100
-  startingWeapon: {fileID: 11400000, guid: 94e42697a3da12944af9a6235d880fb7, type: 2}
+  startingWeapon: {fileID: 11400000, guid: 4e33c46171f372a468cf8e4883e28649, type: 2}
   startingWeaponList:
   - {fileID: 11400000, guid: 4e33c46171f372a468cf8e4883e28649, type: 2}
-  - {fileID: 11400000, guid: 94e42697a3da12944af9a6235d880fb7, type: 2}
   - {fileID: 11400000, guid: 58ce2360c38efc64ab5c41531de52fc8, type: 2}
   - {fileID: 11400000, guid: f09319a1cf764c54393f14d95515e649, type: 2}
   - {fileID: 11400000, guid: 91b7e7d6c931fe041a752cce3a976b03, type: 2}

@@ -1,6 +1,5 @@
 using UnityEngine;
 
-//该特性允许在Unity编辑器中序列化该类，使其可以在Inspector面板中显示和编辑
 [System.Serializable]
 public class Doorway 
 {

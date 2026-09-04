@@ -91,6 +91,16 @@ public class Room
 	/// </summary>
 	public bool isPreviouslyVisited = false;
 
+	/// <summary>
+	/// 战斗音乐
+	/// </summary>
+	public MusicTrackSO battleMusicSO;
+	
+	/// <summary>
+	/// 环境音乐
+	/// </summary>
+	public MusicTrackSO ambientMusicSO;
+
 	[Tooltip("保存房间在不同关卡中生成敌人对象的列表")] 
 	public List<SpawnableObjectsByLevel<EnemyDetailsSO>> enemiesByLevelList;
 

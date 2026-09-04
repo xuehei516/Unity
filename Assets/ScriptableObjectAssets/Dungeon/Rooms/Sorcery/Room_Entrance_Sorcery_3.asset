@@ -15,6 +15,8 @@ MonoBehaviour:
   guid: 2b11d4029efaead40908e17522ade9c2
   prefab: {fileID: 4327421925113694216, guid: b9e12a42d9301d84fa15eb42e4e4fdd8, type: 3}
   previousPrefab: {fileID: 4327421925113694216, guid: b9e12a42d9301d84fa15eb42e4e4fdd8, type: 3}
+  battleMusic: {fileID: 11400000, guid: 764b439b33631db41aaea1eb8dd70404, type: 2}
+  ambientMusic: {fileID: 11400000, guid: 4bba529574707354d900c0baec662857, type: 2}
   roomNodeType: {fileID: 11400000, guid: 0f43645d14b79f943b56d29a613b301c, type: 2}
   lowerBounds: {x: -5, y: -10}
   upperBounds: {x: 38, y: 37}

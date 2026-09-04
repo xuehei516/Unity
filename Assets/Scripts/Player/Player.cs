@@ -177,6 +177,22 @@ public class Player : MonoBehaviour
 	}
 
 	/// <summary>
+	/// 玩家是否持有指定的武器
+	/// </summary>
+	/// <param name="weaponDetailsSO"></param>
+	/// <returns></returns>
+	public bool IsWeaponHeldByPlayer(WeaponDetailsSO weaponDetailsSO)
+	{
+		foreach (Weapon weapon in weaponList)
+		{
+			if (weapon.weaponDetails == weaponDetailsSO)
+				return true;
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// 获取玩家的当前位置
 	/// </summary>
 	/// <returns></returns>

@@ -64,12 +64,12 @@ public class WeaponDetailsSO : ScriptableObject
 	    
         if (!hasInfiniteAmmo)
         {
-            HelperUtilities.ValidateCheckPositiveValue(this,nameof(weaponClipAmmoCapacity), weaponClipAmmoCapacity, false);
+            HelperUtilities.ValidateCheckPositiveValue(this,nameof(weaponAmmoCapacity), weaponAmmoCapacity, false);
         }
 
         if (!hasInfiniteClipCapacity)
         {
-            HelperUtilities.ValidateCheckPositiveValue(this,nameof(weaponAmmoCapacity), weaponAmmoCapacity, false);
+            HelperUtilities.ValidateCheckPositiveValue(this,nameof(weaponClipAmmoCapacity), weaponClipAmmoCapacity, false);
 		}
     }
 #endif

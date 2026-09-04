@@ -15,9 +15,12 @@ public class Ammo : MonoBehaviour, IFireable
 	private SpriteRenderer spriteRenderer;
 	private AmmoDetailsSO ammoDetails;
 	private float ammoChargeTimer;
-	private bool isAmmoMaterialSet = false;//是否设置了弹药材质
 	/// <summary>
-	/// 是否覆盖弹药移动，用于弹幕模式
+	/// 是否设置了弹药材质
+	/// </summary>
+	private bool isAmmoMaterialSet = false;
+	/// <summary>
+	/// 是否覆盖弹药移动，单个子弹是否属于弹幕
 	/// </summary>
 	private bool overrideAmmoMovement;
 
@@ -35,29 +38,33 @@ public class Ammo : MonoBehaviour, IFireable
 			ammoChargeTimer -= Time.deltaTime;
 			return;
 		}
+
 		// 弹药充能时间结束或者无充能时间，设置弹药材质
-		else if (!isAmmoMaterialSet)
+		if (!isAmmoMaterialSet)
 		{
 			SetAmmoMaterial(ammoDetails.ammoMaterial);
 			isAmmoMaterialSet = true;
 		}
 
-		// 计算本帧子弹应该移动的距离向量：方向 * 速度 * 每帧时间
-		Vector3 distanceVector = fireDirectionVector * ammoSpeed * Time.deltaTime;
-
-		transform.position += distanceVector;
-
-		ammoRange -= distanceVector.magnitude;//magnitude 为向量的长度
-
-		// 子弹到达最大射程后禁用子弹
-		if (ammoRange <= 0f)
+		if (!overrideAmmoMovement)
 		{
-			if (ammoDetails.isPlayerAmmo)
-			{
-				StaticEventHandler.CallMultiplierEvent(false);
-			}
+			// 计算本帧子弹应该移动的距离向量：方向 * 速度 * 每帧时间
+			Vector3 distanceVector = fireDirectionVector * ammoSpeed * Time.deltaTime;
 
-			DisableAmmo();
+			transform.position += distanceVector;
+
+			ammoRange -= distanceVector.magnitude;//magnitude 为向量的长度
+
+			// 子弹到达最大射程后禁用子弹
+			if (ammoRange <= 0f)
+			{
+				if (ammoDetails.isPlayerAmmo)
+				{
+					StaticEventHandler.CallMultiplierEvent(false);
+				}
+
+				DisableAmmo();
+			}
 		}
 	}
 
@@ -164,7 +171,7 @@ public class Ammo : MonoBehaviour, IFireable
 
 		spriteRenderer.sprite = ammoDetails.ammoSprite;
 
-		//如果有弹药充能时间，则设置弹药充能材质，否则设置弹药材质
+		//如果有弹药充能时间，则设置为弹药充能材质，否则设置为弹药材质
 		if (ammoDetails.ammoChargeTime > 0f)
 		{
 			ammoChargeTimer = ammoDetails.ammoChargeTime;
@@ -193,6 +200,7 @@ public class Ammo : MonoBehaviour, IFireable
 		if (ammoDetails.isAmmoTrail)
 		{
 			trailRenderer.gameObject.SetActive(true);
+			trailRenderer.enabled = true;
 			trailRenderer.emitting = true;
 			trailRenderer.material = ammoDetails.ammoTrailMaterial;
 			trailRenderer.startWidth = ammoDetails.ammoTrailStartWidth;
@@ -216,11 +224,7 @@ public class Ammo : MonoBehaviour, IFireable
 	/// <param name="weaponAimDirectionVector"></param>
 	private void SetFireDirection(AmmoDetailsSO ammoDetails, float aimAngle, float weaponAimAngle, Vector3 weaponAimDirectionVector)
 	{
-		// float类型的Range，都为闭区间，返回生成子弹的误差散布角
-		float randomSpread = Random.Range(ammoDetails.ammoSpreadMin, ammoDetails.ammoSpreadMax);
-
-		// int类型的Range，返回值为左闭右开区间，随机决定散布是偏左还是偏右
-		int spreadToggle = Random.Range(0, 2) * 2 - 1;
+		int spreadToggle = Random.Range(0, 2) * 2 - 1; // 随机选择 -1 或 1
 
 		// 如果 鼠标/准星 距离武器的向量长度小于设定的阈值，使用人物瞄准角度，否则使用武器瞄准角度
 		if (weaponAimDirectionVector.magnitude < Settings.useAimAngleDistance)
@@ -233,7 +237,7 @@ public class Ammo : MonoBehaviour, IFireable
 		}
 
 		// 在基础角度上叠加随机的散布角度
-		fireDirectionAngle += randomSpread * spreadToggle;
+		fireDirectionAngle += Random.Range(ammoDetails.ammoSpreadMin, ammoDetails.ammoSpreadMax) * spreadToggle;
 
 		transform.eulerAngles = new Vector3(0f, 0f, fireDirectionAngle);
 

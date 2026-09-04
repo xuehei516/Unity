@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d812da0caafce6445992c604ed89f336, type: 3}
+  m_Name: WeaponDetails_HedusaPattern_Enemy
+  m_EditorClassIdentifier: 
+  weaponName: HedusaPattern
+  weaponSprite: {fileID: 0}
+  weaponShootPosition: {x: 0.688, y: 0.312, z: 0}
+  weaponCurrentAmmoSO: {fileID: 11400000, guid: ee876011a4e1fc14e909c9109e81cb85, type: 2}
+  hasInfiniteAmmo: 1
+  hasInfiniteClipCapacity: 1
+  weaponClipAmmoCapacity: 0
+  weaponAmmoCapacity: 0
+  weaponFireRate: 3
+  weaponPrechargeTime: 0
+  weaponReloadTime: 0
+  weaponFiringSoundEffect: {fileID: 11400000, guid: b841f1f6b42274b4c8fe8417a62d8297, type: 2}
+  weaponReloadingSoundEffect: {fileID: 0}
+  WeaponShootEffect: {fileID: 11400000, guid: 48dc5b5a38a32e144bb21f36e2e39aac, type: 2}

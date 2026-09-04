@@ -10,7 +10,17 @@ public class SoundEffectManager : SingletonMonbehaviour<SoundEffectManager>
 
 	private void Start()
 	{
+		if (PlayerPrefs.HasKey("soundsVolume"))
+		{
+			soundsVolume = PlayerPrefs.GetInt("soundsVolume");
+		}
+
 		SetSoundsVolume(soundsVolume);
+	}
+
+	private void OnDisable()
+	{
+		PlayerPrefs.SetInt("soundsVolume", soundsVolume);
 	}
 
 	/// <summary>
@@ -39,7 +49,7 @@ public class SoundEffectManager : SingletonMonbehaviour<SoundEffectManager>
 	}
 
 	/// <summary>
-	/// 设置音效音量
+	/// 设置音效音量,根据传入的音量值设置分贝值，如果音量为0，则设置为静音
 	/// </summary>
 	/// <param name="soundsVolume"></param>
 	private void SetSoundsVolume(int soundsVolume)
@@ -54,5 +64,28 @@ public class SoundEffectManager : SingletonMonbehaviour<SoundEffectManager>
 		{
 			GameResources.Instance.soundMasterMixerGroup.audioMixer.SetFloat("soundsVolume", HelperUtilities.LinearToDecibels(soundsVolume));
 		}
+	}
+
+	public void AddSoundsVolume()
+	{
+		int maxSoundsVolume = 20;
+		if (soundsVolume >= maxSoundsVolume)
+		{
+			return;
+		}
+
+		soundsVolume++;
+		SetSoundsVolume(soundsVolume);
+	}
+
+	public void ReduceSoundsVolume()
+	{
+		int minSoundsVolume = 0;
+		if (soundsVolume <= minSoundsVolume)
+		{
+			return;
+		}
+		soundsVolume--;
+		SetSoundsVolume(soundsVolume);
 	}
 }

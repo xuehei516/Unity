@@ -23,7 +23,7 @@ public static class StaticEventHandler
 	}
 
 	/// <summary>
-	/// 房间敌人被完全消灭事件，在房间敌人被消灭时调用
+	/// 房间敌人被完全消灭事件，在房间敌人被完全消灭时调用
 	/// </summary>
 	public static event Action<RoomEnemiesDefeatedEventArgs> OnRoomEnemiesDefeated;
 
@@ -66,7 +66,7 @@ public static class StaticEventHandler
 	/// 总分事件，传入总分数，以及当前倍率
 	/// </summary>
 	/// <param name="score"></param>
-	public static void CallScoreChangedEvent(long score, int multiplier)
+	public static void CallScoreAndMultiplierChangedEvent(long score, int multiplier)
 	{
 		OnScoreChanged?.Invoke(new ScoreChangedEventArgs()
 		{

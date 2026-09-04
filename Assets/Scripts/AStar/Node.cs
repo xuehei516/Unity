@@ -34,6 +34,7 @@ public class Node : IComparable<Node>
 
 	public int CompareTo(Node nodeToCompare)
 	{
+		// CompareTo返回值小时，当前对象排在前面，返回值大时当前对象排在后面
 		int compare = FCost.CompareTo(nodeToCompare.FCost);
 
 		if (compare == 0)

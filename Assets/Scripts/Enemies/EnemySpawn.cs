@@ -40,6 +40,8 @@ public class EnemySpawn : SingletonMonbehaviour<EnemySpawn>
 
 		currentRoom = roomChangedEventArgs.room;
 
+		MusicManager.Instance.PlayMusic(currentRoom.ambientMusicSO, 0.4f, 2f);
+
 		// 如果当前房间是走廊或者入口，则不生成敌人
 		if (currentRoom.roomNodeType.isCorridor || currentRoom.roomNodeType.isEntrance)
 		{
@@ -62,6 +64,8 @@ public class EnemySpawn : SingletonMonbehaviour<EnemySpawn>
 			currentRoom.isClearedOfEnemies = true;
 			return;
 		}
+
+		MusicManager.Instance.PlayMusic(currentRoom.battleMusicSO, 0.4f, 0.5f);
 
 		enemyMaxConcurrentSpawnNumber = GetConcurrentEnemies();
 
@@ -178,6 +182,8 @@ public class EnemySpawn : SingletonMonbehaviour<EnemySpawn>
 			}
 
 			currentRoom.instantiatedRoom.UnlockDoors(Settings.doorUnlockDelay);
+
+			MusicManager.Instance.PlayMusic(currentRoom.ambientMusicSO, 0.4f, 2f);
 
 			StaticEventHandler.CallRoomEnemiesDefeatedEvent(currentRoom);
 		}

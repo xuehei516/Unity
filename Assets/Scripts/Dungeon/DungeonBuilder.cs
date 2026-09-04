@@ -262,11 +262,13 @@ public class DungeonBuilder : SingletonMonbehaviour<DungeonBuilder>
         room.id = roomNode.id;
 		room.prefab = roomTemplate.prefab;
         room.roomNodeType = roomTemplate.roomNodeType;
+		room.spawnPositionArray = roomTemplate.spawnPositionArray;
         room.lowerBounds = roomTemplate.lowerBounds;
         room.upperBounds = roomTemplate.upperBounds;
-		room.spawnPositionArray = roomTemplate.spawnPositionArray;
 		room.templateLowerBounds = roomTemplate.lowerBounds;
         room.templateUpperBounds = roomTemplate.upperBounds;
+        room.battleMusicSO = roomTemplate.battleMusic;
+        room.ambientMusicSO = roomTemplate.ambientMusic;
         
         room.childRoomIDList = CopyStringList(roomNode.childRoomNodeIDList);
         room.doorwayList = CopyDoorwayList(roomTemplate.doorwayList);

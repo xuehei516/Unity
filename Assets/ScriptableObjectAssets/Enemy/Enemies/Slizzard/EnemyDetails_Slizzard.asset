@@ -18,13 +18,13 @@ MonoBehaviour:
   enemyStandardMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   enemyMaterializeTime: 3
   enemyMaterializeShader: {fileID: -6465566751694194690, guid: 5fec8f8e6ea244648a3c6ede24a56288, type: 3}
-  enemyMaterializeColor: {r: 0.84298223, g: 8.47419, b: 0, a: 0.21568628}
-  enemyWeaponDetailsSO: {fileID: 0}
-  firingIntervalMin: 0.1
-  firingIntervalMax: 0.5
-  firingDurationMin: 1
-  firingDurationMax: 2
-  firingLineOfSightRequired: 0
+  enemyMaterializeColor: {r: 4.6714816, g: 0, b: 8.47419, a: 0.21568628}
+  enemyWeaponDetailsSO: {fileID: 11400000, guid: 7e3d3f074d4c92e4a82b6934fe13b834, type: 2}
+  firingIntervalMin: 1
+  firingIntervalMax: 5
+  firingDurationMin: 2
+  firingDurationMax: 3
+  firingLineOfSightRequired: 1
   enemyHealthDetailsArray:
   - DungeonLevelSO: {fileID: 11400000, guid: 7cfdf7fc7a79a354d8b34d1063b2c148, type: 2}
     enemyHealthAmount: 12
@@ -40,3 +40,4 @@ MonoBehaviour:
     enemyHealthAmount: 70
   isImmuneAfterHit: 0
   hitImmunityTime: 0
+  isHealthBarDisplay: 0

@@ -367,6 +367,9 @@ public class InstantiatedRoom : MonoBehaviour
 					doorComponent.isBossRoomDoor = true;
 
 					doorComponent.LockDoor();
+
+					GameObject skullIcon = Instantiate(GameResources.Instance.minimapSkullPrefab, transform);
+					skullIcon.transform.localPosition = door.transform.localPosition;
 				}
 			}
 		}

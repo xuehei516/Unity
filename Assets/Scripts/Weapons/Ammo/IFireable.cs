@@ -13,7 +13,7 @@ public interface IFireable
 	/// <param name="ammoSpeed"></param>
 	/// <param name="weaponAimDirectionVector"></param>
 	/// <param name="overrideAmmoMovement"></param>
-	void InitialiseAmmo(AmmoDetailsSO ammoDetails, float aimAngle, float weaponAimAngle, 
+	void InitialiseAmmo(AmmoDetailsSO ammoDetails, float aimAngle, float weaponAimAngle,
          Vector3 weaponAimDirectionVector, bool overrideAmmoMovement = false);
 
     GameObject GetGameObject();

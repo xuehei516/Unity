@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 5542018387733557188}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.983393, y: 0.9598409, z: 0.077545576}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46,15 +46,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roomNodeTypeList: {fileID: 11400000, guid: df235d2e172718f42a6badf00fdd654e, type: 2}
   currentPlayer: {fileID: 11400000, guid: 1e6fb1bce6ebb6f4cac1b64934e83246, type: 2}
+  playerDetailsList:
+  - {fileID: 11400000, guid: fdc0daa2a96edf9478ed24b49ee842db, type: 2}
+  - {fileID: 11400000, guid: 442dcc40d04106448a8a8c45c8c6eff2, type: 2}
+  - {fileID: 11400000, guid: a8c6912d9839edb47b9f2b10a557fa84, type: 2}
   dimmedMaterial: {fileID: 2100000, guid: fd5ae752e16da36428c7ae98c49dc19e, type: 2}
   litMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   variableLitShader: {fileID: -6465566751694194690, guid: 643a5e68a2620494f9e5c2fd0bb678e3, type: 3}
+  materializeShader: {fileID: -6465566751694194690, guid: 5fec8f8e6ea244648a3c6ede24a56288, type: 3}
   ammoIconPrefab: {fileID: 2360334055546400000, guid: c950d6f8f24410242917da0fe14b17dd, type: 3}
   heartIconPrefab: {fileID: 5312185490881171166, guid: 673a7946fc33fd741bd7dd1d35b5b33d, type: 3}
+  musicMasterMixerGroup: {fileID: -7206380732494497733, guid: 2ac509b551addfb48950fbdc0d9cefb4, type: 2}
+  musicOnFullSnapshot: {fileID: 24500006, guid: 2ac509b551addfb48950fbdc0d9cefb4, type: 2}
+  musicLowSnapshot: {fileID: 8893122114324796974, guid: 2ac509b551addfb48950fbdc0d9cefb4, type: 2}
+  musicOffSnapshot: {fileID: -3084740370723268673, guid: 2ac509b551addfb48950fbdc0d9cefb4, type: 2}
+  mainMenuMusicSO: {fileID: 11400000, guid: 911d7cb49038e914fb6970917f3f63dd, type: 2}
   soundMasterMixerGroup: {fileID: -4734643798044506327, guid: 2ac509b551addfb48950fbdc0d9cefb4, type: 2}
   doorOpenCloseSoundEffectSO: {fileID: 11400000, guid: 49d7d24faf0e31d4e8fc69a2627ac092, type: 2}
   tableFlipSoundEffectSO: {fileID: 11400000, guid: 76419497fb1d8b1408d98d4f24f90856, type: 2}
+  chestOpenSoundEffectSO: {fileID: 11400000, guid: 733a33ca9c2b2c046a1b21bb5c1e5fc8, type: 2}
+  healthPickUp: {fileID: 11400000, guid: c5bccc66b50c9b24c960da3164eb6d58, type: 2}
+  ammoPickUp: {fileID: 11400000, guid: a356d31b92842d74da180b597c2d1e6d, type: 2}
+  weaponPickUp: {fileID: 11400000, guid: 170fb8d13bba904448077c1f3ecfe68b, type: 2}
   enemyUnwalkableCollisionTilesArray:
   - {fileID: 11400000, guid: 37e2c9e0227bfbc409cd632b9bd0c81f, type: 2}
   - {fileID: 11400000, guid: 98f177f8276c38b429705e6720c48672, type: 2}
   preferredEnemyPathTile: {fileID: 11400000, guid: 3ce5fb260af53d24887b55c3d50041e2, type: 2}
+  chestItemPrefab: {fileID: 1999931089865808422, guid: 54c54fd8e5163a44589680978d55ccdf, type: 3}
+  heartIcon: {fileID: 21300000, guid: 93356131eec0f44458223985928ac6e3, type: 3}
+  ammoIcon: {fileID: 21300000, guid: ce8512fa3a7a5474da3d0f626a57b806, type: 3}
+  minimapSkullPrefab: {fileID: 6087839632117541340, guid: fdcab32d8d6b08041aa390d35385377c, type: 3}

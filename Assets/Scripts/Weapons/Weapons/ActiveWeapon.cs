@@ -49,7 +49,7 @@ public class ActiveWeapon : MonoBehaviour
 		weaponSpriteRenderer.sprite = currentWeapon.weaponDetails.weaponSprite;
 
 		// 从 sprite 设置的物理形状设置多边形碰撞体
-		if (weaponPolygonCollider2D != null && weaponSpriteRenderer != null)
+		if (weaponPolygonCollider2D != null && weaponSpriteRenderer != null && weaponSpriteRenderer.sprite != null)
 		{
 			List<Vector2> spritePhysicsShapePositionsList = new List<Vector2>();
 			weaponSpriteRenderer.sprite.GetPhysicsShape(0, spritePhysicsShapePositionsList);

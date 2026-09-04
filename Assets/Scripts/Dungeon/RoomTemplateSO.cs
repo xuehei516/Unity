@@ -2,11 +2,6 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-
-
-/// <summary>
-/// 房间模板信息SO
-/// </summary>
 [CreateAssetMenu(fileName = "Room_", menuName = "Scriptable Objects/Dungeon/Room")]
 public class RoomTemplateSO : ScriptableObject
 {
@@ -28,10 +23,15 @@ public class RoomTemplateSO : ScriptableObject
 
     [HideInInspector] public GameObject previousPrefab; // 用于在复制该对象且更改预制体时重新生成 GUID
 
+    [Tooltip("战斗音乐")]
+    public MusicTrackSO battleMusic;
 
-    #region Header 房间结构
+    [Tooltip("环境音乐")]
+    public MusicTrackSO ambientMusic;
 
-    [Space(10)]
+	#region Header 房间结构
+
+	[Space(10)]
     [Header("房间配置")]
 
     #endregion Header ROOM CONFIGURATION

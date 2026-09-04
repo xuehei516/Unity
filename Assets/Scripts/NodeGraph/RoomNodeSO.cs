@@ -4,27 +4,27 @@ using UnityEngine;
 using UnityEditor;
 
 /// <summary>
-/// ±íÊ¾µØÀÎ½ÚµãÍ¼ÖĞµÄÒ»¸öµ¥¶ÀµÄ·¿¼ä½Úµã¡£
-/// ´æ´¢ÁË¸Ã½ÚµãµÄ»ù±¾ÊôĞÔ¡¢ËùÊôÍ¼±íÒÔ¼°ÓëÆäËû½ÚµãµÄÁ¬½Ó¹ØÏµ£¨¸¸×Ó¹ØÏµ£©¡£
+/// è¡¨ç¤ºåœ°ç‰¢èŠ‚ç‚¹å›¾ä¸­çš„ä¸€ä¸ªå•ç‹¬çš„æˆ¿é—´èŠ‚ç‚¹ã€‚
+/// å­˜å‚¨äº†è¯¥èŠ‚ç‚¹çš„åŸºæœ¬å±æ€§ã€æ‰€å±å›¾è¡¨ä»¥åŠä¸å…¶ä»–èŠ‚ç‚¹çš„è¿æ¥å…³ç³»ï¼ˆçˆ¶å­å…³ç³»ï¼‰ã€‚
 /// </summary>
 public class RoomNodeSO : ScriptableObject
 {
-    // ´Ë½ÚµãµÄÈ«¾ÖÎ¨Ò»±êÊ¶·û ÓÉ GUID Éú³É£¬ÓÃÓÚÔÚĞòÁĞ»¯ºÍÁ¬½ÓÊ±Î¨Ò»È·¶¨¸Ã½Úµã
+    // æ­¤èŠ‚ç‚¹çš„å…¨å±€å”¯ä¸€æ ‡è¯†ç¬¦ ç”± GUID ç”Ÿæˆï¼Œç”¨äºåœ¨åºåˆ—åŒ–å’Œè¿æ¥æ—¶å”¯ä¸€ç¡®å®šè¯¥èŠ‚ç‚¹
     public string id;
 
-    // Á¬½Óµ½´Ë½ÚµãµÄËùÓĞ¸¸¼¶½Úµã ID ÁĞ±í
+    // è¿æ¥åˆ°æ­¤èŠ‚ç‚¹çš„æ‰€æœ‰çˆ¶çº§èŠ‚ç‚¹ ID åˆ—è¡¨
     public List<string> parentRoomNodeIDList = new List<string>();
 
-    // ´Ë½ÚµãÁ¬½Óµ½µÄËùÓĞ×Ó¼¶½Úµã ID ÁĞ±í
+    // æ­¤èŠ‚ç‚¹è¿æ¥åˆ°çš„æ‰€æœ‰å­çº§èŠ‚ç‚¹ ID åˆ—è¡¨
     public List<string> childRoomNodeIDList = new List<string>();
 
-    // ¶Ô´Ë½ÚµãËùÊôµÄÖ÷·¿¼ä½ÚµãÍ¼µÄÒıÓÃ
+    // å¯¹æ­¤èŠ‚ç‚¹æ‰€å±çš„ä¸»æˆ¿é—´èŠ‚ç‚¹å›¾çš„å¼•ç”¨
     [HideInInspector] public RoomNodeGraphSO roomNodeGraph;
 
-    // µ±Ç°·¿¼ä½ÚµãµÄ¾ßÌåÀàĞÍ£¨ÀıÈç£ºEntrance, BossRoom, Corridor µÈ£©
+    // å½“å‰æˆ¿é—´èŠ‚ç‚¹çš„å…·ä½“ç±»å‹ï¼ˆä¾‹å¦‚ï¼šEntrance, BossRoom, Corridor ç­‰ï¼‰
     public RoomNodeTypeSO roomNodeType;
 
-    // È«¾ÖµÄËùÓĞ·¿¼äÀàĞÍÁĞ±íµÄÒıÓÃ (³£ÓÃÓÚÔÚ×Ô¶¨Òå±à¼­Æ÷ÖĞ½øĞĞÀàĞÍµÄÇĞ»»»òÑéÖ¤)
+    // å…¨å±€çš„æ‰€æœ‰æˆ¿é—´ç±»å‹åˆ—è¡¨çš„å¼•ç”¨ (å¸¸ç”¨äºåœ¨è‡ªå®šä¹‰ç¼–è¾‘å™¨ä¸­è¿›è¡Œç±»å‹çš„åˆ‡æ¢æˆ–éªŒè¯)
     [HideInInspector] public RoomNodeTypeListSO roomNodeTypeList;
 
     #region Editor code
@@ -33,7 +33,7 @@ public class RoomNodeSO : ScriptableObject
     [HideInInspector] public bool isLeftClickDragging = false;
     [HideInInspector] public bool isSelected = false;
     /// <summary>
-    /// ·¿¼ä½Úµã³õÊ¼»¯º¯Êı
+    /// æˆ¿é—´èŠ‚ç‚¹åˆå§‹åŒ–å‡½æ•°
     /// </summary>
     /// <param name="rect"></param>
     /// <param name="nodeGraph"></param>
@@ -50,66 +50,66 @@ public class RoomNodeSO : ScriptableObject
 
     }
     /// <summary>
-    /// »æÖÆº¯Êı
+    /// ç»˜åˆ¶å‡½æ•°
     /// </summary>
     /// <param name="nodeStyle"></param>
     public void Draw(GUIStyle nodeStyle)
     {
-		//rectÊÇ½ÚµãÔÚ±à¼­Æ÷´°¿ÚÖĞµÄÎ»ÖÃºÍ´óĞ¡£¬nodeStyleÊÇ½ÚµãµÄÊÓ¾õÑùÊ½£¨±³¾°Í¼¡¢±ß¿òµÈ£©
-		//Ç¿ĞĞÈ¦³öÒ»¶ÎÖ¸¶¨×ø±êºÍ³ß´çµÄ¾Ö²¿¾ØĞÎÇøÓò
-		GUILayout.BeginArea(rect, nodeStyle);
+        //rectæ˜¯èŠ‚ç‚¹åœ¨ç¼–è¾‘å™¨çª—å£ä¸­çš„ä½ç½®å’Œå¤§å°ï¼ŒnodeStyleæ˜¯èŠ‚ç‚¹çš„è§†è§‰æ ·å¼ï¼ˆèƒŒæ™¯å›¾ã€è¾¹æ¡†ç­‰ï¼‰
+        //å¼ºè¡Œåœˆå‡ºä¸€æ®µæŒ‡å®šåæ ‡å’Œå°ºå¯¸çš„å±€éƒ¨çŸ©å½¢åŒºåŸŸ
+        GUILayout.BeginArea(rect, nodeStyle);
 
-        //ÓëEndChangeCheck£¨£©Åä¶ÔÊ¹ÓÃ£¬¼à²âÔÚ±à¼­Æ÷ÖĞÊÇ·ñÓĞÈÎºÎGUIÔªËØ·¢ÉúÁË±ä»¯£¬ÓĞ±ä»¯Ôò±ê¼ÇÎªDirty£¬È·±£ĞŞ¸Ä»á±»±£´æ
+        //ä¸EndChangeCheckï¼ˆï¼‰é…å¯¹ä½¿ç”¨ï¼Œç›‘æµ‹åœ¨ç¼–è¾‘å™¨ä¸­æ˜¯å¦æœ‰ä»»ä½•GUIå…ƒç´ å‘ç”Ÿäº†å˜åŒ–ï¼Œæœ‰å˜åŒ–åˆ™æ ‡è®°ä¸ºDirtyï¼Œç¡®ä¿ä¿®æ”¹ä¼šè¢«ä¿å­˜
         EditorGUI.BeginChangeCheck();
 
-		//Èç¹ûµ±Ç°½ÚµãÒÑ¾­ÓĞ¸¸½ÚµãÁ¬½Ó£¬»òÕßËüÊÇÒ»¸öÈë¿Ú½Úµã£¬¾ÍÖ±½ÓÏÔÊ¾ËüµÄÀàĞÍÃû³Æ£¬²»ÔÊĞí¸ü¸Ä
-		if (parentRoomNodeIDList.Count > 0 || roomNodeType.isEntrance)
+        //å¦‚æœå½“å‰èŠ‚ç‚¹å·²ç»æœ‰çˆ¶èŠ‚ç‚¹è¿æ¥ï¼Œæˆ–è€…å®ƒæ˜¯ä¸€ä¸ªå…¥å£èŠ‚ç‚¹ï¼Œå°±ç›´æ¥æ˜¾ç¤ºå®ƒçš„ç±»å‹åç§°ï¼Œä¸å…è®¸æ›´æ”¹
+        if (parentRoomNodeIDList.Count > 0 || roomNodeType.isEntrance)
         {
             EditorGUILayout.LabelField(roomNodeType.roomNodeTypeName);
-		}
+        }
         else
         {
-			//Èç¹û·¿¼ä½ÚµãÓĞÀàĞÍ£¬ÔòÄ¬ÈÏÑ¡ÖĞ
-			int selected = roomNodeTypeList.list.FindIndex(x => x == roomNodeType);
+            //å¦‚æœæˆ¿é—´èŠ‚ç‚¹æœ‰ç±»å‹ï¼Œåˆ™é»˜è®¤é€‰ä¸­
+            int selected = roomNodeTypeList.list.FindIndex(x => x == roomNodeType);
 
-			///<summary>
-			///EditorGUILayout.Popup »áÔÚ½ÚµãÃæ°åÉÏ»­³öÒ»¸öÏÂÀ­¿ò¡£
-			/// - "" ±íÊ¾ÏÂÀ­¿òÇ°Ãæ²»´øÎÄ±¾±êÇ©¡£
-			/// - selected ÊÇÏÂÀ­¿ò´ò¿ªÊ±µÄÄ¬ÈÏÑ¡ÖĞÏî¡£
-			/// - GetRoomNodeTypesToDisplay() Ìá¹©ÏÂÀ­¿òÖĞÏÔÊ¾µÄËùÓĞÑ¡ÏîÎÄ±¾£¨×Ö·û´®Êı×é£©¡£
-			/// ÓÃ»§²Ù×÷ÏÂÀ­¿òºó£¬selection »á½ÓÊÕµ½ÓÃ»§ĞÂÑ¡ÖĞµÄÄÇ¸öÀàĞÍµÄË÷Òı¡£
-			///</summary>
-			int selection = EditorGUILayout.Popup("", selected, GetRoomNodeTypesToDisplay());
+            ///<summary>
+            ///EditorGUILayout.Popup ä¼šåœ¨èŠ‚ç‚¹é¢æ¿ä¸Šç”»å‡ºä¸€ä¸ªä¸‹æ‹‰æ¡†ã€‚
+            /// - "" è¡¨ç¤ºä¸‹æ‹‰æ¡†å‰é¢ä¸å¸¦æ–‡æœ¬æ ‡ç­¾ã€‚
+            /// - selected æ˜¯ä¸‹æ‹‰æ¡†æ‰“å¼€æ—¶çš„é»˜è®¤é€‰ä¸­é¡¹ã€‚
+            /// - GetRoomNodeTypesToDisplay() æä¾›ä¸‹æ‹‰æ¡†ä¸­æ˜¾ç¤ºçš„æ‰€æœ‰é€‰é¡¹æ–‡æœ¬ï¼ˆå­—ç¬¦ä¸²æ•°ç»„ï¼‰ã€‚
+            /// ç”¨æˆ·æ“ä½œä¸‹æ‹‰æ¡†åï¼Œselection ä¼šæ¥æ”¶åˆ°ç”¨æˆ·æ–°é€‰ä¸­çš„é‚£ä¸ªç±»å‹çš„ç´¢å¼•ã€‚
+            ///</summary>
+            int selection = EditorGUILayout.Popup("", selected, GetRoomNodeTypesToDisplay());
 
-			// ¸ù¾İÓÃ»§Ñ¡ÖĞµÄĞÂË÷Òı£¬½«µ±Ç°½ÚµãµÄ roomNodeType Ìæ»»ÎªÁĞ±íÖĞ¶ÔÓ¦µÄĞÂÀàĞÍ
-			roomNodeType = roomNodeTypeList.list[selection];
+            // æ ¹æ®ç”¨æˆ·é€‰ä¸­çš„æ–°ç´¢å¼•ï¼Œå°†å½“å‰èŠ‚ç‚¹çš„ roomNodeType æ›¿æ¢ä¸ºåˆ—è¡¨ä¸­å¯¹åº”çš„æ–°ç±»å‹
+            roomNodeType = roomNodeTypeList.list[selection];
 
-			//selected±íÊ¾¸ü¸ÄÇ°µÄÀàĞÍË÷Òı£¬selection±íÊ¾¸ü¸ÄºóµÄÀàĞÍË÷Òı£¬Èç¹ûÁ½Õß²»Í¬£¬ËµÃ÷ÓÃ»§¸ü¸ÄÁË·¿¼äÀàĞÍ
-			//Èç¹ûÓÃ»§¸ü¸ÄÁË·¿¼äÀàĞÍ£¬²¢ÇÒĞÂ¾ÉÀàĞÍÖ®¼ä´æÔÚ×ßÀÈ»òBoss·¿¼äµÄÁ¬½Ó¹æÔò±»Î¥·´ÁË£¬¾ÍĞèÒª¶Ï¿ªÕâĞ©²»ºÏ·¨µÄÁ¬½Ó
-			if (roomNodeTypeList.list[selected].isCorridor && !roomNodeTypeList.list[selection].isCorridor ||
+            //selectedè¡¨ç¤ºæ›´æ”¹å‰çš„ç±»å‹ç´¢å¼•ï¼Œselectionè¡¨ç¤ºæ›´æ”¹åçš„ç±»å‹ç´¢å¼•ï¼Œå¦‚æœä¸¤è€…ä¸åŒï¼Œè¯´æ˜ç”¨æˆ·æ›´æ”¹äº†æˆ¿é—´ç±»å‹
+            //å¦‚æœç”¨æˆ·æ›´æ”¹äº†æˆ¿é—´ç±»å‹ï¼Œå¹¶ä¸”æ–°æ—§ç±»å‹ä¹‹é—´å­˜åœ¨èµ°å»Šæˆ–Bossæˆ¿é—´çš„è¿æ¥è§„åˆ™è¢«è¿åäº†ï¼Œå°±éœ€è¦æ–­å¼€è¿™äº›ä¸åˆæ³•çš„è¿æ¥
+            if (roomNodeTypeList.list[selected].isCorridor && !roomNodeTypeList.list[selection].isCorridor ||
                 !roomNodeTypeList.list[selected].isCorridor && roomNodeTypeList.list[selection].isCorridor ||
                 !roomNodeTypeList.list[selected].isBossRoom && roomNodeTypeList.list[selection].isBossRoom)
             {
-				if (childRoomNodeIDList.Count > 0)
-				{
-					//±éÀúµ±Ç°·¿¼ä½ÚµãµÄ×Ó½ÚµãIDÁĞ±í£¬ÕÒµ½¶ÔÓ¦µÄ×Ó½Úµã£¬²¢É¾³ıËüÃÇÖ®¼äµÄ¸¸×Ó
-					for (int i = childRoomNodeIDList.Count - 1; i >= 0; i--)
-					{
-						//Í¨¹ı×Ó½ÚµãIDÁĞ±íÖĞµÄIDÔÚ·¿¼äÍ¼×ÖµäÀïÕÒµ½¶ÔÓ¦µÄ×Ó½Úµã
-						RoomNodeSO childRoomNode = roomNodeGraph.GetRoomNode(childRoomNodeIDList[i]);
+                if (childRoomNodeIDList.Count > 0)
+                {
+                    //éå†å½“å‰æˆ¿é—´èŠ‚ç‚¹çš„å­èŠ‚ç‚¹IDåˆ—è¡¨ï¼Œæ‰¾åˆ°å¯¹åº”çš„å­èŠ‚ç‚¹ï¼Œå¹¶åˆ é™¤å®ƒä»¬ä¹‹é—´çš„çˆ¶å­
+                    for (int i = childRoomNodeIDList.Count - 1; i >= 0; i--)
+                    {
+                        //é€šè¿‡å­èŠ‚ç‚¹IDåˆ—è¡¨ä¸­çš„IDåœ¨æˆ¿é—´å›¾å­—å…¸é‡Œæ‰¾åˆ°å¯¹åº”çš„å­èŠ‚ç‚¹
+                        RoomNodeSO childRoomNode = roomNodeGraph.GetRoomNode(childRoomNodeIDList[i]);
 
-						if (childRoomNode != null)
-						{
-							RemoveChildRoomNodeIDFromRoomNode(childRoomNode.id);
+                        if (childRoomNode != null)
+                        {
+                            RemoveChildRoomNodeIDFromRoomNode(childRoomNode.id);
 
-							childRoomNode.RemoveParentRoomNodeIDFromRoomNode(id);
-						}
-					}
-				}
-			}
-		}
+                            childRoomNode.RemoveParentRoomNodeIDFromRoomNode(id);
+                        }
+                    }
+                }
+            }
+        }
 
-       
+
 
         if (EditorGUI.EndChangeCheck())
         {
@@ -119,11 +119,11 @@ public class RoomNodeSO : ScriptableObject
         GUILayout.EndArea();
 
     }
-	/// <summary>
-    /// ´ÓÈ«¾Ö·¿¼äÀàĞÍÁĞ±íÖĞÌáÈ¡³öĞèÒªÔÚ½Úµã±à¼­Æ÷ÖĞÏÔÊ¾µÄÀàĞÍÃû³Æ£¬·µ»ØÒ»¸ö×Ö·û´®Êı×é
+    /// <summary>
+    /// ä»å…¨å±€æˆ¿é—´ç±»å‹åˆ—è¡¨ä¸­æå–å‡ºéœ€è¦åœ¨èŠ‚ç‚¹ç¼–è¾‘å™¨ä¸­æ˜¾ç¤ºçš„ç±»å‹åç§°ï¼Œè¿”å›ä¸€ä¸ªå­—ç¬¦ä¸²æ•°ç»„
     /// </summary>
     /// <returns></returns>
-	private string[] GetRoomNodeTypesToDisplay()
+    private string[] GetRoomNodeTypesToDisplay()
     {
         string[] roomArray = new string[roomNodeTypeList.list.Count];
 
@@ -136,11 +136,11 @@ public class RoomNodeSO : ScriptableObject
         }
         return roomArray;
     }
-	/// <summary>
-    /// ´¦Àí±à¼­Æ÷´°¿ÚÖĞÔÚ½ÚµãÉÏµÄÊÂ¼ş£¨Êó±êµã»÷¡¢ÍÏ¶¯µÈ£©
+    /// <summary>
+    /// å¤„ç†ç¼–è¾‘å™¨çª—å£ä¸­åœ¨èŠ‚ç‚¹ä¸Šçš„äº‹ä»¶ï¼ˆé¼ æ ‡ç‚¹å‡»ã€æ‹–åŠ¨ç­‰ï¼‰
     /// </summary>
     /// <param name="currentEvent"></param>
-	public void ProcessEvents(Event currentEvent)
+    public void ProcessEvents(Event currentEvent)
     {
         switch (currentEvent.type)
         {
@@ -159,102 +159,102 @@ public class RoomNodeSO : ScriptableObject
         }
     }
 
-	/// <summary>
-    /// ×¨ÃÅ´¦ÀíÊó±ê°´ÏÂÊÂ¼ş
+    /// <summary>
+    /// ä¸“é—¨å¤„ç†é¼ æ ‡æŒ‰ä¸‹äº‹ä»¶
     /// </summary>
     /// <param name="currentEvent"></param>
-	private void ProcessMouseDownEvent(Event currentEvent)
+    private void ProcessMouseDownEvent(Event currentEvent)
     {
-        if (currentEvent.button == 0) //×ó¼ü
+        if (currentEvent.button == 0) //å·¦é”®
         {
             ProcessLeftClickDownEvent();
         }
-        else if(currentEvent.button == 1) //ÓÒ¼ü
+        else if (currentEvent.button == 1) //å³é”®
         {
             ProcessRightClickDownEvent(currentEvent);
-		}
-	}
+        }
+    }
 
-	/// <summary>
-    /// µ±ÓÃ»§°´ÏÂ×ó¼üÊ±´¥·¢£¬½«¸Ã½ÚµãÉèÖÃÎªµ±Ç°Ñ¡ÖĞµÄ¶ÔÏó£¬ÒÔ±ãÔÚ±à¼­Æ÷ÖĞÏÔÊ¾ÆäÊôĞÔ¡£
+    /// <summary>
+    /// å½“ç”¨æˆ·æŒ‰ä¸‹å·¦é”®æ—¶è§¦å‘ï¼Œå°†è¯¥èŠ‚ç‚¹è®¾ç½®ä¸ºå½“å‰é€‰ä¸­çš„å¯¹è±¡ï¼Œä»¥ä¾¿åœ¨ç¼–è¾‘å™¨ä¸­æ˜¾ç¤ºå…¶å±æ€§ã€‚
     /// </summary>
-	private void ProcessLeftClickDownEvent()
+    private void ProcessLeftClickDownEvent()
     {
-		//Ò²ÔÚUnity±à¼­Æ÷ÖĞÑ¡ÖĞÕâ¸ö½Úµã£¬ÒÔ±ãÔÚInspector´°¿ÚÏÔÊ¾ËüµÄÊôĞÔ
-		Selection.activeObject = this;
+        //ä¹Ÿåœ¨Unityç¼–è¾‘å™¨ä¸­é€‰ä¸­è¿™ä¸ªèŠ‚ç‚¹ï¼Œä»¥ä¾¿åœ¨Inspectorçª—å£æ˜¾ç¤ºå®ƒçš„å±æ€§
+        Selection.activeObject = this;
 
-        if(!isSelected)
+        if (!isSelected)
             isSelected = true;
-        else if(isSelected)
+        else if (isSelected)
             isSelected = false;
-	}
+    }
 
-	/// <summary>
-    /// µ±ÓÃ»§°´ÏÂÓÒ¼üÊ±´¥·¢£¬µ÷ÓÃ·¿¼ä½ÚµãÍ¼µÄ SetNodeToDrawConnectionLineFrom ·½·¨£¬¿ªÊ¼´Óµ±Ç°½Úµã»æÖÆÁ¬½ÓÏß£¬²¢½«µ±Ç°Êó±êÎ»ÖÃ´«µİ¸ø¸Ã·½·¨ÒÔ¸üĞÂÁ¬ÏßµÄÆğµãÎ»ÖÃ¡£
+    /// <summary>
+    /// å½“ç”¨æˆ·æŒ‰ä¸‹å³é”®æ—¶è§¦å‘ï¼Œè°ƒç”¨æˆ¿é—´èŠ‚ç‚¹å›¾çš„ SetNodeToDrawConnectionLineFrom æ–¹æ³•ï¼Œå¼€å§‹ä»å½“å‰èŠ‚ç‚¹ç»˜åˆ¶è¿æ¥çº¿ï¼Œå¹¶å°†å½“å‰é¼ æ ‡ä½ç½®ä¼ é€’ç»™è¯¥æ–¹æ³•ä»¥æ›´æ–°è¿çº¿çš„èµ·ç‚¹ä½ç½®ã€‚
     /// </summary>
     /// <param name="currentEvent"></param>
-	private void ProcessRightClickDownEvent(Event currentEvent)
+    private void ProcessRightClickDownEvent(Event currentEvent)
     {
         roomNodeGraph.SetNodeToDrawConnectionLineFrom(this, currentEvent.mousePosition);
-	}
+    }
 
-	/// <summary>
-    /// ×¨ÃÅ´¦ÀíÊó±êÌ§ÆğÊÂ¼ş
+    /// <summary>
+    /// ä¸“é—¨å¤„ç†é¼ æ ‡æŠ¬èµ·äº‹ä»¶
     /// </summary>
     /// <param name="currentEvent"></param>
-	private void ProcessMouseUpEvent(Event currentEvent)
+    private void ProcessMouseUpEvent(Event currentEvent)
     {
-        if (currentEvent.button == 0) //×ó¼ü
+        if (currentEvent.button == 0) //å·¦é”®
         {
             ProcessLeftClickUpEvent();
         }
     }
 
-	/// <summary>
-    /// µ±ÓÃ»§Ì§Æğ×ó¼üÊ±´¥·¢£¬½áÊø½ÚµãµÄÍÏ¶¯×´Ì¬ºÍÑ¡ÖĞ×´Ì¬¡£
+    /// <summary>
+    /// å½“ç”¨æˆ·æŠ¬èµ·å·¦é”®æ—¶è§¦å‘ï¼Œç»“æŸèŠ‚ç‚¹çš„æ‹–åŠ¨çŠ¶æ€å’Œé€‰ä¸­çŠ¶æ€ã€‚
     /// </summary>
-	private void ProcessLeftClickUpEvent()
+    private void ProcessLeftClickUpEvent()
     {
-		if (isLeftClickDragging)
+        if (isLeftClickDragging)
         {
             isLeftClickDragging = false;
         }
     }
 
-	/// <summary>
-    /// ×¨ÃÅ´¦ÀíÊó±êÍÏ¶¯½ÚµãÊÂ¼ş
+    /// <summary>
+    /// ä¸“é—¨å¤„ç†é¼ æ ‡æ‹–åŠ¨èŠ‚ç‚¹äº‹ä»¶
     /// </summary>
     /// <param name="currentEvent"></param>
-	private void ProcessMouseDragEvent(Event currentEvent)
+    private void ProcessMouseDragEvent(Event currentEvent)
     {
-        if (currentEvent.button == 0) //×ó¼ü
+        if (currentEvent.button == 0) //å·¦é”®
         {
             ProcessLeftClickDragEvent(currentEvent);
         }
     }
 
-	/// <summary>
-    /// µ±ÓÃ»§ÔÚ½ÚµãÉÏ°´×¡×ó¼ü²¢ÍÏ¶¯Ê±´¥·¢£¬¸üĞÂ½ÚµãµÄÎ»ÖÃÒÔÊµÏÖÍÏ¶¯Ğ§¹û£¬²¢±ê¼ÇGUIÒÑ¸Ä±äÒÔ±ãË¢ĞÂÏÔÊ¾¡£
+    /// <summary>
+    /// å½“ç”¨æˆ·åœ¨èŠ‚ç‚¹ä¸ŠæŒ‰ä½å·¦é”®å¹¶æ‹–åŠ¨æ—¶è§¦å‘ï¼Œæ›´æ–°èŠ‚ç‚¹çš„ä½ç½®ä»¥å®ç°æ‹–åŠ¨æ•ˆæœï¼Œå¹¶æ ‡è®°GUIå·²æ”¹å˜ä»¥ä¾¿åˆ·æ–°æ˜¾ç¤ºã€‚
     /// </summary>
     /// <param name="currentEvent"></param>
-	private void ProcessLeftClickDragEvent(Event currentEvent)
+    private void ProcessLeftClickDragEvent(Event currentEvent)
     {
-        
-		isLeftClickDragging = true;
 
-		DragNode(currentEvent.delta);
-		GUI.changed = true;
-		
+        isLeftClickDragging = true;
+
+        DragNode(currentEvent.delta);
+        GUI.changed = true;
+
     }
 
-	/// <summary>
-    /// ¸ù¾İÊó±êÍÏ¶¯µÄ¾àÀë£¨delta£©£¬¸üĞÂ½ÚµãµÄÎ»ÖÃ£¬²¢±ê¼ÇÎªDirtyÒÔÈ·±£ĞŞ¸Ä»á±»±£´æ¡£
+    /// <summary>
+    /// æ ¹æ®é¼ æ ‡æ‹–åŠ¨çš„è·ç¦»ï¼ˆdeltaï¼‰ï¼Œæ›´æ–°èŠ‚ç‚¹çš„ä½ç½®ï¼Œå¹¶æ ‡è®°ä¸ºDirtyä»¥ç¡®ä¿ä¿®æ”¹ä¼šè¢«ä¿å­˜ã€‚
     /// </summary>
     /// <param name="delta"></param>
-	public void DragNode(Vector2 delta)
+    public void DragNode(Vector2 delta)
     {
         rect.position += delta;
-        //µ±½Úµã±»ÍÏ¶¯Ê±£¬±ê¼ÇÎªDirty£¬È·±£ĞŞ¸Ä»á±»±£´æ
+        //å½“èŠ‚ç‚¹è¢«æ‹–åŠ¨æ—¶ï¼Œæ ‡è®°ä¸ºDirtyï¼Œç¡®ä¿ä¿®æ”¹ä¼šè¢«ä¿å­˜
         EditorUtility.SetDirty(this);
     }
 
@@ -262,20 +262,20 @@ public class RoomNodeSO : ScriptableObject
     {
         if (IsChildRoomValid(childID))
         {
-			childRoomNodeIDList.Add(childID);
-			EditorUtility.SetDirty(this);
-			return true;
-		}
+            childRoomNodeIDList.Add(childID);
+            EditorUtility.SetDirty(this);
+            return true;
+        }
 
         return false;
     }
 
-	public bool AddParentRoomNodeIDToRoomNode(string parentID)
-	{
-		parentRoomNodeIDList.Add(parentID);
-		EditorUtility.SetDirty(this);
-		return true;
-	}
+    public bool AddParentRoomNodeIDToRoomNode(string parentID)
+    {
+        parentRoomNodeIDList.Add(parentID);
+        EditorUtility.SetDirty(this);
+        return true;
+    }
 
     public bool RemoveChildRoomNodeIDFromRoomNode(string childID)
     {
@@ -283,28 +283,28 @@ public class RoomNodeSO : ScriptableObject
         {
             childRoomNodeIDList.Remove(childID);
             return true;
-		}
+        }
         return false;
-	}
+    }
 
-    
-	public bool RemoveParentRoomNodeIDFromRoomNode(string childID)
-	{
-		if (parentRoomNodeIDList.Contains(childID))
-		{
-			parentRoomNodeIDList.Remove(childID);
-			return true;
-		}
-		return false;
-	}
 
-	//ÑéÖ¤ÒªÁ¬½ÓµÄ×Ó½ÚµãÊÇ·ñºÏ·¨,childIDÊÇ½«Òª±»Á¬½Ó½ÚµãµÄID
-	private bool IsChildRoomValid(string childID)
+    public bool RemoveParentRoomNodeIDFromRoomNode(string childID)
+    {
+        if (parentRoomNodeIDList.Contains(childID))
+        {
+            parentRoomNodeIDList.Remove(childID);
+            return true;
+        }
+        return false;
+    }
+
+    //éªŒè¯è¦è¿æ¥çš„å­èŠ‚ç‚¹æ˜¯å¦åˆæ³•,childIDæ˜¯å°†è¦è¢«è¿æ¥èŠ‚ç‚¹çš„ID
+    private bool IsChildRoomValid(string childID)
     {
         bool isConnectedBossNodeAlready = false;
 
-        //±éÀúËùÓĞ·¿¼ä½Úµã£¬ÕÒµ½boss·¿¼ä£¬²¢¼ì²éboss·¿¼äÊÇ·ñÓĞ¸¸½Úµã
-        foreach(RoomNodeSO roomNode in roomNodeGraph.roomNodeList)
+        //éå†æ‰€æœ‰æˆ¿é—´èŠ‚ç‚¹ï¼Œæ‰¾åˆ°bossæˆ¿é—´ï¼Œå¹¶æ£€æŸ¥bossæˆ¿é—´æ˜¯å¦æœ‰çˆ¶èŠ‚ç‚¹
+        foreach (RoomNodeSO roomNode in roomNodeGraph.roomNodeList)
         {
             if (roomNode.roomNodeType.isBossRoom && roomNode.parentRoomNodeIDList.Count > 0)
             {
@@ -312,78 +312,77 @@ public class RoomNodeSO : ScriptableObject
             }
         }
 
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãÊÇboss·¿¼ä£¬²¢ÇÒÒÑ¾­ÓĞÒ»¸ö¸¸½ÚµãÁ¬½Óµ½ÁíÒ»¸öboss·¿¼äÁË£¬ÔòÁ¬½ÓÎŞĞ§
-		if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isBossRoom && isConnectedBossNodeAlready)
-        {
-            return false;
-		}
-
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãµÄÀàĞÍÊÇNone£¨ÎŞĞ§ÀàĞÍ£©£¬ÔòÁ¬½ÓÎŞĞ§
-		if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isNone)
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹æ˜¯bossæˆ¿é—´ï¼Œå¹¶ä¸”å·²ç»æœ‰ä¸€ä¸ªçˆ¶èŠ‚ç‚¹è¿æ¥åˆ°å¦ä¸€ä¸ªbossæˆ¿é—´äº†ï¼Œåˆ™è¿æ¥æ— æ•ˆ
+        if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isBossRoom && isConnectedBossNodeAlready)
         {
             return false;
         }
 
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãÒÑ¾­ÔÚµ±Ç°½ÚµãµÄ×Ó½ÚµãÁĞ±íÖĞ£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâÖØ¸´Á¬½Ó£©
-		if (childRoomNodeIDList.Contains(childID))
-        {
-            return false;
-		}
-
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãµÄIDÓëµ±Ç°½ÚµãµÄIDÏàÍ¬£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâ×ÔÁ¬½Ó£©
-		if (id == childID)
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹çš„ç±»å‹æ˜¯Noneï¼ˆæ— æ•ˆç±»å‹ï¼‰ï¼Œåˆ™è¿æ¥æ— æ•ˆ
+        if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isNone)
         {
             return false;
         }
 
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãÒÑ¾­ÔÚµ±Ç°½ÚµãµÄ¸¸½ÚµãÁĞ±íÖĞ£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâÑ­»·Á¬½Ó£©
-		if (parentRoomNodeIDList.Contains(childID))
-        {
-            return false;
-		}
-
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãÒÑ¾­ÓĞ¸¸½ÚµãÁ¬½ÓÁË£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâÒ»¸ö½ÚµãÓĞ¶à¸ö¸¸½Úµã£©
-		if (roomNodeGraph.GetRoomNode(childID).parentRoomNodeIDList.Count > 0)
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹å·²ç»åœ¨å½“å‰èŠ‚ç‚¹çš„å­èŠ‚ç‚¹åˆ—è¡¨ä¸­ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…é‡å¤è¿æ¥ï¼‰
+        if (childRoomNodeIDList.Contains(childID))
         {
             return false;
         }
 
-		//Èç¹ûµ±Ç°½ÚµãºÍÒªÁ¬½ÓµÄ×Ó½Úµã¶¼ÊÇ×ßÀÈÀàĞÍ£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâ×ßÀÈÖ®¼äÖ±½ÓÁ¬½Ó£©
-		if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && roomNodeType.isCorridor)
-        {
-            return false;
-		}
-
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½Úµã²»ÊÇ×ßÀÈÀàĞÍ£¬²¢ÇÒµ±Ç°½ÚµãÒ²²»ÊÇ×ßÀÈÀàĞÍ£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâ·¿¼äÖ±½ÓÁ¬½Ó·¿¼ä£©
-		if (!roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && !roomNodeType.isCorridor)
-        {
-            return false;
-		}
-
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãÊÇ×ßÀÈÀàĞÍ£¬µ«µ±Ç°½ÚµãÒÑ¾­ÓĞ×î´óÊıÁ¿µÄ×ßÀÈ×Ó½ÚµãÁË£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâÒ»¸ö·¿¼äÁ¬½Ó¹ı¶à×ßÀÈ½Úµã£©
-		if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && childRoomNodeIDList.Count >= Settings.maxChildCorridors)
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹çš„IDä¸å½“å‰èŠ‚ç‚¹çš„IDç›¸åŒï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…è‡ªè¿æ¥ï¼‰
+        if (id == childID)
         {
             return false;
         }
 
-		//Èç¹ûÒªÁ¬½ÓµÄ×Ó½ÚµãÊÇÈë¿Ú½Úµã£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâÈÎºÎ½ÚµãÁ¬½Óµ½Èë¿Ú½Úµã£©
-		if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isEntrance)
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹å·²ç»åœ¨å½“å‰èŠ‚ç‚¹çš„çˆ¶èŠ‚ç‚¹åˆ—è¡¨ä¸­ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…å¾ªç¯è¿æ¥ï¼‰
+        if (parentRoomNodeIDList.Contains(childID))
         {
             return false;
-		}
+        }
 
-		//Èç¹ûÁ¬½ÓµÄ×Ó½Úµã²»ÊÇ×ßÀÈÀàĞÍ£¬²¢ÇÒµ±Ç°½ÚµãÒÑ¾­ÓĞ×Ó½ÚµãÁË£¬ÔòÁ¬½ÓÎŞĞ§£¨±ÜÃâÒ»¸ö×ßÀÈ½ÚµãÁ¬½Ó¶à¸ö·Ç×ßÀÈ½Úµã£©
-		if (!roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && childRoomNodeIDList.Count > 0)
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹å·²ç»æœ‰çˆ¶èŠ‚ç‚¹è¿æ¥äº†ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…ä¸€ä¸ªèŠ‚ç‚¹æœ‰å¤šä¸ªçˆ¶èŠ‚ç‚¹ï¼‰
+        if (roomNodeGraph.GetRoomNode(childID).parentRoomNodeIDList.Count > 0)
+        {
+            return false;
+        }
+
+        //å¦‚æœå½“å‰èŠ‚ç‚¹å’Œè¦è¿æ¥çš„å­èŠ‚ç‚¹éƒ½æ˜¯èµ°å»Šç±»å‹ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…èµ°å»Šä¹‹é—´ç›´æ¥è¿æ¥ï¼‰
+        if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && roomNodeType.isCorridor)
+        {
+            return false;
+        }
+
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹ä¸æ˜¯èµ°å»Šç±»å‹ï¼Œå¹¶ä¸”å½“å‰èŠ‚ç‚¹ä¹Ÿä¸æ˜¯èµ°å»Šç±»å‹ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…æˆ¿é—´ç›´æ¥è¿æ¥æˆ¿é—´ï¼‰
+        if (!roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && !roomNodeType.isCorridor)
+        {
+            return false;
+        }
+
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹æ˜¯èµ°å»Šç±»å‹ï¼Œä½†å½“å‰èŠ‚ç‚¹å·²ç»æœ‰æœ€å¤§æ•°é‡çš„èµ°å»Šå­èŠ‚ç‚¹äº†ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…ä¸€ä¸ªæˆ¿é—´è¿æ¥è¿‡å¤šèµ°å»ŠèŠ‚ç‚¹ï¼‰
+        if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && childRoomNodeIDList.Count >= Settings.maxChildCorridors)
+        {
+            return false;
+        }
+
+        //å¦‚æœè¦è¿æ¥çš„å­èŠ‚ç‚¹æ˜¯å…¥å£èŠ‚ç‚¹ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…ä»»ä½•èŠ‚ç‚¹è¿æ¥åˆ°å…¥å£èŠ‚ç‚¹ï¼‰
+        if (roomNodeGraph.GetRoomNode(childID).roomNodeType.isEntrance)
+        {
+            return false;
+        }
+
+        //å¦‚æœè¿æ¥çš„å­èŠ‚ç‚¹ä¸æ˜¯èµ°å»Šç±»å‹ï¼Œå¹¶ä¸”å½“å‰èŠ‚ç‚¹å·²ç»æœ‰å­èŠ‚ç‚¹äº†ï¼Œåˆ™è¿æ¥æ— æ•ˆï¼ˆé¿å…ä¸€ä¸ªèµ°å»ŠèŠ‚ç‚¹è¿æ¥å¤šä¸ªéèµ°å»ŠèŠ‚ç‚¹ï¼‰
+        if (!roomNodeGraph.GetRoomNode(childID).roomNodeType.isCorridor && childRoomNodeIDList.Count > 0)
         {
             return false;
         }
 
         return true;
-	}
-}
-
+    }
 
 
 #endif
 
-#endregion
+    #endregion
+}

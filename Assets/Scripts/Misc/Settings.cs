@@ -59,6 +59,7 @@ public static class Settings
 	public static int flipDown = Animator.StringToHash("flipDown");
 	public static int flipRight = Animator.StringToHash("flipRight");
 	public static int flipLeft = Animator.StringToHash("flipLeft");
+	public static int use = Animator.StringToHash("use");
 	/// <summary>
 	/// 玩家动画的基础速度
 	/// </summary>
@@ -134,5 +135,23 @@ public static class Settings
 	/// 接触伤害碰撞延迟
 	/// </summary>
 	public const float contactDamageCollisionResetDelay = 0.5f;
+	#endregion
+
+	#region 音频参数
+	/// <summary>
+	/// 音乐淡出时间
+	/// </summary>
+	public const float musicFadeOutTime = 0.5f;
+	/// <summary>
+	/// 音乐淡入时间
+	/// </summary>
+	public const float musicFadeInTime = 0.5f;
+	#endregion
+
+	#region 分数设置
+	/// <summary>
+	/// 要保存的最高分数量
+	/// </summary>
+	public const int numberOfHighScoresToSave = 100;
 	#endregion
 }

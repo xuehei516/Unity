@@ -393,7 +393,6 @@ public class PlayerControl : MonoBehaviour
 				if (iUseable != null)
 				{
 					iUseable.UseItem();
-					break;
 				}
 			}
 		}

@@ -14,7 +14,7 @@ public class SoundEffectSO : ScriptableObject
 	[Tooltip("音效预制体")]
 	public GameObject soundPrefab;
 
-	[Tooltip("音效剪辑")]
+	[Tooltip("要播放的音效")]
 	public AudioClip soundEffectClip;
 
 	[Tooltip("音效音调随机变化最小值")]

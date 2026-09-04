@@ -16,6 +16,9 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	[Tooltip("当前地牢关卡列表的索引")]
 	[SerializeField] private int currentDungeonLevelListIndex = 0;
 
+	[SerializeField] private Camera dungeonMapCamera;
+	[SerializeField] private Cinemachine.CinemachineVirtualCamera dungeonMainCinemachine;
+
 	private Room currentRoom;
 	private Room previousRoom;
 	private PlayerDetailsSO playerDetails;
@@ -24,13 +27,16 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	private int gameScore;
 	private int scoreMultiplier;
 	private InstantiatedRoom bossRoom;
+	private bool isFading;
 
-	[Header("游戏消息UI")]
+	[Header("游戏UI")]
+
 	[Tooltip("游戏消息UI文本")]
 	[SerializeField] private TextMeshProUGUI messageTextUI;
-
 	[Tooltip("游戏消息的CanvasGroup")]
 	[SerializeField] private CanvasGroup canvasGroup;
+	[Tooltip("暂停菜单UI")]
+	[SerializeField] private GameObject pauseMenuUI;
 
 	/// <summary>
 	/// 当前游戏状态
@@ -60,7 +66,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		StaticEventHandler.OnMultiplier += StaticEventHandler_OnMultiplier;
 
 		StaticEventHandler.OnRoomEnemiesDefeated += StaticEventHandler_OnRoomEnemiesDefeated;
-	
+
 		player.destroyedEvent.OnDestroyed += Player_destroyedEvent;
 	}
 
@@ -73,7 +79,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		StaticEventHandler.OnMultiplier -= StaticEventHandler_OnMultiplier;
 
 		StaticEventHandler.OnRoomEnemiesDefeated -= StaticEventHandler_OnRoomEnemiesDefeated;
-	
+
 		player.destroyedEvent.OnDestroyed -= Player_destroyedEvent;
 	}
 
@@ -86,7 +92,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	{
 		gameScore += pointsScoredArgs.points * scoreMultiplier;
 
-		StaticEventHandler.CallScoreChangedEvent(gameScore, scoreMultiplier);
+		StaticEventHandler.CallScoreAndMultiplierChangedEvent(gameScore, scoreMultiplier);
 	}
 
 	private void StaticEventHandler_OnMultiplier(MultiplierArgs multiplierArgs)
@@ -102,7 +108,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 
 		scoreMultiplier = Mathf.Clamp(scoreMultiplier, 1, 30);
 
-		StaticEventHandler.CallScoreChangedEvent(gameScore, scoreMultiplier);
+		StaticEventHandler.CallScoreAndMultiplierChangedEvent(gameScore, scoreMultiplier);
 	}
 
 	private void StaticEventHandler_OnRoomEnemiesDefeated(RoomEnemiesDefeatedEventArgs roomEnemiesDefeatedEventArgs)
@@ -140,25 +146,24 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		{
 			if (currentDungeonLevelListIndex < dungeonLevelList.Count - 1)
 			{
-				gameState = GameState.levelCompleted;
+				SetCurrentGameState(GameState.levelCompleted);
 			}
 			else
 			{
-				gameState = GameState.gameWon;
+				SetCurrentGameState(GameState.gameWon);
 			}
 		}
 		// 如果所有普通房间的敌人都被清除，但Boss房间存在且未清除敌人，则进入Boss阶段
 		else if (isDungeonClearOfRegularEnemies && bossRoom != null && !bossRoom.room.isClearedOfEnemies)
 		{
-			gameState = GameState.bossStage;
+			SetCurrentGameState(GameState.bossStage);
 			StartCoroutine(BossStage());
 		}
 	}
 
 	private void Player_destroyedEvent(DestroyedEvent destroyedEvent, DestroyedEventArgs destroyedEventArgs)
 	{
-		previousGameState = gameState;
-		gameState = GameState.gameLost;
+		SetCurrentGameState(GameState.gameLost);
 	}
 
 	/// <summary>
@@ -187,8 +192,6 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		StartCoroutine(Fade(0f, 1f, 0f, Color.black));
 	}
 
-	
-
 	private void Update()
 	{
 		HandleGameState();
@@ -211,21 +214,61 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 			case GameState.gameStarted:
 				//构建好地牢关卡后，切换到游玩地牢关卡的状态
 				CreateDungeonByDungeonLevel(currentDungeonLevelListIndex);
-				gameState = GameState.playingLevel;
+				SetCurrentGameState(GameState.playingLevel);
 
 				RoomEnemiesDefeated();
 				break;
 
+			// 正在游玩地牢关卡
+			case GameState.playingLevel:
+				DungeonMapInput();
+
+				PauseMenuInput();
+				break;
+
+			// 准备与Boss交战阶段，玩家需要找到Boss
+			case GameState.bossStage:
+				DungeonMapInput();
+
+				PauseMenuInput();
+				break;
+
+			// 玩家正在与敌人交战
+			case GameState.engagingEnemies:
+				PauseMenuInput();
+				break;
+
+			// 玩家正在与Boss交战
+			case GameState.engagingBoss:
+				PauseMenuInput();
+				break;
+
+			// 地牢概览地图状态，玩家正在查看整个地牢关卡的布局
+			case GameState.dungeonOverviewMap:
+				DungeonMapInput();
+
+				DungeonMapTransmitInput();
+				break;
+
+			// 游戏暂停状态
+			case GameState.gamePaused:
+				PauseMenuInput();
+				break;
+
 			// 关卡完成
 			case GameState.levelCompleted:
-				StartCoroutine(LevelCompleted());
-
+				if (previousGameState != GameState.levelCompleted)
+				{
+					StartCoroutine(LevelCompleted());
+				}
+				
 				break;
 
 			// 游戏胜利
 			case GameState.gameWon:
 				if (previousGameState != GameState.gameWon)
 				{
+					StopAllCoroutines();
 					StartCoroutine(GameWon());
 				}
 
@@ -243,7 +286,6 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 
 			// 游戏重启
 			case GameState.restartGame:
-
 				RestartGame();
 
 				break;
@@ -267,14 +309,111 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		//生成地牢关卡后，获取当前房间，并调用房间切换事件，以便其他系统可以响应房间的改变
 		StaticEventHandler.CallRoomChangedEvent(currentRoom);
 
-		player.transform.position = new Vector3((currentRoom.lowerBounds.x + currentRoom.upperBounds.x) /2f,
+		player.transform.position = new Vector3((currentRoom.lowerBounds.x + currentRoom.upperBounds.x) / 2f,
 			(currentRoom.lowerBounds.y + currentRoom.upperBounds.y) / 2f, 0f);
 
 		player.transform.position = HelperUtilities.GetSpawnPositionNearestToPlayer(player.transform.position);
 
+
 		StartCoroutine(DisplayDungeonLevelText());
 	}
 
+
+	/// <summary>
+	/// 打开或关闭地牢概览地图的输入处理
+	/// </summary>
+	private void DungeonMapInput()
+	{
+		if (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.M))
+		{
+			if (isFading)
+				return;
+
+			if (gameState != GameState.dungeonOverviewMap)
+			{
+				DungeonMap.Instance.DisplayDungeonOverViewMap();
+			}
+			else
+			{
+				DungeonMap.Instance.ClearDungeonOverViewMap();
+			}
+		}
+	}
+
+	/// <summary>
+	/// 地牢地图传送输入
+	/// </summary>
+	private void DungeonMapTransmitInput()
+	{
+		if (Input.GetMouseButtonDown(0))
+		{
+			Vector3 worldPositon = dungeonMapCamera.ScreenToWorldPoint(Input.mousePosition);
+			worldPositon = new Vector3(worldPositon.x, worldPositon.y, 0f);
+
+			Collider2D[] collider2DArray = Physics2D.OverlapCircleAll(new Vector2(worldPositon.x, worldPositon.y), 1f);
+
+			foreach (Collider2D collider2D in collider2DArray)
+			{
+				if (collider2D.GetComponent<InstantiatedRoom>() != null)
+				{
+					InstantiatedRoom instantiatedRoom = collider2D.GetComponent<InstantiatedRoom>();
+
+					if (instantiatedRoom.room.isClearedOfEnemies && instantiatedRoom.room.isPreviouslyVisited)
+					{
+						StartCoroutine(MovePlayerToRoom(worldPositon, instantiatedRoom.room));
+					}
+				}
+			}
+		}
+	}
+
+	private void PauseMenuInput()
+	{
+		if (Input.GetKeyDown(KeyCode.Escape))
+		{
+			PauseMenu();
+		}
+	}
+
+	public void PauseMenu()
+	{
+		if (isFading)
+			return;
+
+		if (gameState != GameState.gamePaused)
+		{
+			pauseMenuUI.SetActive(true);
+			GetPlayer().playerControl.DisablePlayer();
+
+			SetCurrentGameState(GameState.gamePaused);
+		}
+		else if (gameState == GameState.gamePaused)
+		{
+			pauseMenuUI.SetActive(false);
+			GetPlayer().playerControl.EnablePlayer();
+
+			SetCurrentGameState(previousGameState);
+		}
+	}
+
+	private IEnumerator MovePlayerToRoom(Vector3 worldPosition, Room room)
+	{
+		StaticEventHandler.CallRoomChangedEvent(room);
+
+		yield return Fade(0f, 1f, 0f, Color.black);
+
+		dungeonMapCamera.GetComponentInParent<DungeonMap>().ClearDungeonOverViewMap();
+
+		GetPlayer().playerControl.DisablePlayer();
+
+		Vector3 spawnPosition = HelperUtilities.GetSpawnPositionNearestToPlayer(GetPlayer().transform.position);
+
+		GetPlayer().transform.position = spawnPosition;
+
+		yield return Fade(1f, 0f, 1f, Color.black);
+
+		GetPlayer().playerControl.EnablePlayer();
+	}
 
 	/// <summary>
 	/// 进入Boss阶段的逻辑
@@ -288,11 +427,15 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 
 		yield return new WaitForSeconds(5f);
 
+		isFading = true;
+
 		yield return Fade(0f, 1f, 2f, new Color(0.6f, 0f, 0f, 0.4f));
 
 		yield return DisplayMessageRoutine($"WELL DONE  {GameResources.Instance.currentPlayer.playerName}!  YOU'VE SURVIVED ....SO FAR\n\nNOW FIND AND DEFEAT THE BOSS....GOOD LUCK!", Color.white, 5f);
 
 		yield return Fade(1f, 0f, 2f, new Color(0f, 0f, 0f, 0.4f));
+
+		isFading = false;
 	}
 
 	/// <summary>
@@ -301,10 +444,11 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	/// <returns></returns>
 	private IEnumerator LevelCompleted()
 	{
-		previousGameState = gameState;
-		gameState = GameState.playingLevel;
+		SetCurrentGameState(GameState.playingLevel);
 
 		yield return new WaitForSeconds(2f);
+
+		isFading = true;
 
 		yield return Fade(0f, 1f, 2f, new Color(0f, 0f, 0f, 0.4f));
 
@@ -324,6 +468,8 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		currentDungeonLevelListIndex++;
 
 		CreateDungeonByDungeonLevel(currentDungeonLevelListIndex);
+
+		isFading = false;
 	}
 
 	/// <summary>
@@ -332,19 +478,53 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	/// <returns></returns>
 	private IEnumerator GameWon()
 	{
-		previousGameState = gameState;
+		previousGameState = GameState.gameWon;
+
+		dungeonMainCinemachine.Follow = null;
+
+		int rank = HighScoreManager.Instance.GetRank(gameScore);
+
+		string rankText;
+
+		if (rank > 0 && rank <= Settings.numberOfHighScoresToSave)
+		{
+			rankText = "YOUR SCORE IS RANKED " + rank.ToString("#0") + " IN THE TOP " + Settings.numberOfHighScoresToSave.ToString("#0");
+
+			string name = GameResources.Instance.currentPlayer.playerName;
+
+			if (name == "")
+			{
+				name = playerDetails.playerCharacterName.ToUpper();
+			}
+
+			HighScoreManager.Instance.AddScore(new Score() {
+				playerName = name,
+				levelDescription = "LEVEL " + (currentDungeonLevelListIndex + 1).ToString() + " - " + GetCurrentDungeonLevel().levelName.ToUpper(),
+				playerScore = gameScore }
+			);
+		}
+		else
+		{
+			rankText = "YOUR SCORE ISN'T RANKED IN THE TOP " + Settings.numberOfHighScoresToSave.ToString("#0");
+		}
+
+		yield return new WaitForSeconds(1f);
 
 		GetPlayer().playerControl.DisablePlayer();
+
+		isFading = true;
 
 		yield return Fade(0f, 1f, 2f, Color.black);
 
 		yield return DisplayMessageRoutine($"WELL DONE {GameResources.Instance.currentPlayer.playerName}! YOU HAVE DEFEATED THE DUNGEON", Color.white, 3f);
 
-		yield return DisplayMessageRoutine($"YOU SCORED {gameScore.ToString("###,###0")}", Color.white, 4f);
+		yield return DisplayMessageRoutine($"YOU SCORED {gameScore.ToString("###,###0")} \n\n {rankText}", Color.white, 4f);
 
 		yield return DisplayMessageRoutine($"PRESS RETURN TO RESTART THE GAME", Color.white, 0f);
 
 		gameState = GameState.restartGame;
+
+		isFading = false;
 	}
 
 	/// <summary>
@@ -353,11 +533,46 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	/// <returns></returns>
 	private IEnumerator GameLost()
 	{
-		previousGameState = gameState;
+		previousGameState = GameState.gameLost;
+
+		dungeonMainCinemachine.Follow = null;
+
+		int rank = HighScoreManager.Instance.GetRank(gameScore);
+
+		string rankText;
+
+		if (rank > 0 && rank <= Settings.numberOfHighScoresToSave)
+		{
+			rankText = "YOUR SCORE IS RANKED " + rank.ToString("#0") + " IN THE TOP " + Settings.numberOfHighScoresToSave.ToString("#0");
+
+			string name = GameResources.Instance.currentPlayer.playerName;
+
+			if (name == "")
+			{
+				name = playerDetails.playerCharacterName.ToUpper();
+			}
+
+
+			HighScoreManager.Instance.AddScore(new Score()
+			{
+				playerName = name,
+				levelDescription = "LEVEL " + (currentDungeonLevelListIndex + 1).ToString() + " - " + GetCurrentDungeonLevel().levelName.ToUpper(),
+				playerScore = gameScore
+			}
+			);
+		}
+		else
+		{
+			rankText = "YOUR SCORE ISN'T RANKED IN THE TOP " + Settings.numberOfHighScoresToSave.ToString("#0");
+		}
+
+		yield return new WaitForSeconds(1f);
 
 		GetPlayer().playerControl.DisablePlayer();
 
 		yield return new WaitForSeconds(1f);
+
+		isFading = true;
 
 		yield return Fade(0f, 1f, 2f, Color.black);
 
@@ -369,11 +584,13 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 
 		yield return DisplayMessageRoutine($"BAD LUCK {GameResources.Instance.currentPlayer.playerName} ! YOU HAVE SUCCUMBED TO THE DUNGEON", Color.white, 2f);
 
-		yield return DisplayMessageRoutine($"YOU SCORED {gameScore.ToString("###,###0")}", Color.white, 4f);
+		yield return DisplayMessageRoutine($"YOU SCORED {gameScore.ToString("###,###0")} \n\n {rankText}", Color.white, 4f);
 
 		yield return DisplayMessageRoutine($"PRESS RETURN TO RESTART THE GAME", Color.white, 0f);
 
 		gameState = GameState.restartGame;
+
+		isFading = false;
 	}
 
 	/// <summary>
@@ -381,7 +598,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	/// </summary>
 	private void RestartGame()
 	{
-		SceneManager.LoadScene("MainScene");
+		SceneManager.LoadScene("MainMenuScene");
 	}
 
 	/// <summary>
@@ -405,6 +622,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 			canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, time / fadeSeconds);
 			yield return null;
 		}
+
 	}
 
 	/// <summary>
@@ -413,6 +631,8 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 	/// <returns></returns>
 	private IEnumerator DisplayDungeonLevelText()
 	{
+		isFading = true;
+
 		yield return Fade(0f, 1f, 0f, Color.black);
 
 		GetPlayer().playerControl.DisablePlayer();
@@ -425,6 +645,8 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		GetPlayer().playerControl.EnablePlayer();
 
 		yield return Fade(1f, 0f, 1f, Color.black);
+
+		isFading = false;
 	}
 
 	/// <summary>
@@ -467,6 +689,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 
 	private IEnumerator FadeTextRoutine(float startAlpha, float targetAlpha, float fadeSeconds, Color color)
 	{
+
 		float alphaTime = 0;
 
 		while (alphaTime <= fadeSeconds)
@@ -476,6 +699,7 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 
 			yield return null;
 		}
+
 	}
 
 
@@ -525,11 +749,11 @@ public class GameManager : SingletonMonbehaviour<GameManager>
 		previousGameState = this.gameState;
 		this.gameState = gameState;
 	}
-
 #if UNITY_EDITOR
 	private void OnValidate()
 	{
 		HelperUtilities.ValidateCheckEnumerableValues(this, nameof(dungeonLevelList), dungeonLevelList);
 	}
-}
+
 #endif
+}

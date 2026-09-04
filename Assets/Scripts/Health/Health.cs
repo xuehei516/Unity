@@ -79,4 +79,27 @@ public class Health : MonoBehaviour
 	{
 		return startingHealth;
 	}
+
+	/// <summary>
+	/// 回复生命值，传入回复百分比（0-100）
+	/// </summary>
+	/// <param name="healthPercent"></param>
+	public void AddHealth(int healthPercent)
+	{
+		// 计算增加的生命值
+		int healthIncrease = Mathf.RoundToInt(startingHealth * healthPercent / 100f);
+
+		int totalHealth = currentHealth + healthIncrease;
+
+		if (totalHealth <= startingHealth)
+		{
+			currentHealth = totalHealth;
+		}
+		else
+		{
+			currentHealth = startingHealth;
+		}
+
+		CallHealthEvent(0);
+	}
 }

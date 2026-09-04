@@ -6,10 +6,6 @@ public class HelperUtilities
 {
 	public static Camera mainCamera;
 
-
-	//thisObject当前正在验证的 Unity 对象
-	//fieldName正在检查的变量名
-	//stringToCheck实际要检查的字符串内容
 	/// <summary>
 	/// 检查某个字符串变量是否为空
 	/// </summary>
@@ -27,7 +23,13 @@ public class HelperUtilities
         return false;
 	}
 
-	//检查某个对象变量是否为 null
+	/// <summary>
+	/// 检查某个对象变量是否为 null
+	/// </summary>
+	/// <param name="thisObject"></param>
+	/// <param name="fieldName"></param>
+	/// <param name="objectToCheck"></param>
+	/// <returns></returns>
 	public static bool ValidateCheckNullValue(Object thisObject, string fieldName, Object objectToCheck)
 	{
 		if (objectToCheck == null)
@@ -154,7 +156,31 @@ public class HelperUtilities
 	public static bool ValidateCheckPositiveRange(Object thisObject, string fieldNameMinimum, float valueToCheckMinimum,
 		string fieldNameMaximum, float valueToCheckMaximum, bool isZeroAllowed)
 	{
-		bool error =false;
+		bool error = false;
+
+		if (valueToCheckMinimum > valueToCheckMaximum)
+		{
+			Debug.LogError($"{fieldNameMinimum}的值 {valueToCheckMinimum} 必须小于或等于 {fieldNameMaximum}的值 {valueToCheckMaximum}，{thisObject.name.ToString()}");
+			error = true;
+		}
+
+		if (ValidateCheckPositiveValue(thisObject, fieldNameMinimum, valueToCheckMinimum, isZeroAllowed))
+		{
+			error = true;
+		}
+
+		if (ValidateCheckPositiveValue(thisObject, fieldNameMaximum, valueToCheckMaximum, isZeroAllowed))
+		{
+			error = true;
+		}
+
+		return error;
+	}
+
+	public static bool ValidateCheckPositiveRange(Object thisObject, string fieldNameMinimum, int valueToCheckMinimum,
+		string fieldNameMaximum, int valueToCheckMaximum, bool isZeroAllowed)
+	{
+		bool error = false;
 
 		if (valueToCheckMinimum > valueToCheckMaximum)
 		{
