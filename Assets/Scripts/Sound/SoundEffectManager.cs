@@ -33,7 +33,7 @@ public class SoundEffectManager : SingletonMonbehaviour<SoundEffectManager>
 		sound.SetSound(soundEffect);
 		sound.gameObject.SetActive(true);
 		
-		StartCoroutine(DisableSound(sound, soundEffect.soundEffectClip.length));
+		StartCoroutine(DisableSound(sound, soundEffect.soundEffectClip.length / sound.Pitch));
 	}
 
 	/// <summary>

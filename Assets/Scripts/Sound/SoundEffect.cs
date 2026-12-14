@@ -8,6 +8,8 @@ public class SoundEffect : MonoBehaviour
 {
     private AudioSource audioSource;
 
+	public float Pitch => audioSource.pitch;
+
 	private void Awake()
 	{
 		audioSource = GetComponent<AudioSource>();

@@ -38,7 +38,7 @@ public class MainMenuUI : MonoBehaviour
 	/// </summary>
 	public void PlayGame()
 	{
-		SceneManager.LoadSceneAsync("MainScene");
+		SceneManager.LoadSceneAsync("MainGameScene");
 	}
 
 	/// <summary>

@@ -10,7 +10,7 @@ public class PoolManager : SingletonMonbehaviour<PoolManager>
     [SerializeField] private Pool[] poolArrays = null;
 
 	/// <summary>
-	/// 键（int）是预制体的唯一 ID，值（Queue<Component>）是保存实例化对象的队列
+	/// 键（int）是预制体的唯一 ID，值（Queue<Component>）是保存一类实例化对象的队列
 	/// </summary>
 	private Dictionary<int, Queue<Component>> poolDictionary = new Dictionary<int, Queue<Component>>();
 
@@ -96,13 +96,14 @@ public class PoolManager : SingletonMonbehaviour<PoolManager>
     }
 
 	/// <summary>
-    /// 出队并将对象重新入队并保证入队非激活状态，确保对象池的循环使用
+    /// 出队并将对象重新入队并保证入队非激活状态，确保对象队列的循环使用
     /// </summary>
     /// <param name="poolKey"></param>
     /// <returns></returns>
 	private Component GetComponentFromPool(int poolKey)
     {
-        Component componentToReuse = poolDictionary[poolKey].Dequeue();
+		// 取出队首的组件，若该组件仍处于激活状态，则将其设置为非激活状态，然后将其重新入队，以便下次复用
+		Component componentToReuse = poolDictionary[poolKey].Dequeue();
         poolDictionary[poolKey].Enqueue(componentToReuse);
 
         if (componentToReuse.gameObject.activeSelf == true)

@@ -111,7 +111,7 @@ Animator:
   m_GameObject: {fileID: 247605048358209365}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e87ce176a15556c459b355908992b930, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -350,7 +350,7 @@ GameObject:
   - component: {fileID: 2868933508060981013}
   - component: {fileID: 2424304693359028469}
   m_Layer: 0
-  m_Name: HandWithoutWeapon
+  m_Name: HandNoWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

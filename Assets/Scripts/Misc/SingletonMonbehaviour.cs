@@ -12,13 +12,7 @@ public abstract class SingletonMonbehaviour<T> : MonoBehaviour where T : MonoBeh
 {
 	private static T instance;
 
-	public static T Instance
-	{
-		get 
-		{ 
-			return instance; 
-		} 
-	}
+	public static T Instance => instance;
 
 	//这个类的子类第一次实例化时，Awake方法会被调用
 	protected virtual void Awake()

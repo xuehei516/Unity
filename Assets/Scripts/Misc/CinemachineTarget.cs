@@ -31,7 +31,7 @@ public class CinemachineTarget : MonoBehaviour
 		CinemachineTargetGroup.Target cinemachineGroupTarget_player = new CinemachineTargetGroup.Target()
 		{
 			weight = 3f,// 目标权重，数值越大表示该目标对相机的影响越大
-			radius = 1f,// 目标半径，数值越大表示相机在跟随该目标时会保持更远的距离
+			radius = 2.5f,// 目标半径，数值越大表示相机在跟随该目标时会保持更远的距离
 			target = GameManager.Instance.GetPlayer().transform// 从游戏全局管理器中获取玩家的 Transform
 		};
 

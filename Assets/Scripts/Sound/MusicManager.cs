@@ -41,6 +41,12 @@ public class MusicManager : SingletonMonbehaviour<MusicManager>
 		PlayerPrefs.SetInt("musicVolume", musicVolume);
 	}
 
+	/// <summary>
+	/// 播放音乐，如果当前音乐与要播放的音乐不同，则先淡出当前音乐，再淡入新音乐
+	/// </summary>
+	/// <param name="musicTrackSO"></param>
+	/// <param name="fadeOutTime"></param>
+	/// <param name="fadeInTime"></param>
 	public void PlayMusic(MusicTrackSO musicTrackSO, float fadeOutTime = Settings.musicFadeOutTime, float fadeInTime = Settings.musicFadeInTime)
 	{
 		if (playMusicRoutine != null)
